@@ -1,0 +1,37 @@
+[
+  {
+    "genre": "Ambient",
+    "artists": [
+      {
+        "name": "Brian Eno",
+        "albums": [
+          { "title": "Music for Airports", "cover": "eno_airports.jpg" },
+          { "title": "Apollo", "cover": "eno_apollo.jpg" }
+        ]
+      },
+      {
+        "name": "Hammock",
+        "albums": [
+          { "title": "Oblivion Hymns", "cover": "hammock_oblivion.jpg" }
+        ]
+      }
+    ]
+  },
+  {
+    "genre": "Chillwave",
+    "artists": [
+      {
+        "name": "Tycho",
+        "albums": [
+          { "title": "Awake", "cover": "tycho_awake.jpg" }
+        ]
+      },
+      {
+        "name": "ODESZA",
+        "albums": [
+          { "title": "A Moment Apart", "cover": "odesza_moment.jpg" }
+        ]
+      }
+    ]
+  }
+]

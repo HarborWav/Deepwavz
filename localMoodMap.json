@@ -1,0 +1,7 @@
+[
+  { "title": "Waves of Calm", "artist": "Deepwavz AI", "mood": "Calm", "activity": "Meditating", "path": "/music/waves_of_calm.mp3" },
+  { "title": "Focus Flow", "artist": "AI Ensemble", "mood": "Focused", "activity": "Working", "path": "/music/focus_flow.mp3" },
+  { "title": "Evening Drift", "artist": "Luminara", "mood": "Relaxed", "activity": "Reading", "path": "/music/evening_drift.mp3" },
+  { "title": "Morning Energy", "artist": "Soaak Sound", "mood": "Energized", "activity": "Workout", "path": "/music/morning_energy.mp3" },
+  { "title": "Midday Reset", "artist": "Deepwavz Studio", "mood": "Neutral", "activity": "Commute", "path": "/music/midday_reset.mp3" }
+]
