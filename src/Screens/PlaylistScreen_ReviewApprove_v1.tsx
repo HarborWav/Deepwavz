@@ -1,242 +1,233 @@
-// PlaylistScreen_ReviewApprove_v1.tsx
-// DeepWavz — Interactive playlist review/modify/approve screen
-// Safe standalone file. Not wired to navigation yet.
-// Oct 20, 2025 (restored)
-
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { buildPlaylist } from "../utils/playlistBuilder_v1_ProtocolStable_v2";
+import {
+  buildPlaylist,
+  remixRejectedTracks,
+} from "@/Foundations/playlistBuilder_v1_ProtocolStable_v2_Backup_Oct22_2025";
 
-type Track = {
-  title: string;
-  artist: string;
-  moodFit: number;
-  energy: number;
-  valence: number;
-  url: string;
-};
-
-type Props = {
-  currentMood?: string;
-  desiredMood?: string;
-  environment?: string;
-  activity?: string;
-  duration?: number;
-  discovery?: number;
-  sourceMode?: "streaming" | "local";
-  onBack?: () => void;
-  onFinish?: () => void;
-};
-
-// Utility: make a stable seed “key” for remixing
-function seedFromJourney(j: Record<string, any>) {
-  return JSON.stringify([
-    j.currentMood,
-    j.desiredMood,
-    j.environment,
-    j.activity,
-    j.duration,
-    j.discovery,
-    j.sourceMode,
-  ]);
-}
-
-export default function PlaylistScreen_ReviewApprove_v1(props: Props) {
-  const {
-    currentMood = "Neutral",
-    desiredMood = "Calm",
-    environment = "Home",
-    activity = "Meditating",
-    duration = 30,
-    discovery = 50,
-    sourceMode = "streaming",
-    onBack,
-  } = props;
-
+export default function PlaylistScreen_ReviewApprove_v1() {
+  const [playlist, setPlaylist] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [remixing, setRemixing] = useState(false);
   const navigate = useNavigate();
 
-  const journey = useMemo(
-    () => ({
-      currentMood,
-      desiredMood,
-      environment,
-      activity,
-      duration,
-      discovery,
-      sourceMode,
-    }),
-    [currentMood, desiredMood, environment, activity, duration, discovery, sourceMode]
-  );
-
-  const [tracks, setTracks] = useState<Track[]>([]);
-  const [approved, setApproved] = useState<Record<number, boolean | null>>({});
-  const [hasChanges, setHasChanges] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  // Initial build (safe mock builder)
+  // Load playlist from journey
   useEffect(() => {
-    const initial = buildPlaylist(journey);
-    setTracks(initial);
-    // reset approvals
-    const initApproved: Record<number, boolean | null> = {};
-    initial.forEach((_, i) => (initApproved[i] = null));
-    setApproved(initApproved);
-    setHasChanges(false);
-  }, [/* force rebuild if journey changes */ seedFromJourney(journey)]);
+    (async () => {
+      setLoading(true);
+      try {
+        const storedJourney =
+          JSON.parse(localStorage.getItem("dw_current_journey") || "null") || {};
+        const list = await buildPlaylist(storedJourney);
+        setPlaylist(list);
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
 
-  const anyRejected = useMemo(
-    () => Object.values(approved).some((v) => v === false),
-    [approved]
-  );
-
-  const toggleApprove = (idx: number, value: boolean) => {
-    setApproved((prev) => {
-      const next = { ...prev, [idx]: prev[idx] === value ? null : value };
-      setHasChanges(true);
-      return next;
-    });
+  // Toggle rejection
+  const toggleReject = (index: number) => {
+    setPlaylist((p) =>
+      p.map((t, i) => (i === index ? { ...t, rejected: !t.rejected } : t))
+    );
   };
 
-  const remixRejected = async () => {
-    if (!anyRejected) return;
-    setBusy(true);
+  // 🎧 Proper remix logic aligned with ProtocolStable_v2.1
+  const handleRemix = async () => {
     try {
-      // Build a fresh candidate list, then replace only rejected indices
-      const fresh = buildPlaylist(journey);
-      setTracks((prev) =>
-        prev.map((t, i) => (approved[i] === false ? fresh[i] ?? t : t))
-      );
-      // Reset approvals for replaced items
-      setApproved((prev) => {
-        const next = { ...prev };
-        Object.keys(next).forEach((k) => {
-          const i = Number(k);
-          if (next[i] === false) next[i] = null;
-        });
-        return next;
-      });
-      setHasChanges(true);
+      setRemixing(true);
+
+      // find all rejected indices
+      const rejectedIndices = playlist
+        .map((t, i) => (t.rejected ? i : -1))
+        .filter((i) => i !== -1);
+
+      if (rejectedIndices.length === 0) return;
+
+      // read current journey
+      const journey =
+        JSON.parse(localStorage.getItem("dw_current_journey") || "null") || {
+          currentMood: "Neutral",
+          desiredMood: "Calm",
+          environment: "Home",
+          activity: "Relaxing",
+        };
+
+      console.log("🎧 Remix call with indices:", rejectedIndices);
+      const remixed = await remixRejectedTracks(journey, playlist, rejectedIndices);
+
+      if (Array.isArray(remixed)) {
+        setPlaylist(remixed);
+      } else {
+        console.warn("⚠️ remixRejectedTracks returned no array; keeping playlist.");
+      }
+    } catch (err) {
+      console.error("❌ Remix failed:", err);
     } finally {
-      setBusy(false);
+      setRemixing(false);
     }
   };
 
-  const startJourney = () => {
-    // Keep the ordering; drop only explicit rejects
-    const finalList = tracks.filter((_, i) => approved[i] !== false);
-    // Persist for NowPlaying
-    localStorage.setItem("deepwavzPlaylist", JSON.stringify(finalList));
-    localStorage.setItem("deepwavzJourney", JSON.stringify(journey));
-    navigate("/nowplaying");
-  };
-
-  const goBack = () => {
-    if (onBack) onBack();
-    else navigate(-1);
-  };
+  if (loading)
+    return (
+      <div
+        style={{
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#0a0b16",
+          color: "white",
+        }}
+      >
+        <p>Loading your journey playlist…</p>
+      </div>
+    );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0b16] via-[#0e1424] to-[#0c1a2a] text-white flex flex-col items-center px-4 py-8">
-      {/* Header */}
-      <div className="w-full max-w-[720px] text-center mb-4">
-        <h1 className="text-2xl font-semibold text-cyan-300">Your Journey</h1>
-        <p className="text-sm text-neutral-400 mt-1">
-          Duration {duration} min • Discovery {Math.round(discovery)}%
-        </p>
-        <p className="text-[12px] text-neutral-400 mt-1">
-          {currentMood} → <span className="text-pink-400">{desiredMood}</span> ·{" "}
-          {activity} @ {environment}
-        </p>
-      </div>
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#0a0b16",
+        color: "white",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        padding: "24px",
+      }}
+    >
+      <h1 style={{ fontSize: "22px", color: "#22d3ee", marginBottom: 4 }}>
+        🎵 Your Journey Playlist
+      </h1>
+      <p style={{ fontSize: "13px", color: "#bbb", marginBottom: 20 }}>
+        From <span style={{ color: "#22d3ee" }}>Neutral</span> →{" "}
+        <span style={{ color: "#ffc107" }}>Calm</span> · Meditating at Home
+      </p>
 
-      {/* List */}
-      <div className="w-full max-w-[720px] bg-black/35 border border-white/10 rounded-2xl shadow-xl p-4">
-        <ul className="space-y-3">
-          {tracks.map((t, i) => {
-            const state = approved[i]; // true, false, or null
-            const isApproved = state === true;
-            const isRejected = state === false;
-
-            return (
-              <li
-                key={`${t.title}-${i}`}
-                className={`flex items-center justify-between gap-3 px-3 py-3 rounded-xl transition
-                  ${isRejected ? "bg-amber-500/10 border border-amber-400/40" : "bg-white/5 border border-white/10"}
-                  ${isApproved ? "ring-1 ring-cyan-400/60" : ""}`}
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold truncate">{t.title}</p>
-                  <p className="text-xs text-neutral-400 truncate">{t.artist}</p>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {/* Approve (blue) */}
-                  <button
-                    onClick={() => toggleApprove(i, true)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition
-                      ${isApproved ? "bg-cyan-600 border-cyan-400 text-white" : "bg-transparent border-cyan-400/60 text-cyan-300 hover:bg-cyan-500/10"}`}
-                    title="Approve"
-                  >
-                    🎵
-                  </button>
-
-                  {/* Reject / Replace (amber) */}
-                  <button
-                    onClick={() => toggleApprove(i, false)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition
-                      ${isRejected ? "bg-amber-600 border-amber-400 text-white" : "bg-transparent border-amber-400/60 text-amber-300 hover:bg-amber-500/10"}`}
-                    title="Reject / Replace"
-                  >
-                    🎶
-                  </button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Actions */}
-        <div className="flex items-center justify-between mt-5">
-          <button
-            onClick={goBack}
-            className="px-4 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/10"
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 520,
+          borderRadius: 12,
+          overflow: "hidden",
+          boxShadow: "0 0 10px rgba(255,255,255,0.05)",
+        }}
+      >
+        {playlist.map((track, i) => (
+          <div
+            key={i}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              padding: "12px 16px",
+              background: i % 2 === 0 ? "#0f101c" : "#151726",
+              borderBottom: "1px solid rgba(255,255,255,0.05)",
+            }}
           >
-            ← Back
-          </button>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={remixRejected}
-              disabled={!anyRejected || busy}
-              className={`px-4 py-2 rounded-full text-sm font-semibold border transition
-                ${
-                  anyRejected && !busy
-                    ? "bg-amber-600 border-amber-400 text-white hover:bg-amber-500"
-                    : "bg-white/5 border-white/10 text-neutral-400 cursor-not-allowed"
-                }`}
-            >
-              {busy ? "Remixing…" : "Remix Rejected"}
-            </button>
+            <div>
+              <p style={{ fontSize: 14, fontWeight: 600 }}>
+                {track.title || `Wave ${i + 1}`}
+              </p>
+              <p style={{ fontSize: 11, color: "#888" }}>
+                {track.artist || "AI Curated"} · {track.mood || "Calm"}
+              </p>
+            </div>
 
             <button
-              onClick={startJourney}
-              className="px-5 py-2 rounded-full text-sm font-semibold bg-cyan-600 hover:bg-cyan-700 shadow-md"
+              onClick={() => toggleReject(i)}
+              title={track.rejected ? "Rejected" : "Keep"}
+              style={{
+                width: 40,
+                height: 40,
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+                transform: track.rejected ? "rotate(180deg)" : "rotate(0deg)",
+                transition: "transform 0.4s ease",
+              }}
             >
-              ▶ Start Journey
+              <span
+                style={{
+                  fontSize: 26,
+                  color: track.rejected ? "#ff6f91" : "#22d3ee",
+                  textShadow: track.rejected
+                    ? "0 0 10px rgba(255,111,145,0.8)"
+                    : "0 0 10px rgba(34,211,238,0.8)",
+                  display: "inline-block",
+                  transition: "color 0.4s ease, text-shadow 0.4s ease",
+                }}
+              >
+                🎵
+              </span>
             </button>
           </div>
-        </div>
-
-        {hasChanges ? (
-          <p className="text-[11px] text-neutral-400 mt-3">
-            Changes saved locally. You can revise again later.
-          </p>
-        ) : (
-          <p className="text-[11px] text-neutral-500 mt-3">
-            Tip: Approve the songs you like (🎵) and reject ones to replace (🎶).
-          </p>
-        )}
+        ))}
       </div>
+
+      <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
+        <button
+          onClick={() => navigate("/journey-setup")}
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(255,193,7,1) 0%, rgba(255,218,121,1) 100%)",
+            color: "white",
+            border: "none",
+            borderRadius: 999,
+            padding: "8px 20px",
+            fontWeight: 600,
+            cursor: "pointer",
+            boxShadow: "0 0 10px rgba(255,193,7,0.5)",
+          }}
+        >
+          ⤺ Back to Setup
+        </button>
+
+        <button
+          disabled={!playlist.some((t) => t.rejected) || remixing}
+          onClick={handleRemix}
+          style={{
+            background: playlist.some((t) => t.rejected)
+              ? "#22d3ee"
+              : "rgba(255,255,255,0.1)",
+            color: playlist.some((t) => t.rejected) ? "white" : "#777",
+            border: "none",
+            borderRadius: 999,
+            padding: "8px 20px",
+            fontWeight: 600,
+            cursor: playlist.some((t) => t.rejected) ? "pointer" : "default",
+            boxShadow: playlist.some((t) => t.rejected)
+              ? "0 0 10px rgba(34,211,238,0.6)"
+              : "none",
+            transition: "all 0.3s ease",
+          }}
+        >
+          {remixing ? "Remixing..." : "🎧 Remix"}
+        </button>
+
+        <button
+          onClick={() => navigate("/now-playing")}
+          style={{
+            background: "#ffc107",
+            color: "white",
+            border: "none",
+            borderRadius: 999,
+            padding: "8px 20px",
+            fontWeight: 600,
+            cursor: "pointer",
+            boxShadow: "0 0 10px rgba(255,193,7,0.5)",
+          }}
+        >
+          🚀 Start Journey
+        </button>
+      </div>
+
+      <p style={{ fontSize: 11, color: "#888", marginTop: 10 }}>
+        Tap 🎵 to reject (pink), then Remix to replace.
+      </p>
     </div>
   );
 }

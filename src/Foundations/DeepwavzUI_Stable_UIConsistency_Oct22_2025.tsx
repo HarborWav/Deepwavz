@@ -1,0 +1,322 @@
+// DeepwavzUI.tsx — Stable_UI_GoldContinue_Oct22_2025
+// ✅ Continue Journey button now gold (matches Back button on Screen 3)
+// ✅ My Library button stays cyan for consistency
+// ✅ All layout and mic logic unchanged
+
+import React, { useEffect, useRef, useState } from "react";
+import PlaylistScreen_Test_clean from "../_test_builds/PlaylistScreen_Test_clean";
+import { useNavigate } from "react-router-dom";
+import { buildPlaylist } from "../Foundations/playlistBuilder_v1_ProtocolStable_v2_Backup_Oct22_2025";
+
+
+const moods = [
+  "Happy","Sad","Excited","Calm","Relaxed","Anxious",
+  "Focused","Tired","Motivated","Inspired","Neutral","Romantic"
+];
+const environments = [
+  "Home","Office","Gym","Outdoors","In Bed","Car","Airport",
+  "Beach","Cafe","Commute","Studio"
+];
+const activities = [
+  "Meditating","Working Out","Walking","Reading","Cooking",
+  "Studying","Relaxing","Sleeping","Running"
+];
+type SourceMode = "streaming" | "local";
+
+export default function DeepwavzUI() {
+  const navigate = useNavigate();
+
+  const [currentMood, setCurrentMood] = useState("Neutral");
+  const [desiredMood, setDesiredMood] = useState("Calm");
+  const [environment, setEnvironment] = useState("Home");
+  const [activity, setActivity] = useState("Meditating");
+  const [duration, setDuration] = useState(30);
+  const [discovery, setDiscovery] = useState(50);
+  const [sourceMode, setSourceMode] = useState<SourceMode>("streaming");
+  const [screen, setScreen] = useState<"setup" | "playlist">("setup");
+
+  const [listening, setListening] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const recognitionRef = useRef<any>(null);
+  const silenceTimer = useRef<NodeJS.Timeout | null>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const SR =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) {
+      console.warn("SpeechRecognition not supported");
+      return;
+    }
+    const r = new SR();
+    r.continuous = true;
+    r.interimResults = true;
+    r.lang = "en-US";
+
+    r.onstart = () => setListening(true);
+    r.onend = () => setListening(false);
+    r.onerror = (e: any) => console.error("Speech error:", e.error);
+
+    r.onresult = (e: any) => {
+      const text = Array.from(e.results)
+        .map((res: any) => res[0]?.transcript ?? "")
+        .join(" ");
+      setTranscript(text);
+      parseSpeech(text);
+      if (silenceTimer.current) clearTimeout(silenceTimer.current);
+      silenceTimer.current = setTimeout(() => r.stop(), 30000);
+    };
+
+    recognitionRef.current = r;
+  }, []);
+
+  const toggleMic = () => {
+    const r = recognitionRef.current;
+    if (!r) return;
+    try {
+      if (listening) r.stop();
+      else r.start();
+    } catch (err) {
+      console.error("Speech start error:", err);
+    }
+  };
+
+  const parseSpeech = (text: string) => {
+    if (paused) return;
+    let t = text.toLowerCase().trim();
+    t = t.replace(/sonora|hey sonora|ok sonora|please|can you|now|would you/g, "").trim();
+
+    if (/\b(i('|’)ve )?changed my mind\b/.test(t) || /\bchange my mind\b/.test(t)) {
+      setPaused(true);
+      setTimeout(() => setPaused(false), 1000);
+      return;
+    }
+
+    const curMatch = t.match(/\bi am\s+([a-z\s]+)\b/);
+    if (curMatch) {
+      const seg = curMatch[1];
+      const mood = moods.find((m) => seg.includes(m.toLowerCase()));
+      if (mood) setCurrentMood(mood);
+    }
+
+    const desMatch = t.match(
+      /\b(i want to be|i want be|i’d like to be|make me|help me be|i need to be|want to feel)\s+([a-z\s]+)\b/
+    );
+    if (desMatch) {
+      const seg = desMatch[2];
+      const mood = moods.find((m) => seg.includes(m.toLowerCase()));
+      if (mood) setDesiredMood(mood);
+    }
+
+    const env = environments.find((e) => t.includes(e.toLowerCase()));
+    if (env) setEnvironment(env);
+
+    const act = activities.find((a) => t.includes(a.toLowerCase()));
+    if (act) setActivity(act);
+  };
+
+  if (screen === "playlist") {
+    return (
+      <PlaylistScreen_Test_clean
+        currentMood={currentMood}
+        desiredMood={desiredMood}
+        environment={environment}
+        activity={activity}
+        duration={duration}
+        discovery={discovery}
+        sourceMode={sourceMode}
+        onBack={() => setScreen("setup")}
+      />
+    );
+  }
+
+  // ---------- Main UI ----------
+  return (
+    <div className="min-h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-[#0a0b16] text-white px-4 py-6">
+      <div className="max-w-[480px] w-full flex flex-col items-center gap-4">
+
+        {/* 🎙️ Mic Button */}
+        <div className="sticky top-0 z-20 flex justify-center py-2 backdrop-blur-sm bg-black/20">
+          <button
+            onClick={toggleMic}
+            title={listening ? "Stop Listening" : "Tap to Speak"}
+            className={`w-14 h-14 rounded-full flex items-center justify-center transition-all ${
+              listening
+                ? "bg-cyan-500 shadow-[0_0_18px_rgba(34,211,238,0.75)]"
+                : "bg-cyan-600 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)]"
+            }`}
+          >
+            🎙️
+          </button>
+        </div>
+
+        {/* 🪶 Header */}
+        <div className="flex flex-col items-center mt-2 mb-1">
+          <h1 className="text-2xl font-semibold text-cyan-300">Speak Your Journey</h1>
+          <p className="text-[12px] text-neutral-300 mt-[1px] text-center">
+            Tap the mic, then speak — or use the selectors below.
+          </p>
+          <p className="text-[11px] text-neutral-400 mt-1 h-4 text-center">
+            {listening ? transcript : ""}
+          </p>
+        </div>
+
+        {/* Selector Rows */}
+        <div className="w-full max-w-[780px] mx-auto px-4 mt-0 space-y-2">
+          <SelectorRow title="Current Mood" options={moods} selected={currentMood} onSelect={setCurrentMood} activeColor="pink" />
+          <SelectorRow title="Desired Mood" options={moods} selected={desiredMood} onSelect={setDesiredMood} activeColor="cyan" />
+          <SelectorRow title="Environment" options={environments} selected={environment} onSelect={setEnvironment} activeColor="pink" />
+          <SelectorRow title="Activity" options={activities} selected={activity} onSelect={setActivity} activeColor="cyan" />
+        </div>
+
+        {/* Sliders + Wheels */}
+        <div className="mt-5 grid grid-cols-[auto_1fr_auto] gap-x-4 items-start justify-items-center w-full max-w-[860px] px-4 flex-grow">
+          <Slider label="Duration" value={duration} setValue={setDuration} color="cyan" />
+          <div className="flex flex-col items-center gap-6">
+            <Wheel topLabel="Current" topValue={currentMood} bottomLabel="Desired" bottomValue={desiredMood} color1="pink" color2="cyan" />
+            <Wheel topLabel="Environment" topValue={environment} bottomLabel="Activity" bottomValue={activity} color1="pink" color2="cyan" />
+          </div>
+          <Slider label="Discovery" value={discovery} setValue={setDiscovery} color="pink" />
+        </div>
+
+        {/* Source Buttons */}
+        <div className="mt-4 grid grid-cols-[auto_1fr_auto] items-center w-full max-w-[860px] px-6">
+          <SourceButton label="My Library" mode="local" active={sourceMode} setMode={setSourceMode} icon="🎵" />
+          <div />
+          <SourceButton label="Streaming" mode="streaming" active={sourceMode} setMode={setSourceMode} icon="🌐" />
+        </div>
+{/* Continue + Music Library Buttons */}
+<div className="flex flex-col items-center justify-center mt-6 pb-[10vh]">
+  <div className="flex gap-3">
+    {/* 🌟 Continue Journey (Gold) */}
+    <button
+      onClick={() => {
+        const params = {
+          currentMood,
+          desiredMood,
+          environment,
+          activity,
+          duration,
+          discovery,
+          sourceMode,
+        };
+        try {
+          const playlist = buildPlaylist(params);
+          navigate("/playlist", { state: { params, playlist } });
+        } catch (err) {
+          console.error("❌ buildPlaylist failed:", err);
+        }
+      }}
+      className="px-6 py-2 rounded-full text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-white transition-all shadow-[0_0_14px_rgba(255,193,7,0.4)] border border-amber-300"
+    >
+      Continue Journey
+    </button>
+
+    {/* 🎶 Go To Music Library (Cyan) */}
+    <button
+      onClick={() => navigate("/music-library")}
+      className="px-5 py-2 rounded-full text-sm font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg transition"
+    >
+      Go To Music Library
+    </button>
+  </div>
+
+  <p className="text-[10px] text-neutral-400 text-center max-w-[340px] leading-tight mt-3">
+    Tip: Tap the mic to speak (auto-stops after 30 s of silence), or tap chips to set your journey.
+  </p>
+</div>
+
+      </div>
+    </div>
+  );
+}
+
+// ---------- Subcomponents ----------
+function SelectorRow({ title, options, selected, onSelect, activeColor }: any) {
+  return (
+    <div>
+      <p className="text-xs font-semibold mb-1">{title}</p>
+      <div className="flex gap-2 overflow-x-auto px-1 py-1.5 rounded-md bg-white/5">
+        {options.map((opt: string) => (
+          <button
+            key={opt}
+            onClick={() => onSelect(opt)}
+            className={`px-3 py-1.5 rounded-full text-xs ${
+              selected === opt
+                ? activeColor === "pink"
+                  ? "bg-pink-600 text-white"
+                  : "bg-cyan-600 text-white"
+                : "bg-white/10 text-neutral-300 hover:bg-white/15"
+            }`}
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Slider({ label, value, setValue, color }: any) {
+  return (
+    <div className="flex flex-col items-center translate-y-3">
+      <p className={`text-[11px] mb-1 ${color === "pink" ? "text-pink-200" : "text-cyan-200"}`}>{label}</p>
+      <input
+        type="range"
+        min={label === "Duration" ? 5 : 0}
+        max={label === "Duration" ? 180 : 100}
+        step={label === "Duration" ? 5 : 5}
+        value={value}
+        onChange={(e) => setValue(Number(e.target.value))}
+        className={color === "pink" ? "accent-pink-400" : "accent-cyan-400"}
+        style={{
+          writingMode: "vertical-lr" as any,
+          direction: "rtl",
+          width: "14px",
+          height: "320px",
+          background: "linear-gradient(180deg,#ffffff24,#ffffff24)",
+          borderRadius: "999px",
+          cursor: "pointer",
+        }}
+      />
+      <p className="text-[11px] mt-1">{label === "Duration" ? `${value}m` : `${value}%`}</p>
+    </div>
+  );
+}
+
+function Wheel({ topLabel, topValue, bottomLabel, bottomValue, color1, color2 }: any) {
+  const grad = color1 === "pink" ? "from-pink-500 to-cyan-500" : "from-cyan-500 to-pink-500";
+  const topAccent = color1 === "pink" ? "text-pink-400" : "text-cyan-400";
+  const bottomAccent = color2 === "pink" ? "text-pink-400" : "text-cyan-400";
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className={`relative w-[180px] h-[180px] rounded-full p-[3px] bg-gradient-to-r ${grad}`}>
+        <div className="w-full h-full rounded-full bg-black/80 border border-white/10 flex flex-col items-center justify-center">
+          <p className="text-[11px] text-neutral-300">{topLabel}</p>
+          <p className={`text-lg font-semibold ${topAccent}`}>{topValue}</p>
+          <p className="text-[11px] text-neutral-300 mt-1">{bottomLabel}</p>
+          <p className={`text-lg font-semibold ${bottomAccent}`}>{bottomValue}</p>
+        </div>
+      </div>
+      <p className="text-[11px] text-neutral-400 mt-2">{topLabel} → {bottomLabel}</p>
+    </div>
+  );
+}
+
+function SourceButton({ label, mode, active, setMode, icon }: any) {
+  const isActive = active === mode;
+  return (
+    <button
+      onClick={() => setMode(mode)}
+      className={`flex items-center gap-2 text-xs px-4 py-2 rounded-full font-semibold transition-all border ${
+        isActive
+          ? "bg-cyan-600 hover:bg-cyan-500 text-white shadow-[0_0_16px_rgba(34,211,238,0.5)] border-cyan-400"
+          : "bg-white/10 text-neutral-300 hover:bg-white/20 border-white/10"
+      }`}
+    >
+      <span className="text-base">{icon}</span>
+      <span>{label}</span>
+    </button>
+  );
+}

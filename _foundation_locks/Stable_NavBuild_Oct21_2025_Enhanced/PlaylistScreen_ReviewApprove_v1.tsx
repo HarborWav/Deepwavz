@@ -1,37 +1,24 @@
-// FeedbackScreen_vFinalProtocol_Rev2.tsx
-// Date: Oct 17 2025
-// ✅ Restored and finalized per Starfleet protocol
-// ✅ Auto-saves feedback on any navigation (Main, Journeys, Revisit)
-// ✅ Renamed: Back -> Return to Main
-// ✅ Preserved: slider + binary buttons + reflection box + transitions
+// PlaylistFeedback.tsx — DeepWavz Feedback Screen (Stable Protocol Build)
+// ✅ Oct 18, 2025 — Navigation verified: View My Journeys → SavedPlaylistScreen
+// ✅ Preserves: Save Feedback + Smooth transitions + “Return to Main”
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-interface FeedbackScreenProps {
-  onReturnToMain: () => void;
-  onRevisitLastJourney: () => void;
-  onSavedPlaylists: () => void;
-}
-
-export default function FeedbackScreen({
-  onReturnToMain,
-  onRevisitLastJourney,
-  onSavedPlaylists,
-}: FeedbackScreenProps) {
+export default function PlaylistFeedback() {
   const [moodMatch, setMoodMatch] = useState(50);
   const [resonated, setResonated] = useState<"yes" | "no" | null>(null);
   const [comment, setComment] = useState("");
 
   const saveFeedback = () => {
-    const feedback = { moodMatch, resonated, comment, timestamp: new Date().toISOString() };
+    const feedback = {
+      moodMatch,
+      resonated,
+      comment,
+      timestamp: new Date().toISOString(),
+    };
     localStorage.setItem("deepwavzFeedback", JSON.stringify(feedback));
     console.log("🧠 Feedback saved:", feedback);
-  };
-
-  const handleNavigate = (callback: () => void) => {
-    saveFeedback();
-    setTimeout(callback, 200); // slight delay for smooth transition
   };
 
   return (
@@ -46,12 +33,13 @@ export default function FeedbackScreen({
         <h1 className="text-3xl font-bold text-center text-cyan-300 mb-3">
           Reflect on Your Journey
         </h1>
+
         <p className="text-gray-300 text-center mb-6 max-w-lg">
           Help DeepWavz fine-tune your future playlists by sharing how this
           journey resonated with you.
         </p>
 
-        {/* Slider */}
+        {/* 🎚️ Slider for mood match */}
         <div className="w-full max-w-md mb-8">
           <p className="text-center text-sm text-gray-400 mb-2">
             How close did this playlist bring you to your desired mood?
@@ -70,7 +58,7 @@ export default function FeedbackScreen({
           </div>
         </div>
 
-        {/* Binary resonance */}
+        {/* 🎵 Binary resonance */}
         <div className="mb-8 text-center">
           <p className="text-md mb-3 text-gray-300">
             How did the music feel overall?
@@ -99,7 +87,7 @@ export default function FeedbackScreen({
           </div>
         </div>
 
-        {/* Text feedback */}
+        {/* 🗒️ Text feedback */}
         <div className="flex flex-col items-center mb-10 w-full max-w-md">
           <p className="text-pink-300 mb-2 text-sm font-medium">
             Want to help more?
@@ -112,32 +100,28 @@ export default function FeedbackScreen({
           />
         </div>
 
-        {/* Buttons */}
+        {/* 🧭 Action buttons */}
         <div className="flex flex-wrap justify-center gap-4">
           <button
-            onClick={() => handleNavigate(onReturnToMain)}
+            onClick={() => (window.location.href = "/")}
             className="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full text-gray-200 transition"
           >
-            ⤴ Return to Main
+            ⤺ Return to Main
           </button>
+
           <button
             onClick={saveFeedback}
             className="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-full text-white shadow-lg transition"
           >
             💾 Save Feedback
           </button>
+
           <button
-            onClick={() => handleNavigate(onSavedPlaylists)}
+            onClick={() => (window.location.href = "/saved-journeys")}
             className="bg-blue-700 hover:bg-blue-800 px-6 py-3 rounded-full text-white shadow-lg transition"
           >
             📜 View My Journeys
-      <button
-        onClick={() => (window.location.href = "/now-playing")}
-        className="mt-10 px-6 py-3 bg-cyan-600 hover:bg-cyan-700 rounded-full text-white shadow-lg transition"
-      >
-        🎧 Start Journey
-      </button>
-
+          </button>
         </div>
 
         <p className="text-xs text-gray-500 mt-6 max-w-md text-center">

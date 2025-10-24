@@ -54,7 +54,7 @@ const EntryScreen: React.FC = () => {
             className="relative z-10 text-center select-none cursor-pointer"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 2 }}
+            transition={{ duration: 0 }}
           >
             <h1 className="text-5xl font-semibold text-blue-100 mb-6 drop-shadow-lg">
               DeepWavz

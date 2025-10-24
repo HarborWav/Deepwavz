@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-b from-[#0a0f2a] to-[#020617] text-[#e6ecff];
+  }
+
+  h1, h2, h3 {
+    @apply text-[#f0f6ff] drop-shadow-md;
+  }
+
+  button {
+    @apply bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg rounded-xl;
+  }
+
+  input, select {
+    @apply bg-slate-800 text-[#e6ecff] border border-slate-600 rounded-md p-2;
+  }
+}
+

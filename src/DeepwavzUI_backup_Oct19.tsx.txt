@@ -215,38 +215,40 @@ export default function DeepwavzUI() {
         <Slider label="Discovery" value={discovery} setValue={setDiscovery} color="pink" />
       </div>
 
-      {/* Buttons */}
-      <div className="flex flex-col items-center justify-center mt-6 pb-[10vh]">
-        <button
-          onClick={() => setScreen("playlist")}
-          className="px-6 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 transition-all shadow-[0_0_14px_rgba(255,255,255,0.15)] border border-white/10 mb-3"
-        >
-          Continue Journey
-        <button
-  onClick={() => navigate("/playlist")}
-  className="px-6 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 text-white shadow-md transition mb-3"
->
-  <button
-  onClick={() => navigate("/playlist")}
-  className="px-6 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 text-white shadow-md transition mb-3"
->
-  Continue Journey
-</button>
+   {/* Buttons */}
+<div className="flex flex-col items-center justify-center mt-6 pb-[10vh]">
 
-<button
-  onClick={() => (window.location.href = "/music-library")}
-  className="px-6 py-2 rounded-full text-sm font-semibold bg-cyan-600 hover:bg-cyan-700 text-white shadow-lg transition mb-3"
->
-  🎶 View Music Library
-</button>
-        <p className="text-[10px] text-neutral-400 text-center max-w-[340px] leading-tight">
-          Tip: Tap the mic to speak (auto-stops after 30 s of silence), or tap
-          chips to set your journey.
-        </p>
-      </div>
-    </div>
-  );
-}
+  {/* Continue Journey */}
+  <button
+    onClick={() => navigate("/playlist")}
+    className="px-6 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 text-white shadow-md transition mb-3"
+  >
+    Continue Journey
+  </button>
+
+  {/* View Music Library */}
+  <button
+    onClick={() => navigate("/music-library")}
+    className="px-6 py-2 rounded-full text-sm font-semibold bg-cyan-600 hover:bg-cyan-700 text-white shadow-lg transition mb-3"
+  >
+    🎶 View Music Library
+  </button>
+
+  <p className="text-[10px] text-neutral-400 text-center max-w-[340px] leading-tight">
+    Tip: Tap the mic to speak (auto-stops after 30 s of silence), or tap chips to set your journey.
+  </p>
+</div>  {/* closes buttons container */}
+
+</div>  {/* closes outer screen wrapper from return( */}
+
+);        // ✅ end of return
+}          // ✅ end of component function
+
+export default DeepwavzUI;
+
+
+
+
 
 /* ---------- Subcomponents ---------- */
 function SelectorRow({ title, options, selected, onSelect, activeColor }: any) {

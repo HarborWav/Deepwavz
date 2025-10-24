@@ -20,3 +20,15 @@
   }
 }
 
+/* ───────────────  🔧 Calm-Red / Soft-Pink Overrides  ─────────────── */
+@layer base {
+  /* Soften Tailwind’s pink-600 (used by “Calm”, “Meditating”, etc.) */
+  .bg-pink-600 {
+    background-color: #E65BAA !important; /* soft rose-magenta */
+  }
+
+  /* Slightly warm and mute Tailwind’s red-600 if used anywhere */
+  .bg-red-600 {
+    background-color: #E45E5E !important; /* gentle coral red */
+  }
+}

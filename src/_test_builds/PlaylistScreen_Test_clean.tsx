@@ -1,7 +1,10 @@
-// Adapter wrapper — safely connects DeepwavzUI to the restored review screen
+// PlaylistScreen_Test_clean.tsx
+// Adapter wrapper — connects DeepwavzUI to the latest stable Playlist Review screen
+// Confirmed clean build for Stable_NavBuild_Oct21_2025
+
 import React from "react";
-import PlaylistScreenReviewApprove from "../screens/PlaylistScreen_ReviewApprove_v1";
+import PlaylistScreen_ReviewApprove_v1 from "../Screens/PlaylistScreen_ReviewApprove_v1";
 
 export default function PlaylistScreen_Test_clean(props: any) {
-  return <PlaylistScreenReviewApprove {...props} />;
+  return <PlaylistScreen_ReviewApprove_v1 {...props} />;
 }

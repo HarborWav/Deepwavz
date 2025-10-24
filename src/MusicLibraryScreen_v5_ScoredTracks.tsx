@@ -64,7 +64,7 @@ const MusicLibraryScreen_v5_ScoredTracks: React.FC = () => {
           title: t.title ?? "Unknown Title",
           artist: t.artist ?? "Unknown Artist",
           album: t.album ?? "Unknown Album",
-          genre: t.genre ?? "Unknown",
+          genre: t.genre || "Unknown",
           duration: typeof t.duration === "number" ? t.duration : 0,
           mood: t.mood ?? {},
           modified: t.modified ?? undefined,

@@ -1,103 +1,117 @@
-// ===============================================
-// 🌊 DeepWavz Playlist Builder – Protocol Stable v1
-// ===============================================
-// Purpose: Generate emotionally intelligent playlists
-// that move the listener from Current ➜ Desired mood,
-// factoring in environment, activity, and duration.
-// Safe to use with existing DeepWavz foundation build
-// ===============================================
+// playlistBuilder_v1_ProtocolStable_v2.ts
+// 🎧 DeepWavz Playlist Builder (Protocol Stable v2.1)
+// ✅ Safe for Stable_NavBuild_Oct21_2025 foundation
+// ✅ Reads from localMusicLibrary.json when sourceMode = "local"
+// ✅ Filters by both Mood + Genre selections
+// ✅ Supports remix replacements for rejected tracks
+// ✅ Includes detailed console logs
 
-console.log("✅ DeepWavz builder loaded from src/utils (Track export active)");
+export async function buildPlaylist(journey: Record<string, any>) {
+  const {
+    currentMood = "Neutral",
+    desiredMood = "Calm",
+    environment = "Home",
+    activity = "Relaxing",
+    duration = 30,
+    discovery = 50,
+    sourceMode = "streaming",
+  } = journey;
 
-import { moodNames, environments, activities } from "../data/contextData";
+  try {
+    // 🌐 STREAMING MODE (Mock)
+    if (sourceMode === "streaming") {
+      const mock = Array.from({ length: 12 }).map((_, i) => ({
+        title: `${desiredMood} Unknown Wave ${i + 1}`,
+        artist: "Working Out Soundlab",
+        album: "Motivated Unknown",
+        genre: desiredMood,
+        moodFit: Math.round(Math.random() * 100),
+        energy: Math.round(Math.random() * 100),
+        valence: Math.round(Math.random() * 100),
+      }));
 
-// ---------- Types ----------
-export interface Track {
-  title: string;
-  artist: string;
-  moodFit: number;
-  energy: number;
-  valence: number;
-  url: string;
+      // 🔀 Randomize a bit to make remixes visibly different
+      return shuffle(mock).slice(0, 10);
+    }
+
+    // 💽 LOCAL MODE (Read from JSON)
+    const res = await fetch("/localMusicLibrary.json", { cache: "no-cache" });
+    const data = await res.json();
+
+    // 🎚 Pull user-selected genres from Music Library
+    const selectedGenres = JSON.parse(
+      localStorage.getItem("dw_library_selectedGenres") || "[]"
+    );
+
+    // 🧘 Mood-based filtering
+    const moodKey = (currentMood || "Relaxed").toLowerCase();
+    const desiredKey = (desiredMood || "Calm").toLowerCase();
+
+    const list = Array.isArray(data)
+      ? data
+          .filter((t: any) => {
+            const matchesMood =
+              !t.mood ||
+              String(t.mood).toLowerCase() === moodKey ||
+              String(t.mood).toLowerCase() === desiredKey;
+            const matchesGenre =
+              selectedGenres.length === 0 ||
+              selectedGenres.includes((t.genre || "Unknown").trim());
+            return matchesMood && matchesGenre;
+          })
+          .slice(0, 15)
+      : [];
+
+    console.groupCollapsed("🎧 DeepWavz Playlist Builder Debug");
+    console.log("Current Mood:", currentMood);
+    console.log("Desired Mood:", desiredMood);
+    console.log("Selected Genres:", selectedGenres);
+    console.log("Filtered Results:", list.length);
+    console.groupEnd();
+
+    // Shuffle to get a more natural mix
+    return shuffle(list).slice(0, 10);
+  } catch (err) {
+    console.error("PlaylistBuilder_v1_ProtocolStable_v2 error:", err);
+    return [];
+  }
 }
 
-// ---------- Main Builder ----------
-export function buildPlaylist({
-  currentMood,
-  desiredMood,
-  environment,
-  activity,
-  duration,
-  discovery,
-}: {
-  currentMood: string;
-  desiredMood: string;
-  environment: string;
-  activity: string;
-  duration: number;
-  discovery: number;
-}): Track[] {
-  console.log("🎧 Building playlist for journey:", {
-    currentMood,
-    desiredMood,
-    environment,
-    activity,
-    duration,
-    discovery,
+/**
+ * 🔁 remixRejectedTracks
+ * Swaps out all rejected tracks with random new ones from a fresh build.
+ */
+export async function remixRejectedTracks(
+  journey: Record<string, any>,
+  prevTracks: any[],
+  rejectedIndices: number[]
+) {
+  console.group("🔁 Remix Cycle — DeepWavz");
+  console.log("Rejected indices:", rejectedIndices);
+  const fresh = await buildPlaylist(journey);
+  console.log("Fresh pool size:", fresh.length);
+
+  const remixed = [...prevTracks];
+  rejectedIndices.forEach((i) => {
+    const replacement = fresh[Math.floor(Math.random() * fresh.length)];
+    if (replacement) {
+      remixed[i] = replacement;
+      console.log(`🎵 Replaced track ${i}:`, replacement.title);
+    }
   });
 
-  // 🧠 Determine energy and valence based on mood
-  const baseEnergy = moodEnergy(desiredMood);
-  const baseValence = moodValence(desiredMood);
-
-  // 🎵 Generate 10 mock tracks
-  const songs: Track[] = Array.from({ length: 10 }).map((_, i) => ({
-    title: `${desiredMood} Wave ${i + 1}`,
-    artist: `${activity} Soundlab`,
-    moodFit: Math.random() * 0.4 + 0.6,
-    energy: baseEnergy + (Math.random() - 0.5) * 0.1,
-    valence: baseValence + (Math.random() - 0.5) * 0.1,
-    url: `/audio/${desiredMood ? desiredMood.toLowerCase() : "neutral"}_${
-      i + 1
-    }.mp3`,
-  }));
-
-  return songs;
+  console.groupEnd();
+  return remixed;
 }
 
-// ---------- Helper Functions ----------
-function moodEnergy(mood: string) {
-  const map: Record<string, number> = {
-    Happy: 0.8,
-    Calm: 0.3,
-    Relaxed: 0.4,
-    Energized: 0.9,
-    Focused: 0.6,
-    Romantic: 0.5,
-    Sad: 0.2,
-    Tired: 0.25,
-    Motivated: 0.7,
-    Inspired: 0.75,
-    Neutral: 0.5,
-  };
-  return map[mood] ?? 0.5;
+/**
+ * 🔀 Utility: Fisher-Yates Shuffle
+ */
+function shuffle<T>(array: T[]): T[] {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
-
-function moodValence(mood: string) {
-  const map: Record<string, number> = {
-    Happy: 0.9,
-    Calm: 0.8,
-    Relaxed: 0.85,
-    Energized: 0.8,
-    Focused: 0.6,
-    Romantic: 0.75,
-    Sad: 0.2,
-    Tired: 0.4,
-    Motivated: 0.7,
-    Inspired: 0.8,
-    Neutral: 0.5,
-  };
-  return map[mood] ?? 0.5;
-}
-export type { Track };
-
