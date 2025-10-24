@@ -9,16 +9,22 @@ export default function PlaylistScreen_ReviewApprove_v1() {
   const [playlist, setPlaylist] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [remixing, setRemixing] = useState(false);
+  const [journey, setJourney] = useState<any | null>(null);
   const navigate = useNavigate();
 
-  // Load playlist from journey
+  // 🪶 Load journey dynamically so subtitle updates once localStorage is ready
   useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem("dw_current_journey") || "null");
+    if (stored) setJourney(stored);
+  }, []);
+
+  // 🧠 Load playlist based on current journey
+  useEffect(() => {
+    if (!journey) return;
     (async () => {
       setLoading(true);
       try {
-        const storedJourney =
-          JSON.parse(localStorage.getItem("dw_current_journey") || "null") || {};
-        const list = await buildPlaylist(storedJourney);
+        const list = await buildPlaylist(journey);
         setPlaylist(list);
       } catch (e) {
         console.error(e);
@@ -26,9 +32,9 @@ export default function PlaylistScreen_ReviewApprove_v1() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [journey]);
 
-  // Toggle rejection
+  // 🎵 Toggle rejection state
   const toggleReject = (index: number) => {
     setPlaylist((p) =>
       p.map((t, i) => (i === index ? { ...t, rejected: !t.rejected } : t))
@@ -37,33 +43,18 @@ export default function PlaylistScreen_ReviewApprove_v1() {
 
   // 🎧 Proper remix logic aligned with ProtocolStable_v2.1
   const handleRemix = async () => {
+    if (!journey) return;
     try {
       setRemixing(true);
-
-      // find all rejected indices
       const rejectedIndices = playlist
         .map((t, i) => (t.rejected ? i : -1))
         .filter((i) => i !== -1);
-
       if (rejectedIndices.length === 0) return;
-
-      // read current journey
-      const journey =
-        JSON.parse(localStorage.getItem("dw_current_journey") || "null") || {
-          currentMood: "Neutral",
-          desiredMood: "Calm",
-          environment: "Home",
-          activity: "Relaxing",
-        };
 
       console.log("🎧 Remix call with indices:", rejectedIndices);
       const remixed = await remixRejectedTracks(journey, playlist, rejectedIndices);
-
-      if (Array.isArray(remixed)) {
-        setPlaylist(remixed);
-      } else {
-        console.warn("⚠️ remixRejectedTracks returned no array; keeping playlist.");
-      }
+      if (Array.isArray(remixed)) setPlaylist(remixed);
+      else console.warn("⚠️ remixRejectedTracks returned no array; keeping playlist.");
     } catch (err) {
       console.error("❌ Remix failed:", err);
     } finally {
@@ -71,7 +62,8 @@ export default function PlaylistScreen_ReviewApprove_v1() {
     }
   };
 
-  if (loading)
+  // 🌀 Loading State
+  if (loading || !journey)
     return (
       <div
         style={{
@@ -87,6 +79,7 @@ export default function PlaylistScreen_ReviewApprove_v1() {
       </div>
     );
 
+  // 🎨 Main Screen Layout
   return (
     <div
       style={{
@@ -102,9 +95,14 @@ export default function PlaylistScreen_ReviewApprove_v1() {
       <h1 style={{ fontSize: "22px", color: "#22d3ee", marginBottom: 4 }}>
         🎵 Your Journey Playlist
       </h1>
+
+      {/* 🌊 Dynamic subtitle */}
       <p style={{ fontSize: "13px", color: "#bbb", marginBottom: 20 }}>
-        From <span style={{ color: "#22d3ee" }}>Neutral</span> →{" "}
-        <span style={{ color: "#ffc107" }}>Calm</span> · Meditating at Home
+        From{" "}
+        <span style={{ color: "#22d3ee" }}>{journey.currentMood}</span> →{" "}
+        <span style={{ color: "#ffc107" }}>{journey.desiredMood}</span> ·{" "}
+        {journey.activity || "Loading activity..."} in{" "}
+        {journey.environment || "Loading environment..."}
       </p>
 
       <div
@@ -168,6 +166,7 @@ export default function PlaylistScreen_ReviewApprove_v1() {
         ))}
       </div>
 
+      {/* 🧭 Navigation Buttons */}
       <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
         <button
           onClick={() => navigate("/journey-setup")}
