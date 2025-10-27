@@ -1,232 +1,137 @@
+// 🎵 PlaylistScreen_ReviewApprove_v1.tsx
+// ✅ Stable_NavBuild_Oct21_2025 — Restored with PlaylistBuilder_v2_ProtocolStable_v2_4 linkage
+// ✅ Includes Remix + Reject + Genre display + navigation consistency
+// ✅ Reads from localStorage (dw_current_journey + dw_library_selectedGenres)
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  buildPlaylist,
-  remixRejectedTracks,
-} from "@/Foundations/playlistBuilder_v1_ProtocolStable_v2_Backup_Oct22_2025";
+import { buildPlaylist, remixRejectedTracks } from "@/Foundations/playlistBuilder_v2_ProtocolStable_v2_4";
 
 export default function PlaylistScreen_ReviewApprove_v1() {
   const [playlist, setPlaylist] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [remixing, setRemixing] = useState(false);
-  const [journey, setJourney] = useState<any | null>(null);
+  const [rejected, setRejected] = useState<number[]>([]);
   const navigate = useNavigate();
 
-  // 🪶 Load journey dynamically so subtitle updates once localStorage is ready
+  // 🪶 Load current journey + genres
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("dw_current_journey") || "null");
-    if (stored) setJourney(stored);
-  }, []);
-
-  // 🧠 Load playlist based on current journey
-  useEffect(() => {
-    if (!journey) return;
-    (async () => {
+    async function load() {
       setLoading(true);
       try {
-        const list = await buildPlaylist(journey);
-        setPlaylist(list);
-      } catch (e) {
-        console.error(e);
+        const journey = JSON.parse(localStorage.getItem("dw_current_journey") || "{}");
+        const storedGenres = JSON.parse(localStorage.getItem("dw_library_selectedGenres") || "[]");
+        const fullJourney = { ...journey, selectedGenres: storedGenres };
+
+        const result = await buildPlaylist(fullJourney);
+        console.log("🎧 Built playlist:", result.length, "tracks");
+        setPlaylist(result);
+      } catch (err) {
+        console.error("Playlist load error:", err);
       } finally {
         setLoading(false);
       }
-    })();
-  }, [journey]);
+    }
+    load();
+  }, []);
 
-  // 🎵 Toggle rejection state
+  // 💬 Reject / Approve
   const toggleReject = (index: number) => {
-    setPlaylist((p) =>
-      p.map((t, i) => (i === index ? { ...t, rejected: !t.rejected } : t))
+    setRejected(prev => 
+      prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
     );
   };
 
-  // 🎧 Proper remix logic aligned with ProtocolStable_v2.1
-  const handleRemix = async () => {
-    if (!journey) return;
+  // 🔁 Remix rejected songs
+  const remix = async () => {
+    setRemixing(true);
     try {
-      setRemixing(true);
-      const rejectedIndices = playlist
-        .map((t, i) => (t.rejected ? i : -1))
-        .filter((i) => i !== -1);
-      if (rejectedIndices.length === 0) return;
+      const journey = JSON.parse(localStorage.getItem("dw_current_journey") || "{}");
+      const storedGenres = JSON.parse(localStorage.getItem("dw_library_selectedGenres") || "[]");
+      const fullJourney = { ...journey, selectedGenres: storedGenres };
 
-      console.log("🎧 Remix call with indices:", rejectedIndices);
-      const remixed = await remixRejectedTracks(journey, playlist, rejectedIndices);
-      if (Array.isArray(remixed)) setPlaylist(remixed);
-      else console.warn("⚠️ remixRejectedTracks returned no array; keeping playlist.");
+      const updated = await remixRejectedTracks(fullJourney, playlist, rejected);
+      setPlaylist(updated);
+      setRejected([]);
     } catch (err) {
-      console.error("❌ Remix failed:", err);
+      console.error("Remix error:", err);
     } finally {
       setRemixing(false);
     }
   };
 
-  // 🌀 Loading State
-  if (loading || !journey)
+  if (loading) {
     return (
-      <div
-        style={{
-          height: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#0a0b16",
-          color: "white",
-        }}
-      >
-        <p>Loading your journey playlist…</p>
+      <div className="min-h-screen flex flex-col items-center justify-center text-neutral-300">
+        <p>🎶 Building your personalized playlist...</p>
       </div>
     );
+  }
 
-  // 🎨 Main Screen Layout
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#0a0b16",
-        color: "white",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        padding: "24px",
-      }}
-    >
-      <h1 style={{ fontSize: "22px", color: "#22d3ee", marginBottom: 4 }}>
-        🎵 Your Journey Playlist
-      </h1>
+    <div className="min-h-screen bg-[#0a0b16] text-white flex flex-col items-center py-8 px-4">
+      <h1 className="text-2xl font-semibold text-cyan-300 mb-2">Your Playlist</h1>
+      <p className="text-sm text-neutral-400 mb-6">Review, reject, or remix before starting your journey.</p>
 
-      {/* 🌊 Dynamic subtitle */}
-      <p style={{ fontSize: "13px", color: "#bbb", marginBottom: 20 }}>
-        From{" "}
-        <span style={{ color: "#22d3ee" }}>{journey.currentMood}</span> →{" "}
-        <span style={{ color: "#ffc107" }}>{journey.desiredMood}</span> ·{" "}
-        {journey.activity || "Loading activity..."} in{" "}
-        {journey.environment || "Loading environment..."}
-      </p>
-
-      <div
-        style={{
-          width: "100%",
-          maxWidth: 520,
-          borderRadius: 12,
-          overflow: "hidden",
-          boxShadow: "0 0 10px rgba(255,255,255,0.05)",
-        }}
-      >
+      {/* Playlist */}
+      <div className="w-full max-w-2xl space-y-2">
         {playlist.map((track, i) => (
           <div
             key={i}
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "12px 16px",
-              background: i % 2 === 0 ? "#0f101c" : "#151726",
-              borderBottom: "1px solid rgba(255,255,255,0.05)",
-            }}
+            className={`p-3 rounded-lg border flex justify-between items-center ${
+              rejected.includes(i)
+                ? "border-pink-500 bg-white/5"
+                : "border-white/10 bg-white/5 hover:bg-white/10"
+            }`}
           >
             <div>
-              <p style={{ fontSize: 14, fontWeight: 600 }}>
-                {track.title || `Wave ${i + 1}`}
-              </p>
-              <p style={{ fontSize: 11, color: "#888" }}>
-                {track.artist || "AI Curated"} · {track.mood || "Calm"}
+              <p className="font-semibold text-sm">{track.title}</p>
+              <p className="text-xs text-neutral-400">
+                {track.artist} — {track.genre || "Unknown"}
               </p>
             </div>
-
             <button
               onClick={() => toggleReject(i)}
-              title={track.rejected ? "Rejected" : "Keep"}
-              style={{
-                width: 40,
-                height: 40,
-                background: "transparent",
-                border: "none",
-                cursor: "pointer",
-                transform: track.rejected ? "rotate(180deg)" : "rotate(0deg)",
-                transition: "transform 0.4s ease",
-              }}
+              className={`text-xs px-3 py-1 rounded-full transition ${
+                rejected.includes(i)
+                  ? "bg-pink-600 hover:bg-pink-500"
+                  : "bg-cyan-600 hover:bg-cyan-500"
+              }`}
             >
-              <span
-                style={{
-                  fontSize: 26,
-                  color: track.rejected ? "#ff6f91" : "#22d3ee",
-                  textShadow: track.rejected
-                    ? "0 0 10px rgba(255,111,145,0.8)"
-                    : "0 0 10px rgba(34,211,238,0.8)",
-                  display: "inline-block",
-                  transition: "color 0.4s ease, text-shadow 0.4s ease",
-                }}
-              >
-                🎵
-              </span>
+              {rejected.includes(i) ? "Rejected" : "Keep"}
             </button>
           </div>
         ))}
       </div>
 
-      {/* 🧭 Navigation Buttons */}
-      <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
+      {/* Remix + Continue */}
+      <div className="flex gap-3 mt-8">
         <button
-          onClick={() => navigate("/journey-setup")}
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255,193,7,1) 0%, rgba(255,218,121,1) 100%)",
-            color: "white",
-            border: "none",
-            borderRadius: 999,
-            padding: "8px 20px",
-            fontWeight: 600,
-            cursor: "pointer",
-            boxShadow: "0 0 10px rgba(255,193,7,0.5)",
-          }}
+          onClick={remix}
+          disabled={remixing || rejected.length === 0}
+          className={`px-5 py-2 rounded-full text-sm font-semibold ${
+            remixing || rejected.length === 0
+              ? "bg-white/10 text-gray-400 cursor-not-allowed"
+              : "bg-pink-600 hover:bg-pink-500 text-white"
+          }`}
         >
-          ⤺ Back to Setup
-        </button>
-
-        <button
-          disabled={!playlist.some((t) => t.rejected) || remixing}
-          onClick={handleRemix}
-          style={{
-            background: playlist.some((t) => t.rejected)
-              ? "#22d3ee"
-              : "rgba(255,255,255,0.1)",
-            color: playlist.some((t) => t.rejected) ? "white" : "#777",
-            border: "none",
-            borderRadius: 999,
-            padding: "8px 20px",
-            fontWeight: 600,
-            cursor: playlist.some((t) => t.rejected) ? "pointer" : "default",
-            boxShadow: playlist.some((t) => t.rejected)
-              ? "0 0 10px rgba(34,211,238,0.6)"
-              : "none",
-            transition: "all 0.3s ease",
-          }}
-        >
-          {remixing ? "Remixing..." : "🎧 Remix"}
+          {remixing ? "Remixing..." : "Remix Rejected"}
         </button>
 
         <button
           onClick={() => navigate("/now-playing")}
-          style={{
-            background: "#ffc107",
-            color: "white",
-            border: "none",
-            borderRadius: 999,
-            padding: "8px 20px",
-            fontWeight: 600,
-            cursor: "pointer",
-            boxShadow: "0 0 10px rgba(255,193,7,0.5)",
-          }}
+          className="px-5 py-2 rounded-full text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-white shadow-md"
         >
-          🚀 Start Journey
+          Continue Journey
         </button>
       </div>
 
-      <p style={{ fontSize: 11, color: "#888", marginTop: 10 }}>
-        Tap 🎵 to reject (pink), then Remix to replace.
-      </p>
+      <button
+        onClick={() => navigate("/journey-setup")}
+        className="mt-6 text-xs text-cyan-400 underline hover:text-cyan-300"
+      >
+        ⤺ Back to Setup
+      </button>
     </div>
   );
 }
