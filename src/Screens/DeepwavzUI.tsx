@@ -1,7 +1,10 @@
-// 🌊 DeepwavzUI.tsx — Stable_UI_GoldContinue_Reboot_Oct23_2025
+// 🌊 DeepwavzUI.tsx — Stable_UI_GoldContinue_Reboot_Oct23_2025 + RenderCheck
 // ✅ Restores router-based navigation (no internal screen swap)
-// ✅ “Continue Journey” now saves journey & navigates to /playlist
+// ✅ “Continue Journey” saves journey & navigates to /playlist
 // ✅ Retains mic logic, wheels, sliders, and color standards
+// ✅ Adds bottom indicator <p> to confirm visible render
+
+console.log("🚀 DeepwavzUI (GoldContinue) loaded successfully");
 
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -67,7 +70,26 @@ export default function DeepwavzUI() {
     recognitionRef.current = r;
   }, []);
 
-  const toggleMic = () => {
+  // 🧭 Bridge — Keep library genres persistent between screens
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("dw_library_selectedGenres");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          console.log("🌊 Deepwavz Bridge: found saved genres:", parsed);
+        } else {
+          console.log("🌊 Deepwavz Bridge: no saved genres or empty array.");
+        }
+      } else {
+        console.log("🌊 Deepwavz Bridge: no localStorage key found yet.");
+      }
+    } catch (err) {
+      console.warn("⚠️ Deepwavz Bridge parse error:", err);
+    }
+  }, []);
+ 
+ const toggleMic = () => {
     const r = recognitionRef.current;
     if (!r) return;
     try {
@@ -184,7 +206,8 @@ export default function DeepwavzUI() {
                   sourceMode,
                 };
                 localStorage.setItem("dw_current_journey", JSON.stringify(journey));
-                navigate("/playlist");
+                const storedGenres = JSON.parse(localStorage.getItem("dw_library_selectedGenres") || "[]");
+                navigate("/playlist", { state: { selectedGenres: storedGenres } });
               }}
               className="px-6 py-2 rounded-full text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-white transition-all shadow-[0_0_14px_rgba(255,193,7,0.4)] border border-amber-300"
             >
@@ -203,6 +226,9 @@ export default function DeepwavzUI() {
           <p className="text-[10px] text-neutral-400 text-center max-w-[340px] leading-tight mt-3">
             Tip: Tap the mic to speak (auto-stops after 30s of silence), or tap chips to set your journey.
           </p>
+
+          {/* ✅ Added visible indicator */}
+          <p className="text-sm text-cyan-300 mt-6">DeepwavzUI screen rendering ✅</p>
         </div>
 
       </div>

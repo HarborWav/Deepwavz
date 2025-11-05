@@ -1,0 +1,74 @@
+{
+  "Happy": {
+    "compatible_environments": ["Home", "Outdoors", "Beach", "Cafe"],
+    "suggested_activities": ["Walking", "Cooking", "Relaxing"],
+    "energy": 65,
+    "transition_targets": ["Motivated", "Inspired", "Romantic"]
+  },
+  "Sad": {
+    "compatible_environments": ["Home", "In Bed", "Outdoors"],
+    "suggested_activities": ["Reading", "Relaxing", "Walking"],
+    "energy": 15,
+    "transition_targets": ["Calm", "Relaxed", "Neutral"]
+  },
+  "Excited": {
+    "compatible_environments": ["Gym", "Outdoors", "Beach", "Cafe"],
+    "suggested_activities": ["Working Out", "Running", "Walking"],
+    "energy": 80,
+    "transition_targets": ["Motivated", "Happy", "Inspired"]
+  },
+  "Calm": {
+    "compatible_environments": ["Home", "Outdoors", "Beach", "In Bed"],
+    "suggested_activities": ["Meditating", "Reading", "Relaxing", "Sleeping"],
+    "energy": 25,
+    "transition_targets": ["Relaxed", "Focused", "Inspired"]
+  },
+  "Relaxed": {
+    "compatible_environments": ["Home", "Beach", "Outdoors", "In Bed"],
+    "suggested_activities": ["Relaxing", "Reading", "Sleeping"],
+    "energy": 30,
+    "transition_targets": ["Calm", "Romantic", "Inspired"]
+  },
+  "Anxious": {
+    "compatible_environments": ["Home", "Outdoors", "Cafe"],
+    "suggested_activities": ["Walking", "Meditating", "Relaxing"],
+    "energy": 20,
+    "transition_targets": ["Calm", "Relaxed", "Neutral"]
+  },
+  "Focused": {
+    "compatible_environments": ["Office", "Home", "Cafe", "Studio"],
+    "suggested_activities": ["Studying", "Cooking", "Working Out"],
+    "energy": 55,
+    "transition_targets": ["Motivated", "Inspired", "Calm"]
+  },
+  "Tired": {
+    "compatible_environments": ["Home", "In Bed"],
+    "suggested_activities": ["Relaxing", "Sleeping", "Reading"],
+    "energy": 10,
+    "transition_targets": ["Calm", "Relaxed", "Neutral"]
+  },
+  "Motivated": {
+    "compatible_environments": ["Office", "Gym", "Home", "Cafe"],
+    "suggested_activities": ["Working Out", "Studying", "Cooking"],
+    "energy": 70,
+    "transition_targets": ["Focused", "Inspired", "Happy"]
+  },
+  "Inspired": {
+    "compatible_environments": ["Studio", "Home", "Outdoors", "Beach"],
+    "suggested_activities": ["Creating", "Writing", "Relaxing"],
+    "energy": 60,
+    "transition_targets": ["Motivated", "Calm", "Romantic"]
+  },
+  "Neutral": {
+    "compatible_environments": ["Home", "Office", "Outdoors", "Cafe"],
+    "suggested_activities": ["Walking", "Reading", "Relaxing"],
+    "energy": 40,
+    "transition_targets": ["Calm", "Focused", "Happy"]
+  },
+  "Romantic": {
+    "compatible_environments": ["Home", "Beach", "Outdoors", "Cafe"],
+    "suggested_activities": ["Relaxing", "Walking", "Reading"],
+    "energy": 45,
+    "transition_targets": ["Calm", "Inspired", "Happy"]
+  }
+}

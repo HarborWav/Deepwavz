@@ -11,8 +11,7 @@ const require = createRequire(import.meta.url);
 // Source and destination
 const SOURCE_PATH =
   "../../_foundation_locks/Stable_NavBuild_Oct21_2025_Enhanced/localMusicLibrary.json";
-// ✅ Write the enriched version directly into the public folder
-const DEST_PATH = "/Users/jha/deepwavz-ui/public/localMusicLibrary.json";
+const DEST_PATH = "../Data/localMusicLibrary.json";
 
 // 1️⃣  Basic genre → numeric mapping
 const genreMap: Record<string, { energy: number; valence: number }> = {

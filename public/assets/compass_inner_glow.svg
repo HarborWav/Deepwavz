@@ -1,0 +1,38 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="innerGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fff2cc" stop-opacity="0.4"></stop>
+      <stop offset="60%" stop-color="#ffd18a" stop-opacity="0.25"></stop>
+      <stop offset="100%" stop-color="#c08a3e" stop-opacity="0.1"></stop>
+    </radialGradient>
+    <linearGradient id="needleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c0"></stop>
+      <stop offset="60%" stop-color="#ffc66d"></stop>
+      <stop offset="100%" stop-color="#b3772c"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- inner disc -->
+  <circle cx="600" cy="600" r="360" fill="url(#innerGlow)"></circle>
+
+  <!-- 8-point star (compass medallion) -->
+  <g transform="translate(600,600)">
+    <g fill="url(#needleGrad)" opacity="0.9">
+      <polygon points="0,-340 20,-140 0,-110 -20,-140"></polygon>
+      <polygon points="340,0 140,20 110,0 140,-20"></polygon>
+      <polygon points="0,340 20,140 0,110 -20,140"></polygon>
+      <polygon points="-340,0 -140,20 -110,0 -140,-20"></polygon>
+    </g>
+    <g fill="url(#needleGrad)" opacity="0.75" transform="rotate(45)">
+      <polygon points="0,-300 16,-120 0,-96 -16,-120"></polygon>
+      <polygon points="300,0 120,16 96,0 120,-16"></polygon>
+      <polygon points="0,300 16,120 0,96 -16,120"></polygon>
+      <polygon points="-300,0 -120,16 -96,0 -120,-16"></polygon>
+    </g>
+
+    <!-- center cap -->
+    <circle cx="0" cy="0" r="24" fill="#fff2cc" opacity="0.9"></circle>
+    <circle cx="0" cy="0" r="12" fill="#b3772c" opacity="0.9"></circle>
+  </g>
+</svg>

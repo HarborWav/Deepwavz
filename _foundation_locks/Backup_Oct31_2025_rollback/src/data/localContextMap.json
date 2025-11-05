@@ -1,0 +1,61 @@
+{
+  "moods": [
+    { "name": "Stressed", "color": "#E74C3C", "energy": 0.2, "valence": 0.1 },
+    { "name": "Tired", "color": "#9B59B6", "energy": 0.2, "valence": 0.3 },
+    { "name": "Sad", "color": "#5DADE2", "energy": 0.2, "valence": 0.2 },
+    { "name": "Anxious", "color": "#F39C12", "energy": 0.4, "valence": 0.2 },
+    { "name": "Distracted", "color": "#BDC3C7", "energy": 0.5, "valence": 0.3 },
+    { "name": "Neutral", "color": "#95A5A6", "energy": 0.5, "valence": 0.5 },
+    { "name": "Calm", "color": "#1ABC9C", "energy": 0.4, "valence": 0.7 },
+    { "name": "Relaxed", "color": "#2ECC71", "energy": 0.3, "valence": 0.8 },
+    { "name": "Energized", "color": "#F1C40F", "energy": 0.9, "valence": 0.8 },
+    { "name": "Focused", "color": "#3498DB", "energy": 0.7, "valence": 0.7 },
+    { "name": "Inspired", "color": "#9B59B6", "energy": 0.8, "valence": 0.9 },
+    { "name": "Happy", "color": "#F7DC6F", "energy": 0.8, "valence": 0.9 },
+    { "name": "Motivated", "color": "#E67E22", "energy": 0.9, "valence": 0.8 },
+    { "name": "Sleepy", "color": "#34495E", "energy": 0.1, "valence": 0.6 },
+    { "name": "Peaceful", "color": "#16A085", "energy": 0.3, "valence": 0.9 },
+    { "name": "Grateful", "color": "#58D68D", "energy": 0.5, "valence": 0.9 },
+    { "name": "Romantic", "color": "#E91E63", "energy": 0.6, "valence": 0.95 }
+  ],
+
+  "activities": [
+    "Commute",
+    "Work",
+    "Study",
+    "Workout",
+    "Yoga",
+    "Meditation",
+    "Relaxation",
+    "Sleep / Bedtime",
+    "Outdoor / Nature",
+    "Creative / Art",
+    "Cooking / Dining",
+    "Social / Party",
+    "Romantic",
+    "Morning Routine",
+    "Evening Wind-Down",
+    "Travel / Adventure",
+    "Housework / Chores",
+    "Recovery / Healing",
+    "Gaming / Focused Play"
+  ],
+
+  "environments": [
+    "Home",
+    "Office / Workplace",
+    "Gym / Studio",
+    "Outdoors / Nature",
+    "In Transit (Car / Train / Plane)",
+    "Bed / Bedroom",
+    "Living Room / Lounge",
+    "Café / Restaurant",
+    "Event / Party Venue",
+    "Spa / Healing Space",
+    "Creative Studio",
+    "Classroom / Library",
+    "Urban / City Streets",
+    "Seaside / Waterfront",
+    "Mountain / Countryside"
+  ]
+}

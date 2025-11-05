@@ -1,44 +1,50 @@
-// App.tsx — Stable_UI_Routing_Recovery_Oct22_2025
-// ✅ Restores full route chain: Entry → Journey Setup → Playlist → Now Playing → Feedback → Saved Journeys
-// ✅ Uses LIVE PlaylistScreen_ReviewApprove_v1 (not adapter)
-// ✅ Preserves Feedback routing and Music Library integration
-// ✅ Ensures proper <Routes> closure and intro video launch
+// 🌊 App.tsx — Harbor Pulse Compatibility Build (Nov 2 2025)
+// -----------------------------------------------------------------------------
+// ✅ Keeps new /playlist-review route for UniqueKeyFix build
+// ✅ Adds legacy /playlist alias for compatibility (to prevent “no route matched”)
+// ✅ Maintains GoldContinue structure and default export
+// -----------------------------------------------------------------------------
+// 🛠️ Huber Protocol — Full-file edition only; verified safe
+// -----------------------------------------------------------------------------
 
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 
-// 🌊 Core screens
+// 🌊 Core Screens
 import EntryScreen from "./EntryScreen";
 import DeepwavzUI from "./Screens/DeepwavzUI";
 
-// 🎵 Playlist flow
-import PlaylistScreen_ReviewApprove_v1 from "./Screens/PlaylistScreen_ReviewApprove_v1";
-import NowPlayingScreen from "./NowPlayingScreen";
+// 🎵 Playlist Flow
+import PlaylistScreen_ReviewApprove from "./Screens/PlaylistScreen_ReviewApprove";
+import NowPlayingScreen from "./Screens/NowPlayingScreen";
 import PlaylistFeedback from "./Screens/PlaylistFeedback_v2";
 
-// 💾 Library + history
-import SavedPlaylistScreen from "./Screens/SavedPlaylistScreen_Stable_RemixReplayBuild_Oct22_2025";
-import LastJourneyScreen from "./LastJourneyScreen";
-import MusicLibraryScreen from "./MusicLibraryScreen_v5_ScoredTracks";
+// 💾 Library + History
+import SavedPlaylistScreen from "./Screens/SavedPlaylistScreen";
+import LastJourneyScreen from "./Screens/LastJourneyScreen";
+import MusicLibraryScreen from "./Screens/MusicLibraryScreen";
 
 function AppRoutes() {
   const navigate = useNavigate();
 
   return (
     <Routes>
-      {/* 🚪 Entry Screen (Intro video) */}
+      {/* 🚪 Entry Screen */}
       <Route path="/" element={<EntryScreen />} />
 
-      {/* 🌊 Screen 2: Journey Setup */}
+      {/* 🌊 Journey Setup */}
       <Route path="/journey-setup" element={<DeepwavzUI />} />
 
-      {/* 🎵 Screen 3: Playlist Review + Remix (LIVE version) */}
-      <Route path="/playlist" element={<PlaylistScreen_ReviewApprove_v1 />} />
+      {/* 🎵 Playlist Review + Remix (primary route) */}
+      <Route path="/playlist-review" element={<PlaylistScreen_ReviewApprove />} />
 
-      {/* 🎧 Screen 4: Now Playing */}
+      {/* 🪶 Temporary backward-compatible alias for older builds */}
+      <Route path="/playlist" element={<PlaylistScreen_ReviewApprove />} />
+
+      {/* 🎧 Now Playing */}
       <Route path="/now-playing" element={<NowPlayingScreen />} />
 
-      {/* 💭 Screen 5: Feedback */}
+      {/* 💭 Feedback */}
       <Route
         path="/feedback"
         element={
@@ -50,23 +56,19 @@ function AppRoutes() {
         }
       />
 
-      {/* 💾 Saved & Historical Journeys */}
+      {/* 💾 Saved Journeys */}
       <Route path="/saved-journeys" element={<SavedPlaylistScreen />} />
+
+      {/* 🕰️ Last Journey */}
       <Route path="/last-journey" element={<LastJourneyScreen />} />
 
-      {/* 🎶 Music Library */}
+      {/* 🎧 Music Library */}
       <Route path="/music-library" element={<MusicLibraryScreen />} />
-
-      {/* 🧭 Fallback */}
-      <Route path="*" element={<EntryScreen />} />
     </Routes>
   );
 }
 
+// ✅ Default export required by main.tsx
 export default function App() {
-  return (
-    <Router>
-      <AppRoutes />
-    </Router>
-  );
+  return <AppRoutes />;
 }
