@@ -4,6 +4,7 @@
 //    - Skip debounce (1s guard)
 //    - Error limit (max 5 consecutive skips)
 //    - Codec fallback: .m4a → .mp3 if unsupported
+//    - Safe path normalization: /audio_m4a/ → /audio/
 //    - Enhanced console diagnostics
 // -------------------------------------------------------------
 // 🔐 Huber Protocol: No UI, layout, or routing edits
@@ -60,7 +61,6 @@ export default function NowPlaying_LidoDeck_v4B_HarborShines_Stable() {
   const [progress, setProgress] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  // 🧭 new guards
   const skipLock = useRef(false);
   const errorCount = useRef(0);
 
@@ -139,7 +139,13 @@ export default function NowPlaying_LidoDeck_v4B_HarborShines_Stable() {
     if (!cur) return;
 
     const rawPath = cur.filePath || "";
-    const norm = normalizeWebPath(rawPath);
+    let norm = normalizeWebPath(rawPath);
+
+    // 🩵 Safe path normalization — redirect /audio_m4a/ to /audio/
+    if (norm?.includes("/audio_m4a/")) {
+      norm = norm.replace("/audio_m4a/", "/audio/");
+    }
+
     if (!norm) {
       skipToNext("Missing filePath");
       return;
@@ -151,7 +157,6 @@ export default function NowPlaying_LidoDeck_v4B_HarborShines_Stable() {
       return;
     }
 
-    // 🎧 Codec logic
     const isAAC = rawPath.endsWith(".m4a") || rawPath.endsWith(".mp4");
     const isMP3 = rawPath.endsWith(".mp3");
 
@@ -172,7 +177,6 @@ export default function NowPlaying_LidoDeck_v4B_HarborShines_Stable() {
         setLastError(e?.name || "play() failed");
         errorCount.current++;
         if (isAAC && errorCount.current <= 1) {
-          // try fallback to mp3
           const fallback = rawPath.replace(/\.m4a$/i, ".mp3");
           console.log("🔄 Trying MP3 fallback:", fallback);
           a.src = fallback;
