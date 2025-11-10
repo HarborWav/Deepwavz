@@ -32,7 +32,14 @@
     { "path": "./tsconfig.node.json" }
   ],
 
-  /* Optional: include/exclude pattern for IDE linting */
+  /* Include/exclude pattern for compilation */
   "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": [
+    "src/_foundation_locks",
+    "src/Foundations/_Archive_Backups",
+    "src/Foundations/_deprecated_*",
+    "src/Rebuilder",
+    "node_modules",
+    "dist"
+  ]
 }

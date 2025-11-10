@@ -1,0 +1,50 @@
+{
+  "Nature": {
+    "tempoScale": 1.00,
+    "energyBias": 0.00,
+    "valenceBias": 0.05,
+    "acousticBias": 0.85,
+    "bassBias": 0.30,
+    "reverbSpace": "wide"
+  },
+  "Home": {
+    "tempoScale": 0.92,
+    "energyBias": -0.05,
+    "valenceBias": 0.05,
+    "acousticBias": 0.70,
+    "bassBias": 0.35,
+    "reverbSpace": "medium"
+  },
+  "City": {
+    "tempoScale": 1.05,
+    "energyBias": 0.05,
+    "valenceBias": 0.00,
+    "acousticBias": 0.35,
+    "bassBias": 0.55,
+    "reverbSpace": "tight"
+  },
+  "Gym": {
+    "tempoScale": 1.20,
+    "energyBias": 0.15,
+    "valenceBias": 0.05,
+    "acousticBias": 0.20,
+    "bassBias": 0.85,
+    "reverbSpace": "tight"
+  },
+  "Commute": {
+    "tempoScale": 1.08,
+    "energyBias": 0.05,
+    "valenceBias": 0.00,
+    "acousticBias": 0.40,
+    "bassBias": 0.60,
+    "reverbSpace": "medium"
+  },
+  "Party": {
+    "tempoScale": 1.15,
+    "energyBias": 0.20,
+    "valenceBias": 0.10,
+    "acousticBias": 0.15,
+    "bassBias": 0.90,
+    "reverbSpace": "wide"
+  }
+}

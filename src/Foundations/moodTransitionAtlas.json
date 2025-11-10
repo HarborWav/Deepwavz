@@ -1,0 +1,18 @@
+[
+  {
+    "fromMood": "🌧️ Sad / Blue Echoes",
+    "toMood": "💫 Grateful / Heart Full",
+    "phases": ["Reflect", "Lift", "Shine"],
+    "energyCurve": [0.3, 0.55, 0.7],
+    "valenceCurve": [0.25, 0.45, 0.65],
+    "genreWeights": ["Ambient", "Acoustic", "Pop Soul"]
+  },
+  {
+    "fromMood": "🔥 Frustrated / Short Fuse",
+    "toMood": "🌊 Calm / Drifting Easy",
+    "phases": ["Release", "Ease", "Flow"],
+    "energyCurve": [0.8, 0.55, 0.35],
+    "valenceCurve": [0.3, 0.45, 0.6],
+    "genreWeights": ["Rock", "Chillwave", "Lofi"]
+  }
+]

@@ -6,6 +6,7 @@
 //    - Codec fallback: .m4a → .mp3 if unsupported
 //    - Safe path normalization: /audio_m4a/ → /audio/
 //    - Enhanced console diagnostics
+//    - Added Safari Audio Unlock patch (Nov10_2025)
 // -------------------------------------------------------------
 // 🔐 Huber Protocol: No UI, layout, or routing edits
 // -------------------------------------------------------------
@@ -133,6 +134,25 @@ export default function NowPlaying_LidoDeck_v4B_HarborShines_Stable() {
       setPlaying(false);
       setProgress(0);
       return;
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // 🎚️ Safari Audio Unlock — ensures playback works on iPhone
+    // ─────────────────────────────────────────────────────────────
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as any).webkitAudioContext ||
+        (window as any).audioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") {
+          await ctx.resume();
+          console.log("🔓 Safari AudioContext resumed before play()");
+        }
+      }
+    } catch (err) {
+      console.warn("⚠️ Safari audio unlock attempt failed:", err);
     }
 
     const cur = playlist[idx];
@@ -371,10 +391,7 @@ export default function NowPlaying_LidoDeck_v4B_HarborShines_Stable() {
             />
           </div>
 
-          <audio
-            ref={audioRef}
-            onEnded={() => skipToNext("Track ended")}
-          />
+          <audio ref={audioRef} onEnded={() => skipToNext("Track ended")} />
         </div>
       </div>
     </div>

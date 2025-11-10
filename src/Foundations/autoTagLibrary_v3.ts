@@ -4,6 +4,7 @@
 // ✅ Canonical genre consolidation (incl. Religious / Spiritual)
 // ✅ Seasonal keywords noted (builder uses them to exclude if toggle off)
 // ✅ Safe on existing library: enriches in place
+// ✅ NEW: Recursive scan of /public/audio for deep album folders
 // -------------------------------------------------------------
 
 import fs from "fs";
@@ -19,10 +20,9 @@ type Track = {
   duration?: number;
   filePath?: string;
 
-  // existing or to be added
   mood?: string;
-  energy?: number;  // 0–100
-  valence?: number; // 0–100
+  energy?: number;
+  valence?: number;
   modified?: string | Date;
 };
 
@@ -59,7 +59,7 @@ const CANONICAL: Record<string, string[]> = {
   "Other": ["Unknown", "genre", "Books & Spoken", "Other", "Soundtrack - Other"]
 };
 
-// reverse lookup for faster canonicalization
+// reverse lookup
 const CANON_LOOKUP: Record<string, string> = (() => {
   const map: Record<string, string> = {};
   Object.entries(CANONICAL).forEach(([canon, list]) => {
@@ -68,7 +68,7 @@ const CANON_LOOKUP: Record<string, string> = (() => {
   return map;
 })();
 
-// seasonal/holiday detection keywords (builder enforces exclusion)
+// seasonal keywords
 export const SEASONAL_KEYWORDS = [
   "christmas", "xmas", "holiday", "seasonal", "winter", "santa",
   "halloween", "spooky", "easter"
@@ -76,19 +76,17 @@ export const SEASONAL_KEYWORDS = [
 
 function canonicalizeGenre(input?: string): string {
   if (!input) return "Other";
-  // Split on common separators in dirty tags
   const parts = input.split(/[;|,\/]/).map(s => s.trim()).filter(Boolean);
   for (const part of parts) {
     const low = part.toLowerCase();
     if (CANON_LOOKUP[low]) return CANON_LOOKUP[low];
   }
-  // try exact passthrough if matches any canonical label
   const matchCanon = Object.keys(CANONICAL).find(c => c.toLowerCase() === input.toLowerCase());
   if (matchCanon) return matchCanon;
   return "Other";
 }
 
-// Genre baseline mood (fallback if no artist/audio)
+// baseline moods
 const GENRE_BASE: Record<string, { mood: string; energy: number; valence: number }> = {
   "Rock": { mood: "Energetic", energy: 80, valence: 55 },
   "Pop / Electronic": { mood: "Happy", energy: 70, valence: 80 },
@@ -102,7 +100,7 @@ const GENRE_BASE: Record<string, { mood: string; energy: number; valence: number
   "Other": { mood: "Neutral", energy: 50, valence: 50 }
 };
 
-// optional title keyword influence
+// title keyword hints
 const TITLE_HINTS: { test: RegExp; mood: string; valAdj?: number; engAdj?: number }[] = [
   { test: /\bsad|blue|cry|alone|heartbreak|tears?\b/i, mood: "Sad", valAdj: -25, engAdj: -10 },
   { test: /\bhappy|joy|smile|sunshine|good time|celebrate\b/i, mood: "Happy", valAdj: +20, engAdj: +5 },
@@ -111,7 +109,7 @@ const TITLE_HINTS: { test: RegExp; mood: string; valAdj?: number; engAdj?: numbe
   { test: /\bsleep|lullaby|calm|peace|ocean|rain\b/i, mood: "Calm", valAdj: +10, engAdj: -20 }
 ];
 
-// apply range safety
+// clamp helper
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 
 function pickMoodFromEV(valence?: number, energy?: number, fallback = "Neutral"): string {
@@ -137,8 +135,27 @@ function applyTitleHints(track: Track, valence: number, energy: number) {
   return { valence, energy, mood: "" };
 }
 
+// 🔍 NEW: Recursive file walker
+function walk(dir: string, files: string[] = []): string[] {
+  for (const item of fs.readdirSync(dir)) {
+    const full = path.join(dir, item);
+    const stat = fs.statSync(full);
+    if (stat.isDirectory()) {
+      walk(full, files);
+    } else if (/\.(mp3|m4a)$/i.test(full)) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
 function main() {
   console.log("🎼 autoTagLibrary_v3 — starting…");
+
+  // 🧭 Recursive scan
+  const audioRoot = path.join(process.cwd(), "public", "audio");
+  const audioFiles = walk(audioRoot);
+  console.log(`🎧 Found ${audioFiles.length} total audio files under /public/audio`);
 
   const library: Track[] = readJson<Track[]>(LIB_PATH);
   const artistMap = readJson<Record<string, ArtistOverride>>(ARTIST_OVR_PATH);
@@ -152,7 +169,6 @@ function main() {
     const canon = canonicalizeGenre(originalGenre);
     canonCounts[canon] = (canonCounts[canon] || 0) + 1;
 
-    // artist baseline
     const artistKey = (t.artist || "").trim();
     const artistOvr = artistMap[artistKey];
 
@@ -166,7 +182,6 @@ function main() {
       if (artistOvr.valence != null && valence == null) valence = clamp(artistOvr.valence);
     }
 
-    // title hints can nudge val/eng
     if (t.title) {
       const hinted = applyTitleHints(t, valence ?? 50, energy ?? 50);
       valence = hinted.valence;
@@ -174,7 +189,6 @@ function main() {
       if (!mood && hinted.mood) mood = hinted.mood;
     }
 
-    // genre fallback if still missing
     if (mood == null || energy == null || valence == null) {
       const g = GENRE_BASE[canon] || GENRE_BASE["Other"];
       mood = mood ?? g.mood;
@@ -182,15 +196,12 @@ function main() {
       valence = valence ?? g.valence;
     }
 
-    // final mood based on EV (overrides baseline if clearly contradictory)
     const evMood = pickMoodFromEV(valence, energy, mood || "Neutral");
     mood = evMood;
 
-    // seasonal tag note (builder will use includeSeasonal toggle to exclude)
     const lowG = (originalGenre || "").toLowerCase();
     if (SEASONAL_KEYWORDS.some((kw) => lowG.includes(kw))) seasonalFlags++;
 
-    // save changes
     const changed =
       t.genre !== canon ||
       t.mood !== mood ||
@@ -201,7 +212,7 @@ function main() {
 
     return {
       ...t,
-      genre: canon,     // replace with canonical
+      genre: canon,
       mood,
       energy: clamp(energy ?? 50),
       valence: clamp(valence ?? 50)

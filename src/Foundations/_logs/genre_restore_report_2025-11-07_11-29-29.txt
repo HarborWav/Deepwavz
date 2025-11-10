@@ -1,0 +1,8 @@
+DeepWavz — Fuzzy Genre Restore Report (v3)
+Timestamp: 2025-11-07_11-29-29
+
+Restored (exact/fuzzy) : 1223
+Skipped ('Other')      : 1020
+New additions untouched: 140
+
+Remaining 'Other' tracks: 1021

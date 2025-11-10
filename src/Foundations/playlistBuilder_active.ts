@@ -1,19 +1,20 @@
-// playlistBuilder_active_v4G_TargetBalance_Nov06_2025.ts
+// 🎶 playlistBuilder_active_v4H_DiscoveryCurve_BridgeBuild_Nov06_2025.ts
 // -----------------------------------------------------------------------------
 // Enhancements:
+// - Adds AI mood-curve bridging (Discovery Injection Block)
 // - Refined 50/50 genre balancing (dynamic equalization if one runs out)
 // - Reduced artist dominance (40% artist / 60% genre diversity)
 // - Improved seasonal filter: scans title, album, and artist for holiday terms
 // - Adds console.table summary of genre ratios for easy debugging
 // -----------------------------------------------------------------------------
-// Huber Protocol — LFEO Integration (Target Balance Build)
+// 🔐 Huber Protocol — LFEO Integration (Harbor Harmony Build III)
 // -----------------------------------------------------------------------------
 
 export async function buildPlaylist(
   journey: Record<string, any>,
   opts: { rejectedTracks?: string[]; remixMode?: boolean } = {}
 ) {
-  console.group("DeepWavz Playlist Builder — v4G (TargetBalance · Nov06_2025)");
+  console.group("DeepWavz Playlist Builder — v4H (DiscoveryCurve · Nov06_2025)");
 
   const {
     currentMood = "Neutral",
@@ -32,6 +33,22 @@ export async function buildPlaylist(
   const res = await fetch("/localMusicLibrary.json", { cache: "no-cache" });
   const library: any[] = await res.json();
   console.log("Library loaded:", library.length, "tracks");
+
+  // 🧮 Normalize energy/valence if stored as 0–100 instead of 0–1
+  let normalizedCount = 0;
+  library.forEach(t => {
+    if (t.energy > 1) {
+      t.energy = t.energy / 100;
+      normalizedCount++;
+    }
+    if (t.valence > 1) {
+      t.valence = t.valence / 100;
+      normalizedCount++;
+    }
+  });
+  if (normalizedCount > 0) {
+    console.log(`⚙️ Normalized ${normalizedCount} energy/valence entries (0–100 → 0–1 scale)`);
+  }
 
   // Seasonal & dry-dock filtering
   const dryDock = ["spoken word", "audiobook", "podcast"];
@@ -162,16 +179,67 @@ export async function buildPlaylist(
     return { ...t, score: (valenceScore * 0.6 + energyScore * 0.4) * 100 };
   });
 
-  if (remixMode) {
-    for (let i = scored.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [scored[i], scored[j]] = [scored[j], scored[i]];
-    }
-  } else {
-    scored.sort((a, b) => b.score - a.score);
+  // ---------------------------------------------------------------------------
+  // 🌊 Discovery Injection Block — Mood Curve Bridging
+  // ---------------------------------------------------------------------------
+
+  const startValence = valenceForMood(currentMood);
+  const endValenceTarget = valenceForMood(desiredMood);
+
+  const discoveryRatio = Math.min(Math.max(discovery, 0), 100) / 100;
+  const moodCurve = [];
+  const steps = Math.max(5, Math.min(15, Math.floor(duration / 5)));
+  for (let i = 0; i < steps; i++) {
+    const t = i / (steps - 1);
+    const valencePoint = startValence + (endValenceTarget - startValence) * t;
+    const fuzz = (Math.random() - 0.5) * 0.1 * discoveryRatio;
+    moodCurve.push(Math.min(1, Math.max(0, valencePoint + fuzz)));
   }
 
-  // Balanced genre distribution
+  let discoveryPool: any[] = [];
+  if (discoveryRatio > 0.05) {
+    console.log(`🪄 Discovery active (${Math.round(discoveryRatio * 100)}%)`);
+    for (const valenceTarget of moodCurve) {
+      const nearMatch = usable
+        .map((t) => {
+          const v = typeof t.valence === "number" ? t.valence : 0.5;
+          const e = typeof t.energy === "number" ? t.energy : 0.5;
+          const score = 1 - Math.abs(v - valenceTarget);
+          return { ...t, curveScore: score };
+        })
+        .sort((a, b) => b.curveScore - a.curveScore)
+        .slice(0, Math.ceil(5 * discoveryRatio));
+      discoveryPool.push(...nearMatch);
+    }
+    const seen = new Set();
+    discoveryPool = discoveryPool.filter((t) => {
+      const key = `${t.title}-${t.artist}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    console.log("🌀 Discovery pool injected:", discoveryPool.length, "tracks");
+  } else {
+    console.log("🚫 Discovery disabled (ratio too low)");
+  }
+
+  const mergeRatio = 0.3 + 0.4 * discoveryRatio;
+  const replaceCount = Math.floor(scored.length * mergeRatio);
+  const injection = discoveryPool.slice(0, replaceCount);
+  const remaining = scored.filter(
+    (t) => !injection.some((i) => i.title === t.title && i.artist === t.artist)
+  );
+  const mergedScored = [...injection, ...remaining].slice(0, scored.length);
+  console.log(
+    `🧩 Discovery merged: ${injection.length}/${scored.length} (${Math.round(
+      mergeRatio * 100
+    )}% replacement)`
+  );
+
+  const effectivePool = remixMode
+    ? mergedScored
+    : mergedScored.sort((a, b) => b.score - a.score);
+
   const targetCount = Math.min(9 + Math.floor((duration / 30) * 3), 30);
   const perGenre = selectedGenres.length
     ? Math.floor(targetCount / selectedGenres.length)
@@ -180,7 +248,7 @@ export async function buildPlaylist(
   let finalPlaylist: any[] = [];
 
   for (const g of selectedGenres) {
-    const gPool = scored.filter((t) =>
+    const gPool = effectivePool.filter((t) =>
       normalize(t.genre).includes(normalize(g))
     );
     const aPool = selectedArtists.length
@@ -198,20 +266,19 @@ export async function buildPlaylist(
     finalPlaylist.push(...artistSlice, ...fillerSlice);
   }
 
-  // Fill shortfall evenly from remaining pool
   if (finalPlaylist.length < targetCount) {
-    const remaining = scored.filter((t) => !finalPlaylist.includes(t));
+    const remaining = effectivePool.filter((t) => !finalPlaylist.includes(t));
     finalPlaylist = finalPlaylist.concat(
       remaining.slice(0, targetCount - finalPlaylist.length)
     );
   }
 
-  // Console summary
-  const genreSummary: Record<string, number> = {};
+    const genreSummary: Record<string, number> = {};
   for (const t of finalPlaylist) {
     const g = t.genre || "Unknown";
     genreSummary[g] = (genreSummary[g] || 0) + 1;
   }
+
   console.table(
     Object.entries(genreSummary).map(([g, n]) => ({
       Genre: g,
@@ -221,7 +288,7 @@ export async function buildPlaylist(
   );
 
   console.log(
-    "Built playlist:",
+    "✅ Built playlist:",
     finalPlaylist.length,
     "tracks (target ~" + targetCount + ")"
   );
@@ -230,8 +297,8 @@ export async function buildPlaylist(
 }
 
 // -----------------------------------------------------------------------------
-// Huber Protocol Footer Verification
-// File Integrity: ArtistPriority + TargetBalance + SeasonalFilter integrated
+// 🔏 Huber Protocol Footer Verification
+// File Integrity: ArtistPriority + TargetBalance + DiscoveryCurve integrated
 // Compatibility: PlaylistReview_v3_9K · MusicLibrary_v12C
-// Tag: v4G_TargetBalance_Nov06_2025 (Harbor Harmony Build II)
+// Tag: v4H_DiscoveryCurve_BridgeBuild_Nov06_2025 (Harbor Harmony Build III)
 // -----------------------------------------------------------------------------

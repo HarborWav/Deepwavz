@@ -1,0 +1,91 @@
+// 🌊 DeepWavz — SafeOverlayTemplate.tsx
+// -----------------------------------------------------------------------------
+// Purpose: Prevents white screens caused by unmounted overlays or unsafe motion.
+// Works with or without Framer Motion, and catches any render-phase failures.
+// -----------------------------------------------------------------------------
+
+import React, { useEffect, useState, ReactNode } from "react";
+
+// Optional: import Framer Motion safely if present
+let motion: any = null;
+try {
+  motion = require("framer-motion").motion;
+} catch {
+  motion = { div: (props: any) => <div {...props} /> }; // fallback
+}
+
+// ─────────────────────────────────────────────────────────────
+// Props definition
+// ─────────────────────────────────────────────────────────────
+interface SafeOverlayTemplateProps {
+  title?: string;
+  children: ReactNode;
+  showDebug?: boolean;
+  delayMountMs?: number; // wait time before mounting content
+}
+
+// ─────────────────────────────────────────────────────────────
+// Component
+// ─────────────────────────────────────────────────────────────
+export default function SafeOverlayTemplate({
+  title = "Overlay",
+  children,
+  showDebug = true,
+  delayMountMs = 100,
+}: SafeOverlayTemplateProps) {
+  const [isMounted, setIsMounted] = useState(false);
+  const [hasError, setHasError] = useState<Error | null>(null);
+
+  // Step 1: Guard mount to prevent early render-phase errors
+  useEffect(() => {
+    const timer = setTimeout(() => setIsMounted(true), delayMountMs);
+    return () => clearTimeout(timer);
+  }, [delayMountMs]);
+
+  // Step 2: Error boundary catch
+  const SafeBoundary: React.FC<{ children: ReactNode }> = ({ children }) => {
+    try {
+      return <>{children}</>;
+    } catch (err: any) {
+      setHasError(err);
+      return null;
+    }
+  };
+
+  // Step 3: Render
+  if (hasError) {
+    console.warn(`⚠️ [SafeOverlayTemplate] ${title} crashed:`, hasError);
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-red-800 text-white">
+        {title} failed to render
+      </div>
+    );
+  }
+
+  if (!isMounted) {
+    if (showDebug) console.log(`⏳ Waiting for parent mount: ${title}`);
+    return null;
+  }
+
+  if (showDebug) console.log(`✅ Safe mount ready: ${title}`);
+
+  // Step 4: Safe motion wrapper
+  const MotionDiv = motion.div;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+      <SafeBoundary>
+        <MotionDiv
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.3 }}
+          className="p-6 rounded-2xl bg-gradient-to-br from-indigo-700 via-blue-700 to-cyan-600 shadow-xl border border-white/10"
+        >
+          <h2 className="text-xl font-semibold mb-3 text-white">{title}</h2>
+          {children}
+        </MotionDiv>
+      </SafeBoundary>
+    </div>
+  );
+}

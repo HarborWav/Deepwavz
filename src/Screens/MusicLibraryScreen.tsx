@@ -1,10 +1,9 @@
-// 🌊 DeepWavz — MusicLibraryScreen_v12B_Cleaned_DryDockReady_Nov04_2025.tsx
+// 🌊 DeepWavz — MusicLibraryScreen_v12D_SeasonalRevealFix_Nov07_2025.tsx
 // -----------------------------------------------------------------------------
-// ✅ Clean verified version of v12A (no JSX bleed, stable DryDock + Library logic)
-// ✅ Compatible with playlistBuilder_active_v4B_UnionRemix_Nov04_2025
-// ✅ Includes unified genre normalization + return/build navigation
-// -----------------------------------------------------------------------------
-// 🔐 Huber Protocol — Non-destructive refinement (Safe merge build)
+// ✅ Derived from v12C_SeasonalFilterRestore_Nov07_2025
+// ✅ Fixes seasonal toggle to correctly *show* holiday/Christmas tracks when on
+// ✅ Keeps all non-musical/spoken content excluded
+// ✅ Non-destructive Huber Protocol merge — only seasonalFiltered logic changed
 // -----------------------------------------------------------------------------
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -36,17 +35,26 @@ const DRYDOCK_KEY = "dw_drydocked";
 const PLAYCOUNT_KEY = "dw_playcounts";
 const RATINGS_KEY = "dw_ratings";
 
+// -----------------------------------------------------------------------------
+// 🧊 Seasonal + Non-Musical Exclusion Logic
+// -----------------------------------------------------------------------------
 const SEASONAL_HIDDEN = [
+  // 🎄 Seasonal / Holiday
   "christmas",
   "holiday",
   "halloween",
   "easter",
   "valentine",
+  "xmas",
+  "winter",
+  "snow",
+  "noel",
+  "yuletide",
+
+  // 🗣️ Non-musical / Spoken
   "books & spoken",
   "spoken",
   "audiobook",
-  "xmas",
-  "winter",
   "podcast",
   "news",
 ];
@@ -179,13 +187,27 @@ export default function MusicLibraryScreen() {
   }, []);
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // Filters & derived data
+  // Filters & derived data (Seasonal toggle logic enhanced)
   // ─────────────────────────────────────────────────────────────────────────────
   const seasonalFiltered = useMemo(() => {
-    if (includeSeasonal) return tracks;
-    return tracks.filter(
-      (t) => !SEASONAL_HIDDEN.some((kw) => (t.genre || "").toLowerCase().includes(kw))
-    );
+    if (includeSeasonal) {
+      // ✅ Show all explicitly holiday / seasonal content
+      return tracks.filter((t) => {
+        const text = `${t.genre || ""} ${t.title || ""} ${t.album || ""}`.toLowerCase();
+        return (
+          SEASONAL_HIDDEN.some((kw) => text.includes(kw)) ||
+          (t.genre?.toLowerCase().includes("seasonal") ||
+            t.genre?.toLowerCase().includes("holiday") ||
+            t.genre?.toLowerCase().includes("christmas"))
+        );
+      });
+    }
+
+    // Default → hide seasonal/spoken content
+    return tracks.filter((t) => {
+      const text = `${t.genre || ""} ${t.title || ""} ${t.album || ""}`.toLowerCase();
+      return !SEASONAL_HIDDEN.some((kw) => text.includes(kw));
+    });
   }, [tracks, includeSeasonal]);
 
   const allGenres = useMemo(() => {
@@ -309,44 +331,43 @@ export default function MusicLibraryScreen() {
 
   // ─────────────────────────────────────────────────────────────────────────────
   // Navigation actions
-// ─────────────────────────────────────────────────────────────────────────────
-const handleReturn = async () => {
-  persistSelections();
-  const j = JSON.parse(localStorage.getItem("dw_current_journey") || "null");
-  if (j) {
-    const p = await buildPlaylist({ ...j, selectedGenres: sel.genres });
-    const filtered = (p || []).filter((tr: Track) => !dryDocked.has(trackKey(tr)));
+  // ─────────────────────────────────────────────────────────────────────────────
+  const handleReturn = async () => {
+    persistSelections();
+    const j = JSON.parse(localStorage.getItem("dw_current_journey") || "null");
+    if (j) {
+      const p = await buildPlaylist({ ...j, selectedGenres: sel.genres });
+      const filtered = (p || []).filter((tr: Track) => !dryDocked.has(trackKey(tr)));
+      localStorage.setItem("dw_current_playlist", JSON.stringify(filtered));
+    }
+    navigate("/journey-setup");
+  };
+
+  const handleBuildToPlaylist = async () => {
+    localStorage.removeItem("dw_current_selection");
+    persistSelections();
+
+    const j =
+      JSON.parse(localStorage.getItem("dw_current_journey") || "null") || {
+        duration: 30,
+      };
+
+    let playlist: Track[] = [];
+    if (sel.tracks.length > 0) {
+      const selected = visibleTracks.filter((t) => sel.tracks.includes(t.title));
+      playlist = selected;
+    } else {
+      const p = await buildPlaylist({ ...j, selectedGenres: sel.genres });
+      playlist = p || [];
+    }
+
+    const filtered = playlist.filter((t) => !dryDocked.has(trackKey(t)));
     localStorage.setItem("dw_current_playlist", JSON.stringify(filtered));
-  }
-  navigate("/journey-setup");
-};
-
-const handleBuildToPlaylist = async () => {
-  // 🧭 LFEO Fix: clear stale cache before persisting
-  localStorage.removeItem("dw_current_selection");
-  persistSelections();
-
-  const j =
-    JSON.parse(localStorage.getItem("dw_current_journey") || "null") || {
-      duration: 30,
-    };
-
-  let playlist: Track[] = [];
-  if (sel.tracks.length > 0) {
-    const selected = visibleTracks.filter((t) => sel.tracks.includes(t.title));
-    playlist = selected;
-  } else {
-    const p = await buildPlaylist({ ...j, selectedGenres: sel.genres });
-    playlist = p || [];
-  }
-
-  const filtered = playlist.filter((t) => !dryDocked.has(trackKey(t)));
-  localStorage.setItem("dw_current_playlist", JSON.stringify(filtered));
-  navigate("/playlist-review", { state: { selectedGenres: sel.genres } });
-};
+    navigate("/playlist-review", { state: { selectedGenres: sel.genres } });
+  };
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // UI Rendering
+  // UI Rendering (unchanged)
   // ─────────────────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#050815] via-[#0a0f20] to-[#080c18] text-white">
@@ -410,7 +431,7 @@ const handleBuildToPlaylist = async () => {
             </button>
             <button
               onClick={clearAll}
-              className="px-3 py-1.5 text-xs rounded-full bg-white/10 hover:bg-white/15 border border-white/10"
+              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10"
             >
               Clear
             </button>

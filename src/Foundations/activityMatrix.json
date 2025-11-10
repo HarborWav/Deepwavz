@@ -1,0 +1,52 @@
+{
+  "Walking": {
+    "tempoScale": 1.00,
+    "targetTempoRange": [90, 130],
+    "speechAvoidance": false,
+    "dynamicRange": "medium",
+    "strideSync": true
+  },
+  "Running": {
+    "tempoScale": 1.25,
+    "targetTempoRange": [150, 175],
+    "speechAvoidance": true,
+    "dynamicRange": "high",
+    "strideSync": true
+  },
+  "Meditation": {
+    "tempoScale": 0.55,
+    "targetTempoRange": [45, 65],
+    "speechAvoidance": true,
+    "dynamicRange": "low",
+    "strideSync": false
+  },
+  "Studying": {
+    "tempoScale": 0.90,
+    "targetTempoRange": [60, 90],
+    "speechAvoidance": true,
+    "dynamicRange": "low",
+    "strideSync": false
+  },
+  "Driving": {
+    "tempoScale": 1.10,
+    "targetTempoRange": [85, 120],
+    "speechAvoidance": false,
+    "dynamicRange": "medium",
+    "strideSync": false
+  },
+  "Sleeping": {
+    "tempoScale": 0.40,
+    "targetTempoRange": [40, 55],
+    "speechAvoidance": true,
+    "dynamicRange": "very-low",
+    "strideSync": false,
+    "loopable": true
+  },
+  "Shower": {
+    "tempoScale": 1.12,
+    "targetTempoRange": [105, 130],
+    "speechAvoidance": false,
+    "dynamicRange": "medium",
+    "strideSync": false
+  }
+}
