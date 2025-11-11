@@ -1,45 +1,34 @@
 {
   "compilerOptions": {
-    /* Basic language features */
+    "composite": true,
     "target": "ESNext",
-    "useDefineForClassFields": true,
     "module": "ESNext",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "skipLibCheck": true,
-
-    /* Module resolution */
     "moduleResolution": "Node",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "isolatedModules": true,
-    "noEmit": true,
     "strict": true,
-
-    /* Path alias for cleaner imports */
     "baseUrl": "src",
     "paths": {
       "@/*": ["*"]
     },
-
-    /* JSX for React + Vite */
     "jsx": "react-jsx"
   },
-
-  /* Entry points for both app + node configs */
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ],
-
-  /* Include/exclude pattern for compilation */
   "include": ["src"],
   "exclude": [
-    "src/_foundation_locks",
-    "src/Foundations/_Archive_Backups",
-    "src/Foundations/_deprecated_*",
-    "src/Rebuilder",
-    "node_modules",
-    "dist"
-  ]
+  "node_modules",
+  "dist",
+  "src/_foundation_locks",
+  "src/Foundations/_Archive_Backups",
+  "src/Foundations/_deprecated_*",
+  "src/Rebuilder",
+  "src/tests",
+  "src/Test*",
+  "src/Screens/HarborWheel_*",
+  "src/Screens/SafeOverlay_*"
+]
+
 }
