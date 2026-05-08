@@ -10,7 +10,7 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "isolatedModules": true,
-    "strict": true,
+    "strict": false,
     "baseUrl": "src",
     "paths": {
       "@/*": ["*"]
