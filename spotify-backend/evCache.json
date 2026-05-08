@@ -1,0 +1,1257 @@
+{
+  "Weightless Part 1::Marconi Union": {
+    "energy": 0.00550421420485,
+    "valence": 0.0238265767694,
+    "tempo": null
+  },
+  "September::Earth, Wind & Fire": {
+    "energy": 0.418556541204,
+    "valence": 0.52425557375,
+    "tempo": null
+  },
+  "Viva La Vida::Coldplay": {
+    "energy": 0.446378439665,
+    "valence": 0.300436854362,
+    "tempo": null
+  },
+  "The Last Laugh::Mark Knopfler": {
+    "energy": 0.0734890773892,
+    "valence": 0.546323597431,
+    "tempo": null
+  },
+  "Altamira::Mark Knopfler": {
+    "energy": 0.0193586796522,
+    "valence": 0.088329359889,
+    "tempo": null
+  },
+  "Love and Happiness::Mark Knopfler": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.0573920160532,
+    "tempo": null
+  },
+  "Go, Love::Mark Knopfler": {
+    "energy": 0.250108480453,
+    "valence": 0.259386986494,
+    "tempo": null
+  },
+  "Holocene::Bon Iver": {
+    "energy": 0.0729734748602,
+    "valence": 0.727604687214,
+    "tempo": null
+  },
+  "Dog Days Are Over::Florence + The Machine": {
+    "energy": 0.795280873775,
+    "valence": 0.476079463959,
+    "tempo": null
+  },
+  "Good Life::OneRepublic": {
+    "energy": 0.980991840363,
+    "valence": 0.267337888479,
+    "tempo": null
+  },
+  "I Just Want To Be Your Everything::Andy Gibb": {
+    "energy": 0.858128070831,
+    "valence": 0.734555721283,
+    "tempo": null
+  },
+  "Budapest::George Ezra": {
+    "energy": 0.678043425083,
+    "valence": 0.607437193394,
+    "tempo": null
+  },
+  "Patience::Guns N' Roses": {
+    "energy": 0.0466180853546,
+    "valence": 0.321489274502,
+    "tempo": null
+  },
+  "San Luis::Gregory Alan Isakov": {
+    "energy": 0.165911376476,
+    "valence": 0.169297561049,
+    "tempo": null
+  },
+  "Solsbury Hill::Peter Gabriel": {
+    "energy": 0.432093083858,
+    "valence": 0.337953746319,
+    "tempo": null
+  },
+  "Sunrise::Norah Jones": {
+    "energy": 0.0303258728236,
+    "valence": 0.326186031103,
+    "tempo": null
+  },
+  "Days Like This::Van Morrison": {
+    "energy": 0.29914855957,
+    "valence": 0.768962919712,
+    "tempo": null
+  },
+  "Lonely Are the Free::Steve Earle": {
+    "energy": 0.325422018766,
+    "valence": 0.00371241290122,
+    "tempo": null
+  },
+  "Brandy (You're a Fine Girl)::Looking Glass": {
+    "energy": 0.727661430836,
+    "valence": 0.824138820171,
+    "tempo": null
+  },
+  "Tears in Heaven::Eric Clapton": {
+    "energy": 4.2162690006e-10,
+    "valence": 0.233460977674,
+    "tempo": null
+  },
+  "Beautiful Day::U2": {
+    "energy": 0.305636614561,
+    "valence": 0.910155236721,
+    "tempo": null
+  },
+  "You Can Call Me Al::Paul Simon": {
+    "energy": 0.830449879169,
+    "valence": 0.66817855835,
+    "tempo": null
+  },
+  "Bridge Over Troubled Water::Simon & Garfunkel": {
+    "energy": 0.0466001816094,
+    "valence": 0.360716074705,
+    "tempo": null
+  },
+  "Hello It's Me::Todd Rundgren": {
+    "energy": 0.010138373822,
+    "valence": 0.380671650171,
+    "tempo": null
+  },
+  "Thunder Island::Jay Ferguson": {
+    "energy": 0.904995501041,
+    "valence": 0.71255004406,
+    "tempo": null
+  },
+  "You Are the Woman::Firefall": {
+    "energy": 0.459162652493,
+    "valence": 0.516761600971,
+    "tempo": null
+  },
+  "Ventura Highway::America": {
+    "energy": 0.286712616682,
+    "valence": 0.752408504486,
+    "tempo": null
+  },
+  "What a Fool Believes::The Doobie Brothers": {
+    "energy": 0.937424778938,
+    "valence": 0.0394617505372,
+    "tempo": null
+  },
+  "Show and Tell::Al Wilson": {
+    "energy": 0.320140749216,
+    "valence": 0.656968533993,
+    "tempo": null
+  },
+  "Keep on Loving You::REO Speedwagon": {
+    "energy": 0.987457513809,
+    "valence": 0.476577937603,
+    "tempo": null
+  },
+  "Highway to Hell::AC/DC": {
+    "energy": 0.133969634771,
+    "valence": 0.115544423461,
+    "tempo": null
+  },
+  "Don't Know Why::Norah Jones": {
+    "energy": 0.147263109684,
+    "valence": 0.0801912769675,
+    "tempo": null
+  },
+  "Shut Up and Dance::WALK THE MOON": {
+    "energy": 0.989549160004,
+    "valence": 0.218890592456,
+    "tempo": null
+  },
+  "Landslide::Fleetwood Mac": {
+    "energy": 0.0389216803014,
+    "valence": 0.354375511408,
+    "tempo": null
+  },
+  "The Heart Of The Matter::Don Henley": {
+    "energy": 0.553579390049,
+    "valence": 0.711369872093,
+    "tempo": null
+  },
+  "I Keep Forgettin' (Every Time You're Near)::Michael McDonald": {
+    "energy": 0.934696376324,
+    "valence": 0.666183173656,
+    "tempo": null
+  },
+  "A Horse with No Name::America": {
+    "energy": 0.527283489704,
+    "valence": 0.489834845066,
+    "tempo": null
+  },
+  "Livin' On A Prayer::Bon Jovi": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.28373336792,
+    "tempo": null
+  },
+  "Orinoco Flow::Enya": {
+    "energy": 0.0751121640205,
+    "valence": 0.735652267933,
+    "tempo": null
+  },
+  "Brand New Day::Sting": {
+    "energy": 0.985637784004,
+    "valence": 0.156687676907,
+    "tempo": null
+  },
+  "Towers::Bon Iver": {
+    "energy": 0.00537958694622,
+    "valence": 0.373050689697,
+    "tempo": null
+  },
+  "Carry You::Novo Amor": {
+    "energy": 0.0659388005733,
+    "valence": 0.485407561064,
+    "tempo": null
+  },
+  "Seven Days::Sting": {
+    "energy": 0.97385185957,
+    "valence": 0.728186428547,
+    "tempo": null
+  },
+  "Anchor::Novo Amor": {
+    "energy": 0.120210669935,
+    "valence": 0.0744861364365,
+    "tempo": null
+  },
+  "Repeat Until Death::Novo Amor": {
+    "energy": 0.00819967966527,
+    "valence": 0.153938904405,
+    "tempo": null
+  },
+  "Fortress Around Your Heart::Sting": {
+    "energy": 0.734746456146,
+    "valence": 0.39465123415,
+    "tempo": null
+  },
+  "Home::Hollow Coves": {
+    "energy": 0.0166280046105,
+    "valence": 0.53528290987,
+    "tempo": null
+  },
+  "And It's Still Alright::Nathaniel Rateliff": {
+    "energy": 0.0736564397812,
+    "valence": 0.105804018676,
+    "tempo": null
+  },
+  "Amsterdam::Gregory Alan Isakov": {
+    "energy": 0.0175873525441,
+    "valence": 0.195608153939,
+    "tempo": null
+  },
+  "Coastline::Hollow Coves": {
+    "energy": 0.191884204745,
+    "valence": 0.00826022587717,
+    "tempo": null
+  },
+  "Idaho::Gregory Alan Isakov": {
+    "energy": 0.0606591999531,
+    "valence": 0.345652550459,
+    "tempo": null
+  },
+  "The Hounds Of Winter::Sting": {
+    "energy": 1.8023785589e-12,
+    "valence": 0.186992719769,
+    "tempo": null
+  },
+  "Welcome To The Jungle::Guns N' Roses": {
+    "energy": 0.0208536013961,
+    "valence": 0.939761042595,
+    "tempo": null
+  },
+  "Varðeldur::Sigur Rós": {
+    "energy": 3.38815642209e-11,
+    "valence": 0.999936640263,
+    "tempo": null
+  },
+  "Keep Me::Novo Amor": {
+    "energy": 0.0027624417562,
+    "valence": 0.109815947711,
+    "tempo": null
+  },
+  "Be Still My Beating Heart::Sting": {
+    "energy": 0.00544604891911,
+    "valence": 0.056670948863,
+    "tempo": null
+  },
+  "Words::Gregory Alan Isakov": {
+    "energy": 0.0319924652576,
+    "valence": 0.00274701276794,
+    "tempo": null
+  },
+  "Dream Of The Drowned Submariner::Mark Knopfler": {
+    "energy": 0.0517810173333,
+    "valence": 0.653431236744,
+    "tempo": null
+  },
+  "Violet Hill::Coldplay": {
+    "energy": 0.3169092834,
+    "valence": 0.200491279364,
+    "tempo": null
+  },
+  "Feel Like Makin' Love::Roberta Flack": {
+    "energy": 0.272861450911,
+    "valence": 0.0887864604592,
+    "tempo": null
+  },
+  "Sexy Eyes::Dr. Hook": {
+    "energy": 0.226652875543,
+    "valence": 0.5,
+    "tempo": null
+  },
+  "Dancing the Night Away::Leo Sayer": {
+    "energy": 0.924237251282,
+    "valence": 0.797082781792,
+    "tempo": null
+  },
+  "Tiny Dancer::Elton John": {
+    "energy": 0.0463308691978,
+    "valence": 0.689305841923,
+    "tempo": null
+  },
+  "Baby I'm-a Want You::Bread": {
+    "energy": 0.0202644187957,
+    "valence": 0.830487847328,
+    "tempo": null
+  },
+  "Diamond Girl::Seals and Crofts": {
+    "energy": 0.354014754295,
+    "valence": 0.421362787485,
+    "tempo": null
+  },
+  "(Love Is) Thicker Than Water::Andy Gibb": {
+    "energy": 0.00982115417719,
+    "valence": 0.355089068413,
+    "tempo": null
+  },
+  "May It Be::Enya": {
+    "energy": 0.00261103874072,
+    "valence": 0.166405916214,
+    "tempo": null
+  },
+  "A Day Without Rain::Enya": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.823679745197,
+    "tempo": null
+  },
+  "The Mummers' Dance::Loreena McKennitt": {
+    "energy": 0.181016147137,
+    "valence": 0.314892202616,
+    "tempo": null
+  },
+  "I Will Find You::Clannad": {
+    "energy": 0.128386437893,
+    "valence": 0.228359252214,
+    "tempo": null
+  },
+  "The Promise::Secret Garden": {
+    "energy": 0.0000164981520356,
+    "valence": 0.217901811004,
+    "tempo": null
+  },
+  "One Man's Dream::Yanni": {
+    "energy": 0.0474827773869,
+    "valence": 0.0635899081826,
+    "tempo": null
+  },
+  "Evenstar::Howard Shore": {
+    "energy": 0.0216956883669,
+    "valence": 0.319102615118,
+    "tempo": null
+  },
+  "Jacob's Prayer::Emile Mosseri": {
+    "energy": 0.00586213404313,
+    "valence": 3.46422168729e-10,
+    "tempo": null
+  },
+  "A Close Friend::James Newton Howard": {
+    "energy": 0.00848873704672,
+    "valence": 0.0767491906881,
+    "tempo": null
+  },
+  "Passage to Eden::Iván Torrent": {
+    "energy": 0.0237939525396,
+    "valence": 0.128518223763,
+    "tempo": null
+  },
+  "Adagio::Secret Garden": {
+    "energy": 0.00000157111776389,
+    "valence": 0.119670838118,
+    "tempo": null
+  },
+  "To Take ...To Hold::Yanni": {
+    "energy": 0.0145494155586,
+    "valence": 0.0155135709792,
+    "tempo": null
+  },
+  "River Flows In You::Yiruma": {
+    "energy": 0.0000179634662345,
+    "valence": 0.445527642965,
+    "tempo": null
+  },
+  "Pastorale::Secret Garden": {
+    "energy": 0.00993674527854,
+    "valence": 0.23767773807,
+    "tempo": null
+  },
+  "Ends of the Earth::Lord Huron": {
+    "energy": 0.0735732913017,
+    "valence": 0.552565455437,
+    "tempo": null
+  },
+  "Autumn Town Leaves::Iron & Wine": {
+    "energy": 0.0694938078523,
+    "valence": 0.184333488345,
+    "tempo": null
+  },
+  "Faded from the Winter::Iron & Wine": {
+    "energy": 0.0170789845288,
+    "valence": 0.120491757989,
+    "tempo": null
+  },
+  "Such A Simple Thing::Ray LaMontagne": {
+    "energy": 0.0508122593164,
+    "valence": 0.410310804844,
+    "tempo": null
+  },
+  "Michicant::Bon Iver": {
+    "energy": 0.00546419993043,
+    "valence": 0.129415795207,
+    "tempo": null
+  },
+  "The Stable Song::Gregory Alan Isakov": {
+    "energy": 0.0811690762639,
+    "valence": 0.0199070908129,
+    "tempo": null
+  },
+  "State Lines::Novo Amor": {
+    "energy": 0.00582658872008,
+    "valence": 0.103593103588,
+    "tempo": null
+  },
+  "Only Time::Enya": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.747314333916,
+    "tempo": null
+  },
+  "Jolene::Ray LaMontagne": {
+    "energy": 0.0344695597887,
+    "valence": 0.0760674253106,
+    "tempo": null
+  },
+  "If I Go, I'm Goin::Gregory Alan Isakov": {
+    "energy": 0.016213491559,
+    "valence": 0.126448333263,
+    "tempo": null
+  },
+  "Shrike::Hozier": {
+    "energy": 0.646966397762,
+    "valence": 0.0874105095863,
+    "tempo": null
+  },
+  "Calgary::Bon Iver": {
+    "energy": 0.0182519741356,
+    "valence": 0.0862379744649,
+    "tempo": null
+  },
+  "From Gold::Novo Amor": {
+    "energy": 0.0533566512167,
+    "valence": 0.0621583759785,
+    "tempo": null
+  },
+  "Flightless Bird, American Mouth::Iron & Wine": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.295469015837,
+    "tempo": null
+  },
+  "Una Mattina::Ludovico Einaudi": {
+    "energy": 0.00326844747178,
+    "valence": 0.0328296422958,
+    "tempo": null
+  },
+  "True Love Will Never Fade::Mark Knopfler": {
+    "energy": 0.0338389761746,
+    "valence": 0.0626305416226,
+    "tempo": null
+  },
+  "Redbud Tree::Mark Knopfler": {
+    "energy": 0.0791312083602,
+    "valence": 0.0722320899367,
+    "tempo": null
+  },
+  "King of Ashes::David Knopfler": {
+    "energy": 0.184704884887,
+    "valence": 0.412486374378,
+    "tempo": null
+  },
+  "Always in My Head::Coldplay": {
+    "energy": 0.989520251751,
+    "valence": 0.134975165129,
+    "tempo": null
+  },
+  "Hoppípolla::Sigur Rós": {
+    "energy": 0.865331411362,
+    "valence": 0.443262517452,
+    "tempo": null
+  },
+  "Midnight::Coldplay": {
+    "energy": 0.999998033047,
+    "valence": 0.0427655950189,
+    "tempo": null
+  },
+  "Charlie Brown::Coldplay": {
+    "energy": 0.829220831394,
+    "valence": 0.376244932413,
+    "tempo": null
+  },
+  "Fix You::Coldplay": {
+    "energy": 0.137059941888,
+    "valence": 0.661598920822,
+    "tempo": null
+  },
+  "Shake It Out::Florence + The Machine": {
+    "energy": 0.403573960066,
+    "valence": 0.558414936066,
+    "tempo": null
+  },
+  "Breathe (In the Air)::Pink Floyd": {
+    "energy": 0.999998092651,
+    "valence": 0.462608903646,
+    "tempo": null
+  },
+  "Yellow::Coldplay": {
+    "energy": 0.178147941828,
+    "valence": 0.140418574214,
+    "tempo": null
+  },
+  "Chicken Fried::Zac Brown Band": {
+    "energy": 0.819162487984,
+    "valence": 0.600150406361,
+    "tempo": null
+  },
+  "You Swan, Go On::Mount Eerie": {
+    "energy": 0.224696472287,
+    "valence": 0.452958494425,
+    "tempo": null
+  },
+  "Call It Dreaming::Iron & Wine": {
+    "energy": 0.113944478333,
+    "valence": 0.627816438675,
+    "tempo": null
+  },
+  "Time After Time::Iron & Wine": {
+    "energy": 0.0387821048498,
+    "valence": 0.724254012108,
+    "tempo": null
+  },
+  "My Universe::Coldplay": {
+    "energy": 0.998144984245,
+    "valence": 0.744582056999,
+    "tempo": null
+  },
+  "Hey, Soul Sister::Train": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.228745013475,
+    "tempo": null
+  },
+  "Naked as We Came::Iron & Wine": {
+    "energy": 0.117835938931,
+    "valence": 0.434861510992,
+    "tempo": null
+  },
+  "I'm Gonna Find Another You::John Mayer": {
+    "energy": 0.0340748466551,
+    "valence": 0.151669070125,
+    "tempo": null
+  },
+  "Dreaming with a Broken Heart::John Mayer": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.172086313367,
+    "tempo": null
+  },
+  "Follow the Water::Calexico": {
+    "energy": 0.241084203124,
+    "valence": 0.00000394953940486,
+    "tempo": null
+  },
+  "For All You Give::The Paper Kites": {
+    "energy": 0.0325260832906,
+    "valence": 0.0142234796658,
+    "tempo": null
+  },
+  "I'm on Fire::The Staves": {
+    "energy": 0.0146087659523,
+    "valence": 0.306074291468,
+    "tempo": null
+  },
+  "Sacred Vision::Iron & Wine": {
+    "energy": 0.0231004040688,
+    "valence": 0.0961554124951,
+    "tempo": null
+  },
+  "One Way to Pray::Sam Beam": {
+    "energy": 0.880913853645,
+    "valence": 0.540073812008,
+    "tempo": null
+  },
+  "Burn That Broken Bed::Calexico": {
+    "energy": 0.862908661366,
+    "valence": 0.215662017465,
+    "tempo": null
+  },
+  "The Truest Stars We Know::Iron & Wine": {
+    "energy": 0.0528957620263,
+    "valence": 0.00280582509004,
+    "tempo": null
+  },
+  "Empty::Ray LaMontagne": {
+    "energy": 0.0776576325297,
+    "valence": 0.0985058173537,
+    "tempo": null
+  },
+  "Midnight Sun::Calexico": {
+    "energy": 0.0467345006764,
+    "valence": 0.356939285994,
+    "tempo": null
+  },
+  "Swans and the Swimming::Iron & Wine": {
+    "energy": 0.0185600630939,
+    "valence": 0.200600638986,
+    "tempo": null
+  },
+  "Arms::The Paper Kites": {
+    "energy": 0.0201875381172,
+    "valence": 0.0000116823675853,
+    "tempo": null
+  },
+  "Trouble::Ray LaMontagne": {
+    "energy": 0.178251415491,
+    "valence": 0.642574906349,
+    "tempo": null
+  },
+  "9 Crimes::Damien Rice": {
+    "energy": 0.0654477849603,
+    "valence": 0.2371699512,
+    "tempo": null
+  },
+  "Lonelily::Damien Rice": {
+    "energy": 0.863356471062,
+    "valence": 0.0405361764133,
+    "tempo": null
+  },
+  "Halcyon::The Paper Kites": {
+    "energy": 0.0427982956171,
+    "valence": 0.142610087991,
+    "tempo": null
+  },
+  "Featherstone::The Paper Kites": {
+    "energy": 0.0682129710913,
+    "valence": 0.00388545100577,
+    "tempo": null
+  },
+  "Four Seasons In One Day::Paul Kelly": {
+    "energy": 0.818154573441,
+    "valence": 0.7398660779,
+    "tempo": null
+  },
+  "Baby Come Back::Player": {
+    "energy": 0.66185939312,
+    "valence": 0.257857233286,
+    "tempo": null
+  },
+  "Only Love::Ben Howard": {
+    "energy": 0.7968339324,
+    "valence": 0.205046758056,
+    "tempo": null
+  },
+  "Fields Of Gold::Sting": {
+    "energy": 0.864629924297,
+    "valence": 0.165470838547,
+    "tempo": null
+  },
+  "Golden Heart::Mark Knopfler": {
+    "energy": 0.290985405445,
+    "valence": 0.0700217410922,
+    "tempo": null
+  },
+  "I'll Be Over You::TOTO": {
+    "energy": 0.5,
+    "valence": 0.671022951603,
+    "tempo": null
+  },
+  "Under the Bridge::Red Hot Chili Peppers": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.127774223685,
+    "tempo": null
+  },
+  "Kryptonite::3 Doors Down": {
+    "energy": 0.107691057026,
+    "valence": 0.0842593833804,
+    "tempo": null
+  },
+  "Smells Like Teen Spirit::Nirvana": {
+    "energy": 0.396367430687,
+    "valence": 0.122296258807,
+    "tempo": null
+  },
+  "Make It with You::Bread": {
+    "energy": 0.228707000613,
+    "valence": 0.589870750904,
+    "tempo": null
+  },
+  "Waiting for a Girl like You::Foreigner": {
+    "energy": 0.0882229432464,
+    "valence": 0.482163310051,
+    "tempo": null
+  },
+  "More Than a Feeling::Boston": {
+    "energy": 0.0294229798019,
+    "valence": 0.257978498936,
+    "tempo": null
+  },
+  "The Final Cut::Pink Floyd": {
+    "energy": 0.042909886688,
+    "valence": 0.302936583757,
+    "tempo": null
+  },
+  "Here Without You::3 Doors Down": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.197747573256,
+    "tempo": null
+  },
+  "Ordinary World::Duran Duran": {
+    "energy": 4.78621657862e-8,
+    "valence": 0.648610472679,
+    "tempo": null
+  },
+  "Come As You Are::Nirvana": {
+    "energy": 0.342972785234,
+    "valence": 0.402184665203,
+    "tempo": null
+  },
+  "Carry on Wayward Son::Kansas": {
+    "energy": 0.564585745335,
+    "valence": 0.83968526125,
+    "tempo": null
+  },
+  "Californication::Red Hot Chili Peppers": {
+    "energy": 0.476435601711,
+    "valence": 0.486315667629,
+    "tempo": null
+  },
+  "Dirty Paws::Of Monsters and Men": {
+    "energy": 0.231533378363,
+    "valence": 0.29429101944,
+    "tempo": null
+  },
+  "Wicked Game::Chris Isaak": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.0140330940485,
+    "tempo": null
+  },
+  "Summertime Sadness::Lana Del Rey": {
+    "energy": 0.625358939171,
+    "valence": 0.298218727112,
+    "tempo": null
+  },
+  "I Wanna Rock::Twisted Sister": {
+    "energy": 0.326489537954,
+    "valence": 0.430935025215,
+    "tempo": null
+  },
+  "Smoke on the Water::Deep Purple": {
+    "energy": 0.538835167885,
+    "valence": 0.0893638283014,
+    "tempo": null
+  },
+  "You Really Got Me::The Kinks": {
+    "energy": 0.00000636364848106,
+    "valence": 0.921415090561,
+    "tempo": null
+  },
+  "Any Way You Want It::Journey": {
+    "energy": 0.00606483081356,
+    "valence": 0.757580637932,
+    "tempo": null
+  },
+  "Shine::Collective Soul": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.780081152916,
+    "tempo": null
+  },
+  "Flagpole Sitta::Harvey Danger": {
+    "energy": 0.040467299521,
+    "valence": 0.792410969734,
+    "tempo": null
+  },
+  "Every Morning::Sugar Ray": {
+    "energy": 0.999995291233,
+    "valence": 0.833594918251,
+    "tempo": null
+  },
+  "Dirty Little Secret::The All-American Rejects": {
+    "energy": 0.427836298943,
+    "valence": 0.713801443577,
+    "tempo": null
+  },
+  "Walkin' On The Sun::Smash Mouth": {
+    "energy": 0.537623107433,
+    "valence": 0.400982797146,
+    "tempo": null
+  },
+  "Man On The Moon::R.E.M.": {
+    "energy": 0.0301554929465,
+    "valence": 0.525716006756,
+    "tempo": null
+  },
+  "Learn to Fly::Foo Fighters": {
+    "energy": 0.790669262409,
+    "valence": 0.807584166527,
+    "tempo": null
+  },
+  "What It's Like::Everlast": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.611643433571,
+    "tempo": null
+  },
+  "Iris::The Goo Goo Dolls": {
+    "energy": 0.00471579376608,
+    "valence": 0.325325876474,
+    "tempo": null
+  },
+  "Mad World::Gary Jules": {
+    "energy": 0.00790633447468,
+    "valence": 0.0870636478066,
+    "tempo": null
+  },
+  "Wild Blue::John Mayer": {
+    "energy": 0.442546844482,
+    "valence": 0.381199985743,
+    "tempo": null
+  },
+  "You Get What You Give::New Radicals": {
+    "energy": 0.947150468826,
+    "valence": 0.838914692402,
+    "tempo": null
+  },
+  "The River of Dreams::Billy Joel": {
+    "energy": 0.838758468628,
+    "valence": 0.462281525135,
+    "tempo": null
+  },
+  "Walking On A Dream::Empire Of The Sun": {
+    "energy": 0.985029160976,
+    "valence": 0.360179632902,
+    "tempo": null
+  },
+  "Sweet Disposition::The Temper Trap": {
+    "energy": 0.376920610666,
+    "valence": 0.424781531096,
+    "tempo": null
+  },
+  "Do It Again::Steely Dan": {
+    "energy": 0.400626212358,
+    "valence": 0.508880138397,
+    "tempo": null
+  },
+  "Highway 20 Ride::Zac Brown Band": {
+    "energy": 0.222834199667,
+    "valence": 0.247664615512,
+    "tempo": null
+  },
+  "Tubthumping::Chumbawamba": {
+    "energy": 0.981652855873,
+    "valence": 0.390835940838,
+    "tempo": null
+  },
+  "Losing My Religion::R.E.M.": {
+    "energy": 0.220650807023,
+    "valence": 0.203556641936,
+    "tempo": null
+  },
+  "Video Killed The Radio Star::The Buggles": {
+    "energy": 0.144417047501,
+    "valence": 0.242896080017,
+    "tempo": null
+  },
+  "How to Save a Life::The Fray": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.173415347934,
+    "tempo": null
+  },
+  "All The Small Things::blink-182": {
+    "energy": 0.33450037241,
+    "valence": 0.422642588615,
+    "tempo": null
+  },
+  "Wish You Were Here::Pink Floyd": {
+    "energy": 0.994370758533,
+    "valence": 0.382878482342,
+    "tempo": null
+  },
+  "The King::Tony Anderson": {
+    "energy": 0.256675928831,
+    "valence": 0.0746849104762,
+    "tempo": null
+  },
+  "In The Morning Light::Yanni": {
+    "energy": 0.0000190847185877,
+    "valence": 0.542262792587,
+    "tempo": null
+  },
+  "Fragile::Sting": {
+    "energy": 0.0236034989357,
+    "valence": 0.257380872965,
+    "tempo": null
+  },
+  "Honor Him::Hans Zimmer": {
+    "energy": 0.0112580889836,
+    "valence": 1.84303541317e-8,
+    "tempo": null
+  },
+  "Weightless::Marconi Union": {
+    "energy": 0.0067288512364,
+    "valence": 0.0134235322475,
+    "tempo": null
+  },
+  "Wild Theme::Mark Knopfler": {
+    "energy": 0.0106836315244,
+    "valence": 0.0263675190508,
+    "tempo": null
+  },
+  "Soak Up The Sun::Sheryl Crow": {
+    "energy": 0.99269926548,
+    "valence": 0.787231743336,
+    "tempo": null
+  },
+  "Africa::TOTO": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.610258758068,
+    "tempo": null
+  },
+  "All Day and All of the Night::The Kinks": {
+    "energy": 7.5636857888e-11,
+    "valence": 0.346815019846,
+    "tempo": null
+  },
+  "Roxanne::The Police": {
+    "energy": 0.62803709507,
+    "valence": 0.37785539031,
+    "tempo": null
+  },
+  "One Headlight::The Wallflowers": {
+    "energy": 0.956765413284,
+    "valence": 0.466057479382,
+    "tempo": null
+  },
+  "Sweet Child O' Mine::Guns N' Roses": {
+    "energy": 8.35034200009e-7,
+    "valence": 0.586382329464,
+    "tempo": null
+  },
+  "Come On Eileen::Dexys Midnight Runners": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.00000381277209272,
+    "tempo": null
+  },
+  "Big Black Car::Gregory Alan Isakov": {
+    "energy": 0.0141056310385,
+    "valence": 0.649872601032,
+    "tempo": null
+  },
+  "Forest Whisper::Peder B. Helland": {
+    "energy": 0.0657463595271,
+    "valence": 0.0500085018575,
+    "tempo": null
+  },
+  "Mr. Brightside::The Killers": {
+    "energy": 0.0236206259578,
+    "valence": 0.347016900778,
+    "tempo": null
+  },
+  "You Oughta Know::Alanis Morissette": {
+    "energy": 0.480762690306,
+    "valence": 0.719008684158,
+    "tempo": null
+  },
+  "Take Me Home Tonight::Eddie Money": {
+    "energy": 0.992306053638,
+    "valence": 0.85943377018,
+    "tempo": null
+  },
+  "All Star::Smash Mouth": {
+    "energy": 0.618407726288,
+    "valence": 0.251311808825,
+    "tempo": null
+  },
+  "Paradise City::Guns N' Roses": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.236127585173,
+    "tempo": null
+  },
+  "Wild Child::Enya": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.990631937981,
+    "tempo": null
+  },
+  "Summer Of '69::Bryan Adams": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.00314766494557,
+    "tempo": null
+  },
+  "One Week::Barenaked Ladies": {
+    "energy": 0.730907797813,
+    "valence": 0.52550303936,
+    "tempo": null
+  },
+  "She's so High::Tal Bachman": {
+    "energy": 0.250820159912,
+    "valence": 0.756136894226,
+    "tempo": null
+  },
+  "Song From A Secret Garden::Secret Garden": {
+    "energy": 0.0277943536639,
+    "valence": 0.0925040543079,
+    "tempo": null
+  },
+  "Alive::Empire Of The Sun": {
+    "energy": 0.999999880791,
+    "valence": 0.623220801353,
+    "tempo": null
+  },
+  "Clocks::Coldplay": {
+    "energy": 0.329746842384,
+    "valence": 0.482467770576,
+    "tempo": null
+  },
+  "Return To Innocence::Enigma": {
+    "energy": 0.821742296219,
+    "valence": 0.578573942184,
+    "tempo": null
+  },
+  "Two Princes::Spin Doctors": {
+    "energy": 0.367723315954,
+    "valence": 0.853762447834,
+    "tempo": null
+  },
+  "Sultans of Swing::Dire Straits": {
+    "energy": 0.268473446369,
+    "valence": 0.757906019688,
+    "tempo": null
+  },
+  "Crazy Train::Ozzy Osbourne": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.705867409706,
+    "tempo": null
+  },
+  "Looking for the Summer::Chris Rea": {
+    "energy": 0.367083996534,
+    "valence": 0.211507514119,
+    "tempo": null
+  },
+  "Passing Afternoon::Iron & Wine": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.0986997559667,
+    "tempo": null
+  },
+  "Springsteen::Eric Church": {
+    "energy": 0.37627068162,
+    "valence": 0.663068413734,
+    "tempo": null
+  },
+  "Wagon Wheel::Darius Rucker": {
+    "energy": 0.430304527283,
+    "valence": 0.886493623257,
+    "tempo": null
+  },
+  "Marry You::Bruno Mars": {
+    "energy": 0.949338912964,
+    "valence": 0.464444100857,
+    "tempo": null
+  },
+  "Your Love::The Outfield": {
+    "energy": 0.626892507076,
+    "valence": 0.646286845207,
+    "tempo": null
+  },
+  "We Found Love::Rihanna": {
+    "energy": 0.99997651577,
+    "valence": 0.221951782703,
+    "tempo": null
+  },
+  "Shout, Pts. 1 & 2::The Isley Brothers": {
+    "energy": 0.871897101402,
+    "valence": 0.803194046021,
+    "tempo": null
+  },
+  "Into Dust::Mazzy Star": {
+    "energy": 0.0055356300436,
+    "valence": 0.0050940727815,
+    "tempo": null
+  },
+  "Mama, I'm Coming Home::Ozzy Osbourne": {
+    "energy": 0.94228297472,
+    "valence": 0.641366243362,
+    "tempo": null
+  },
+  "Harvest Moon::Neil Young": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.0281319022179,
+    "tempo": null
+  },
+  "I Want You Back::The Jackson 5": {
+    "energy": 0.196524232626,
+    "valence": 0.974543809891,
+    "tempo": null
+  },
+  "Rikki Don't Lose That Number::Steely Dan": {
+    "energy": 0.307382971048,
+    "valence": 0.329983592033,
+    "tempo": null
+  },
+  "The Long Road::Mark Knopfler": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.162014424801,
+    "tempo": null
+  },
+  "The Road::Mark Knopfler": {
+    "energy": 0.057517029345,
+    "valence": 0.0327493324876,
+    "tempo": null
+  },
+  "You Should Be Dancing::Bee Gees": {
+    "energy": 3.00000096379e-14,
+    "valence": 0.281527549028,
+    "tempo": null
+  },
+  "Colourway::Novo Amor": {
+    "energy": 0.013207949698,
+    "valence": 0.219672679901,
+    "tempo": null
+  },
+  "Bound::RY X": {
+    "energy": 0.0255191903561,
+    "valence": 0.00796739850193,
+    "tempo": null
+  },
+  "Doppelgänger::Lissom": {
+    "energy": 0.00606843363494,
+    "valence": 0.16567632556,
+    "tempo": null
+  },
+  "El Búho::Blanco White": {
+    "energy": 0.00795286800712,
+    "valence": 0.166643127799,
+    "tempo": null
+  },
+  "You Are a Memory::Message To Bears": {
+    "energy": 0.0000163154345501,
+    "valence": 0.15665794909,
+    "tempo": null
+  },
+  "Alps::Novo Amor": {
+    "energy": 0.0368253700435,
+    "valence": 0.107972927392,
+    "tempo": null
+  },
+  "Looking Too Closely::Fink": {
+    "energy": 0.642271518707,
+    "valence": 0.19262239337,
+    "tempo": null
+  },
+  "Colder Heavens::Blanco White": {
+    "energy": 0.11778370291,
+    "valence": 0.163480833173,
+    "tempo": null
+  },
+  "Stay Alive - From \"The Secret Life of Walter Mitty\" Soundtrack::José González": {
+    "energy": 0.424921602011,
+    "valence": 0.426754772663,
+    "tempo": null
+  },
+  "Terraform::Novo Amor": {
+    "energy": 0.00979302730411,
+    "valence": 0.732177913189,
+    "tempo": null
+  },
+  "Minimum::Charlie Cunningham": {
+    "energy": 0.251715302467,
+    "valence": 0.42628338933,
+    "tempo": null
+  },
+  "YaYaYa::RY X": {
+    "energy": 0.420222878456,
+    "valence": 0.0196072198451,
+    "tempo": null
+  },
+  "Where's My Love::SYML": {
+    "energy": 0.0170360691845,
+    "valence": 0.0613947063684,
+    "tempo": null
+  },
+  "Fortitude::HAEVN": {
+    "energy": 0.0112572899088,
+    "valence": 0.0742304474115,
+    "tempo": null
+  },
+  "Oceans::RY X": {
+    "energy": 0.959318459034,
+    "valence": 0.00000936766537052,
+    "tempo": null
+  },
+  "Berlin::RY X": {
+    "energy": 0.00709805265069,
+    "valence": 0.0150290383026,
+    "tempo": null
+  },
+  "Respect::Aretha Franklin": {
+    "energy": 0.556947827339,
+    "valence": 0.585164785385,
+    "tempo": null
+  },
+  "White Winter Hymnal::Fleet Foxes": {
+    "energy": 0.0336447879672,
+    "valence": 0.800995051861,
+    "tempo": null
+  },
+  "Sailing to Philadelphia::Mark Knopfler": {
+    "energy": 0.154552534223,
+    "valence": 0.130160674453,
+    "tempo": null
+  },
+  "I Was Made For Lovin' You::KISS": {
+    "energy": 0.881034076214,
+    "valence": 0.48681885004,
+    "tempo": null
+  },
+  "You Sigh::Charlie Cunningham": {
+    "energy": 0.0618613697588,
+    "valence": 0.695840060711,
+    "tempo": null
+  },
+  "Outsider::Blanco White": {
+    "energy": 0.195668324828,
+    "valence": 0.285310029984,
+    "tempo": null
+  },
+  "Birthplace::Novo Amor": {
+    "energy": 0.0150965098292,
+    "valence": 0.219689771533,
+    "tempo": null
+  },
+  "The Woods::Hollow Coves": {
+    "energy": 0.084305793047,
+    "valence": 0.300506860018,
+    "tempo": null
+  },
+  "Howling::RY X": {
+    "energy": 0.87139493227,
+    "valence": 0.00772404903546,
+    "tempo": null
+  }
+}

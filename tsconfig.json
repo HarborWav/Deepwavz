@@ -15,20 +15,22 @@
     "paths": {
       "@/*": ["*"]
     },
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+
+    // 🔐 THIS IS THE FIX — prevents ANY JS output
+    "noEmit": true
   },
   "include": ["src"],
   "exclude": [
-  "node_modules",
-  "dist",
-  "src/_foundation_locks",
-  "src/Foundations/_Archive_Backups",
-  "src/Foundations/_deprecated_*",
-  "src/Rebuilder",
-  "src/tests",
-  "src/Test*",
-  "src/Screens/HarborWheel_*",
-  "src/Screens/SafeOverlay_*"
-]
-
+    "node_modules",
+    "dist",
+    "src/_foundation_locks",
+    "src/Foundations/_Archive_Backups",
+    "src/Foundations/_deprecated_*",
+    "src/Rebuilder",
+    "src/tests",
+    "src/Test*",
+    "src/Screens/HarborWheel_*",
+    "src/Screens/SafeOverlay_*"
+  ]
 }

@@ -1,0 +1,176 @@
+{
+  "5l9c6bJmzvftumhz4TMPgk": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "late",
+    "energy": 0.3,
+    "valence": 0.7,
+    "tags": [
+      "nostalgic",
+      "calm",
+      "romantic",
+      "acoustic",
+      "reflective"
+    ],
+    "confidence": 0.9
+  },
+  "7LVHVU3tWfcxj5aiPFEW4Q": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F2",
+    "stageAffinity": "late",
+    "energy": 0.6,
+    "valence": 0.4,
+    "tags": [
+      "emotional",
+      "uplifting",
+      "reflective",
+      "anthemic",
+      "hopeful"
+    ],
+    "confidence": 0.9
+  },
+  "35KiiILklye1JRRctaLUb4": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "mid",
+    "energy": 0.3,
+    "valence": 0.4,
+    "tags": [
+      "introspective",
+      "melancholic",
+      "acoustic",
+      "reflective"
+    ],
+    "confidence": 0.9
+  },
+  "7iQmjnDXYngWGsbjVnDc1U": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "early",
+    "energy": 0.25,
+    "valence": 0.4,
+    "tags": [
+      "folk",
+      "melancholic",
+      "acoustic",
+      "reflective",
+      "introspective"
+    ],
+    "confidence": 0.9
+  },
+  "54bm2e3tk8cliUz3VSdCPZ": {
+    "emotionKey": "StormSurge",
+    "intensity": "F2",
+    "stageAffinity": "mid",
+    "energy": 0.95,
+    "valence": 0.3,
+    "tags": [
+      "aggressive",
+      "intense",
+      "thrash metal",
+      "driving",
+      "powerful"
+    ],
+    "confidence": 0.9
+  },
+  "35rbWJFPSnfTEDXvopaqxZ": {
+    "emotionKey": "GratefulGlow",
+    "intensity": "F2",
+    "stageAffinity": "early",
+    "energy": 0.7,
+    "valence": 0.85,
+    "tags": [
+      "optimistic",
+      "uplifting",
+      "hopeful",
+      "bright"
+    ],
+    "confidence": 0.9
+  },
+  "0S3gpZzlT9Hb7CCSV2owX7": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "late",
+    "energy": 0.3,
+    "valence": 0.4,
+    "tags": [
+      "melancholic",
+      "reflective",
+      "rock ballad",
+      "nostalgic"
+    ],
+    "confidence": 0.9
+  },
+  "5ihS6UUlyQAfmp48eSkxuQ": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "late",
+    "energy": 0.2,
+    "valence": 0.3,
+    "tags": [
+      "reflective",
+      "melancholic",
+      "acoustic",
+      "introspective"
+    ],
+    "confidence": 0.9
+  },
+  "0bxm2gT6406WT9QY1mz4tu": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "mid",
+    "energy": 0.3,
+    "valence": 0.4,
+    "tags": [
+      "reflective",
+      "melancholic",
+      "acoustic",
+      "storytelling"
+    ],
+    "confidence": 0.85
+  },
+  "7CIKMtUUz31yX6MNX2nGbB": {
+    "emotionKey": "EchoesOfBlue",
+    "intensity": "F1",
+    "stageAffinity": "early",
+    "energy": 0.3,
+    "valence": 0.4,
+    "tags": [
+      "melancholic",
+      "introspective",
+      "acoustic",
+      "ambient"
+    ],
+    "confidence": 0.9
+  },
+  "22PMfvdz35fFKYnJyMn077": {
+    "emotionKey": "GratefulGlow",
+    "intensity": "F2",
+    "stageAffinity": "late",
+    "energy": 0.75,
+    "valence": 0.9,
+    "tags": [
+      "romantic",
+      "joyful",
+      "upbeat",
+      "celebration",
+      "wedding"
+    ],
+    "confidence": 0.95
+  },
+  "49eplIHvgCLY8HAgcaWrUb": {
+    "emotionKey": "FullSail",
+    "intensity": "F2",
+    "stageAffinity": "mid",
+    "energy": 0.85,
+    "valence": 0.75,
+    "tags": [
+      "party",
+      "energetic",
+      "dance",
+      "club",
+      "upbeat"
+    ],
+    "confidence": 0.9
+  }
+}

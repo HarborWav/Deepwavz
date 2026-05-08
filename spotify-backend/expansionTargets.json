@@ -1,0 +1,362 @@
+[
+  {
+    "artist": "Iron & Wine",
+    "ring": 0,
+    "currentCount": 8,
+    "needed": 1
+  },
+  {
+    "artist": "Little River Band",
+    "ring": 0,
+    "currentCount": 5,
+    "needed": 4
+  },
+  {
+    "artist": "Peter Gabriel",
+    "ring": 0,
+    "currentCount": 6,
+    "needed": 3
+  },
+  {
+    "artist": "Zac Brown Band",
+    "ring": 0,
+    "currentCount": 8,
+    "needed": 1
+  },
+  {
+    "artist": "Enya",
+    "ring": 0,
+    "currentCount": 5,
+    "needed": 4
+  },
+  {
+    "artist": "Hollow Coves",
+    "ring": 0,
+    "currentCount": 3,
+    "needed": 6
+  },
+  {
+    "artist": "Novo Amor",
+    "ring": 0,
+    "currentCount": 6,
+    "needed": 3
+  },
+  {
+    "artist": "Mark Knopfler",
+    "ring": 0,
+    "currentCount": 8,
+    "needed": 1
+  },
+  {
+    "artist": "Crosby, Stills & Nash",
+    "ring": 0,
+    "currentCount": 4,
+    "needed": 5
+  },
+  {
+    "artist": "Bread",
+    "ring": 1,
+    "currentCount": 6,
+    "needed": 1
+  },
+  {
+    "artist": "Duran Duran",
+    "ring": 1,
+    "currentCount": 5,
+    "needed": 2
+  },
+  {
+    "artist": "Marconi Union",
+    "ring": 1,
+    "currentCount": 2,
+    "needed": 5
+  },
+  {
+    "artist": "The Paper Kites",
+    "ring": 1,
+    "currentCount": 4,
+    "needed": 3
+  },
+  {
+    "artist": "Yanni",
+    "ring": 1,
+    "currentCount": 2,
+    "needed": 5
+  },
+  {
+    "artist": "Bruno Mars",
+    "ring": 1,
+    "currentCount": 6,
+    "needed": 1
+  },
+  {
+    "artist": "José González",
+    "ring": 1,
+    "currentCount": 3,
+    "needed": 4
+  },
+  {
+    "artist": "Genesis",
+    "ring": 1,
+    "currentCount": 2,
+    "needed": 5
+  },
+  {
+    "artist": "Secret Garden",
+    "ring": 1,
+    "currentCount": 3,
+    "needed": 4
+  },
+  {
+    "artist": "Hans Zimmer",
+    "ring": 1,
+    "currentCount": 1,
+    "needed": 6
+  },
+  {
+    "artist": "Teddy Swims",
+    "ring": 1,
+    "currentCount": 4,
+    "needed": 3
+  },
+  {
+    "artist": "Kings of Leon",
+    "ring": 1,
+    "currentCount": 1,
+    "needed": 6
+  },
+  {
+    "artist": "MGMT",
+    "ring": 1,
+    "currentCount": 1,
+    "needed": 6
+  },
+  {
+    "artist": "Men At Work",
+    "ring": 1,
+    "currentCount": 1,
+    "needed": 6
+  },
+  {
+    "artist": "New Radicals",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Lynyrd Skynyrd",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "Ozzy Osbourne",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "Jason Mraz",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "Bob Dylan",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "Alphaville",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Florence + The Machine",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Empire Of The Sun",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Train",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "TOTO",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "4 Non Blondes",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "KISS",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "WALK THE MOON",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "Harry Styles",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "Luke Combs",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "Ravyn Lenae",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "Carly Rae Jepsen",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Green Day",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "The Cranberries",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "The Verve",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "The Cardigans",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "Sixpence None The Richer",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "Rihanna",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "USHER",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "Bryan Adams",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "The Goo Goo Dolls",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "blink-182",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "The Fray",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "a-ha",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Mark Ronson",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "The Hollies",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "Black Eyed Peas",
+    "ring": 2,
+    "currentCount": 4,
+    "needed": 1
+  },
+  {
+    "artist": "The Calling",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "Opal Skies",
+    "ring": 2,
+    "currentCount": 2,
+    "needed": 3
+  },
+  {
+    "artist": "Taylor Dayne",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "Kim Carnes",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  },
+  {
+    "artist": "The Smashing Pumpkins",
+    "ring": 2,
+    "currentCount": 1,
+    "needed": 4
+  }
+]

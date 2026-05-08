@@ -1,0 +1,374 @@
+id,title,artist,emotionKey,emotionIntensity,secondaryEmotionKey,secondaryEmotionIntensity,primaryGenre,movementPulse,energyVolatility,cognitiveLoad,popularity,confidence,source
+3i6qNxyVgIdUZTTi5m25EM,Bitch,Meredith Brooks,ChoppyWaters,F1,,,rock,dance,moderate,medium,72,0.8,spotify-user-world
+6oq6B25RDuzYBQRH3np2fq,Obsidian,Colored Dots,ChoppyWaters,F1,,,electronic,sway,moderate,medium,54,0.8,spotify-user-world
+1zGbBv1zLpIqwrvcvQXVJk,Purple Haze,Chalka,ChoppyWaters,F1,,,electronic,sway,moderate,medium,58,0.8,spotify-user-world
+6yv0ZjBlZy2oRFq7jAis2C,Riptide,TWOPILOTS,ChoppyWaters,F1,,,alternative,sway,moderate,medium,68,0.8,spotify-user-world
+21jGcNKet2qwijlDFuPiPb,Circles,Post Malone,ChoppyWaters,F1,,,hip hop,sway,moderate,medium,85,0.8,spotify-user-world
+2IiNA0s5eQBSjwK4iNeUvW,Complicated,Avril Lavigne,ChoppyWaters,F1,,,pop-punk,walk,moderate,medium,1,0.8,spotify-user-world
+2KVwlelhxKUy8LVV6JypH3,Push,Matchbox Twenty,ChoppyWaters,F1,,,rock,sway,moderate,medium,76,0.8,spotify-user-world
+1d6KS9GH06JAd19uiBy9IE,Ironic - 2015 Remaster,Alanis Morissette,ChoppyWaters,F1,,,rock,sway,moderate,medium,74,0.8,spotify-user-world
+29hBRadFZf9QTGRHZmxm65,One Week,Barenaked Ladies,ChoppyWaters,F1,,,rock,sway,moderate,medium,69,0.8,spotify-user-world
+7cz70nyRXlCJOE85whEkgU,Flagpole Sitta,Harvey Danger,ChoppyWaters,F1,,,alternative rock,dance,moderate,medium,66,0.8,spotify-user-world
+1qRA5BS78u3gME0loMl9AA,For What It's Worth,Buffalo Springfield,ChoppyWaters,F1,,,rock,sway,low,medium,79,0.8,spotify-user-world
+2hnMS47jN0etwvFPzYk11f,Santeria,Sublime,ChoppyWaters,F1,,,Reggae,sway,moderate,medium,82,0.8,spotify-user-world
+5xEM5hIgJ1jjgcEBfpkt2F,Complicated,Avril Lavigne,ChoppyWaters,F1,,,pop-punk,dance,moderate,medium,83,0.8,spotify-user-world
+10rChmECwPcvTTj4w07hq4,Welcome to My Life,Simple Plan,ChoppyWaters,F2,,,pop-punk,walk,moderate,medium,70,0.8,spotify-user-world
+6L89mwZXSOwYl76YXfX13s,Basket Case,Green Day,ChoppyWaters,F2,,,punk rock,dance,explosive,medium,84,0.9,spotify-user-world
+1Y373MqadDRtclJNdnUXVc,Paranoid - 2012 - Remaster,Black Sabbath,ChoppyWaters,F2,,,heavy metal,sway,moderate,medium,75,0.85,spotify-user-world
+7ACxUo21jtTHzy7ZEV56vU,Crazy Train,Ozzy Osbourne,ChoppyWaters,F2,,,rock,dance,explosive,medium,81,0.85,spotify-user-world
+6vUPPEN2V2lZ78b6DyEIjZ,What It's Like,Everlast,ChoppyWaters,F2,,,hip hop,sway,moderate,medium,74,0.8,spotify-user-world
+714Lw0m2SmCEhKSPw0Dn8J,Welcome to My Life,Simple Plan,ChoppyWaters,F2,,,pop-punk,walk,moderate,medium,60,0.8,spotify-user-world
+3QeWLFF3NMDHVeTfrSQp9O,Memories,Aari Kumar,EchoesOfBlue,F1,,,pop,sway,low,medium,59,0.8,spotify-user-world
+6HYb42ZbuXnBMrvrYnc1rG,Echoes of Rest,Harmonic Reverie,EchoesOfBlue,F1,,,ambient,still,low,low,59,0.85,spotify-user-world
+4KULAymBBJcPRpk1yO4dOG,I Remember Everything (feat. Kacey Musgraves),Zach Bryan,EchoesOfBlue,F1,,,country,sway,low,medium,86,0.85,spotify-user-world
+1zNXF2svmdlNxfS5XeNUgr,Don't Know Why,Norah Jones,EchoesOfBlue,F1,,,jazz,sway,low,low,78,0.85,spotify-user-world
+5ihS6UUlyQAfmp48eSkxuQ,Landslide,Fleetwood Mac,EchoesOfBlue,F1,,,rock,sway,stable,medium,86,0.85,spotify-user-world
+4HOKq0bN93FsAhtZ5Wdq3y,Long Blue Light,Leif Vollebekk,EchoesOfBlue,F1,,,indie,sway,stable,medium,66,0.85,spotify-user-world
+2uIX8YMNjGMD7441kqyyNU,ocean eyes,Billie Eilish,EchoesOfBlue,F1,LowTide,F1,pop,sway,low,medium,84,0.85,spotify-user-world
+6GG4yyk3UATdBfTHVgI8PB,Ain't No Love In Oklahoma (From Twisters: The Album),Luke Combs,EchoesOfBlue,F1,LowTide,F1,country,walk,moderate,medium,82,0.85,spotify-user-world
+7i3xpu7SFWvzhGa9AZyySR,Reminiscing - Remastered 2010,Little River Band,EchoesOfBlue,F1,,,rock,sway,stable,medium,68,0.85,spotify-user-world
+5coTcHT7K8O3G97y9T4LOU,Lonely People,America,EchoesOfBlue,F1,,,rock,sway,low,medium,64,0.8,spotify-user-world
+2jCJjRc9mz6VYBMhLy3H9i,Plastic Cigarette,Zach Bryan,EchoesOfBlue,F1,,,country,sway,moderate,medium,82,0.8,spotify-user-world
+32w3G0Tc5JeMRGEQ1PozBb,"I Don't Want to Go To Bed, Childrens Lullaby",Artist Res,EchoesOfBlue,F1,,,lullaby,still,low,low,0,0.8,spotify-user-world
+3D3b5J06wo571pZLLSpl3O,"The Most Magical Bracelet, Childrens Lullaby Adventure",Artist Res,EchoesOfBlue,F1,,,children's music,still,low,low,0,0.8,spotify-user-world
+00lpO9NZrOqpbYpyOP8iRK,Candles,DIANTIC,EchoesOfBlue,F1,,,ambient,still,low,low,50,0.85,spotify-user-world
+6mFkJmJqdDVQ1REhVfGgd1,Wish You Were Here,Pink Floyd,EchoesOfBlue,F1,,,rock,sway,stable,medium,83,0.85,spotify-user-world
+5yJaXWIErrrsjQ3J0eR5aK,The Night We Met,Lord Huron,EchoesOfBlue,F2,,,indie folk,still,low,medium,88,0.85,spotify-user-world
+1FEiijYPJtyswChfcpv3p0,Summertime Sadness,Lana Del Rey,EchoesOfBlue,F2,,,pop,sway,moderate,medium,64,0.85,spotify-user-world
+7l5nkTZpoD93OkynN0gcon,Into Dust,Mazzy Star,EchoesOfBlue,F2,,,dream pop,sway,low,medium,65,0.85,spotify-user-world
+3d9DChrdc6BOeFsbrZ3Is0,Under the Bridge,Red Hot Chili Peppers,EchoesOfBlue,F2,HeartsInStereo,F1,rock,sway,moderate,medium,85,0.85,spotify-user-world
+38xWaVFKaxZlMFvzNff2aW,Breakeven,The Script,EchoesOfBlue,F2,LowTide,F1,pop rock,sway,moderate,medium,66,0.85,spotify-user-world
+1qDrWA6lyx8cLECdZE7TV7,Somebody That I Used To Know,Gotye,EchoesOfBlue,F2,,,indie pop,still,moderate,medium,82,0.85,spotify-user-world
+1XGmzt0PVuFgQYYnV2It7A,Payphone,Maroon 5,EchoesOfBlue,F2,HeartsInStereo,F1,pop,sway,moderate,medium,85,0.85,spotify-user-world
+1JekRMGQ8iN4G1AAdh0SBa,Enjoy the Silence,Depeche Mode,EchoesOfBlue,F2,,,alternative rock,sway,moderate,medium,69,0.8,spotify-user-world
+08YEGpKt2LHJ0URCXKHEie,9 Crimes,Damien Rice,EchoesOfBlue,F2,,,folk,still,low,medium,54,0.85,spotify-user-world
+5PzWVmfzu7rePAuFkxPQf0,Repeat Until Death,Novo Amor,EchoesOfBlue,F2,,,indie,sway,low,medium,71,0.85,spotify-user-world
+1Ist6PR2BZR3n2z2Y5R6S1,Summertime Sadness,Lana Del Rey,EchoesOfBlue,F2,,,pop,sway,moderate,medium,76,0.85,spotify-user-world
+26tWBbtjvgi0tipRL2VQ2X,Brothers in Arms,Dire Straits,EchoesOfBlue,F2,,,rock,sway,stable,medium,58,0.85,spotify-user-world
+3JOVTQ5h8HGFnDdp4VT3MP,Mad World,Gary Jules,EchoesOfBlue,F2,,,alternative,still,stable,medium,68,0.85,spotify-user-world
+75zIfJpcYFYHSBMVlmdiYc,Slow Dancing in a Burning Room,John Mayer,EchoesOfBlue,F2,HeartsInStereo,F1,blues,sway,stable,medium,76,0.85,spotify-user-world
+6grFWYpLQul3nAHjzzPKT8,Old Man,Neil Young,EchoesOfBlue,F2,,,rock,sway,stable,medium,75,0.85,spotify-user-world
+5fVZC9GiM4e8vu99W0Xf6J,How to Save a Life,The Fray,EchoesOfBlue,F2,LowTide,F1,rock,sway,moderate,medium,84,0.85,spotify-user-world
+6l8EbYRtQMgKOyc1gcDHF9,Bridge Over Troubled Water,Simon & Garfunkel,EchoesOfBlue,F2,StillWaters,F1,folk,sway,stable,medium,69,0.85,spotify-user-world
+1kgdslQYmeTR4thk9whoRw,Tears in Heaven,Eric Clapton,EchoesOfBlue,F2,,,rock,still,low,medium,74,0.9,spotify-user-world
+2pZ1fFixYIRvtrJlP7uQz1,Make A Liar,Jackson Dean,EchoesOfBlue,F2,,,country,sway,moderate,medium,57,0.85,spotify-user-world
+3TLzNuGRtUjv7uljs9axY6,Ain't No Sunshine,Max Oazo,EchoesOfBlue,F2,,,house,sway,moderate,medium,51,0.85,spotify-user-world
+7qiZfU4dY1lWllzX7mPBI3,Shape of You,Ed Sheeran,FullSail,F1,HeartsInStereo,F1,pop,dance,moderate,medium,89,0.9,spotify-user-world
+6WrUT7FOAlDscRWU7ndmyd,Viva La Vida,Coldplay,FullSail,F1,,,alternative rock,sway,moderate,medium,50,0.9,spotify-user-world
+2DyHhPyCZgZzNXn1IrtsTu,Any Way You Want It,Journey,FullSail,F1,,,rock,dance,explosive,medium,56,0.9,spotify-user-world
+4kbj5MwxO1bq9wjT5g9HaA,Shut Up and Dance,WALK THE MOON,FullSail,F1,,,pop,dance,explosive,medium,84,0.9,spotify-user-world
+7snQQk1zcKl8gZ92AnueZW,Sweet Child O' Mine,Guns N' Roses,FullSail,F1,,,rock,sway,moderate,medium,88,0.9,spotify-user-world
+6XK6Zw6JkFsHXzAcMWNiIr,Send Me On My Way,Rusted Root,FullSail,F1,,,world,dance,moderate,medium,73,0.9,spotify-user-world
+456WNXWhDwYOSf5SpTuqxd,Dog Days Are Over,Florence + The Machine,FullSail,F1,,,indie pop,dance,explosive,medium,81,0.9,spotify-user-world
+7u6kAP26NFU2rwNKjFUpI8,I Was On a Boat That Day,Old Dominion,FullSail,F1,,,country,sway,moderate,medium,56,0.85,spotify-user-world
+6OtCIsQZ64Vs1EbzztvAv4,Good Life,OneRepublic,FullSail,F1,,,pop,sway,moderate,medium,74,0.85,spotify-user-world
+3kXoKlD84c6OmIcOLfrfEs,September,"Earth, Wind & Fire",FullSail,F1,,,R&B,dance,moderate,medium,80,0.9,spotify-user-world
+3xdjjKMcMOFgo1eQrfbogM,Wagon Wheel,Darius Rucker,FullSail,F1,,,country,sway,moderate,medium,79,0.85,spotify-user-world
+2AwZsT3CGlfBngDeA9fAIy,Shout,Otis Day & The Knights,FullSail,F1,,,R&B,dance,explosive,low,38,0.9,spotify-user-world
+0LQtEJt7x0s6knb6RKdRYc,Chicken Fried,Zac Brown Band,FullSail,F1,,,country,sway,moderate,low,77,0.9,spotify-user-world
+0ee1DiZF94NSqqpG0XHUzH,Livin' On A Prayer,Bon Jovi,FullSail,F1,,,rock,dance,moderate,medium,81,0.9,spotify-user-world
+5RKQ5NdjSh2QzD4MaunT91,Don't Stop Believin' (2022 Remaster),Journey,FullSail,F1,,,rock,dance,moderate,medium,84,0.9,spotify-user-world
+0gzqZ9d1jIKo9psEIthwXe,Beautiful Day,U2,FullSail,F1,,,rock,sway,moderate,medium,73,0.9,spotify-user-world
+1mea3bSkSGXuIRvnydlB5b,Viva La Vida,Coldplay,FullSail,F1,,,alternative rock,sway,moderate,medium,87,0.9,spotify-user-world
+6Hu6dzwlvoyg3zBUC8k4BK,Sailing,Christopher Cross,FullSail,F1,,,soft rock,sway,stable,low,75,0.85,spotify-user-world
+5qHYXcVvc9xsFB2uH7GpMN,Kokomo,The Beach Boys,FullSail,F1,,,pop,sway,moderate,low,72,0.9,spotify-user-world
+2oF7FZHIJbzjeEXZ3D0Ku4,Good Vibrations - Remastered 2001,The Beach Boys,FullSail,F1,,,pop,sway,moderate,low,58,0.9,spotify-user-world
+3zVLix0PrmdxGg9fRGlz5y,Conga!,Miami Sound Machine,FullSail,F1,,,Latin Pop,dance,explosive,medium,0,0.9,spotify-user-world
+681MZLKfTRHv3NNl441WGP,In The Summer Time,Mungo Jerry,FullSail,F1,,,rock,sway,moderate,low,0,0.9,spotify-user-world
+3yrSvpt2l1xhsV9Em88Pul,Brown Eyed Girl,Van Morrison,FullSail,F1,,,pop,dance,moderate,medium,19,0.9,spotify-user-world
+4h9wh7iOZ0GGn8QVp4RAOB,I Ain't Worried,OneRepublic,FullSail,F1,,,pop,dance,moderate,medium,81,0.9,spotify-user-world
+4CNL4GBNTdVIU5Nk6hB4LC,Brown Eyed Girl,Van Morrison,FullSail,F1,,,pop,dance,moderate,low,78,0.9,spotify-user-world
+2Pq73UpYMOqPrYDLjgXWZ4,(Put The Lime In The)coconut,The Hit Crew,FullSail,F1,,,pop,sway,moderate,low,40,0.8,spotify-user-world
+4AwNkK2LXPTsb3fouwQou2,Kokomo,The Beach Boys,FullSail,F1,,,pop,sway,moderate,low,0,0.9,spotify-user-world
+2iSXgduBpKrwJuQcuybkxP,One Love / People Get Ready,Bob Marley & The Wailers,FullSail,F1,HeartsInStereo,F1,Reggae,sway,stable,low,0,0.9,spotify-user-world
+6Z8R6UsFuGXGtiIxiD8ISb,Safe And Sound,Capital Cities,FullSail,F1,,,indie pop,dance,moderate,medium,12,0.9,spotify-user-world
+2FQrifJ1N335Ljm3TjTVVf,A Bar Song (Tipsy),Shaboozey,FullSail,F1,,,Hip Hop,dance,moderate,medium,81,0.85,spotify-user-world
+1jNOi6m3Hn8nLEeHCp5Msr,Seven Nation Army,The White Stripes,FullSail,F1,,,rock,jump,explosive,medium,1,0.9,spotify-user-world
+3B4q6KbHbGV51HO3GznBFF,What I Got,Sublime,FullSail,F1,,,reggae,sway,moderate,medium,76,0.85,spotify-user-world
+4T5Y25pWs2pVZVcFIqFuf8,You Should Be Dancing,Bee Gees,FullSail,F1,,,disco,dance,explosive,medium,62,0.9,spotify-user-world
+2Hw2JEL4tjdcX8aERfIdBF,Come On Eileen,Dexys Midnight Runners,FullSail,F1,,,pop,dance,moderate,medium,55,0.9,spotify-user-world
+0CUEc6T65lrU6rVW3HVYsl,Celebration - Single Version,Kool & The Gang,FullSail,F1,,,R&B,dance,moderate,medium,59,0.9,spotify-user-world
+36rXHqN7D1ETFhyKXXKs4w,Gonna Make You Sweat (Everybody Dance Now) (feat. Freedom Williams),C & C Music Factory,FullSail,F1,,,dance,dance,explosive,low,65,0.9,spotify-user-world
+49eplIHvgCLY8HAgcaWrUb,Fireball (feat. John Ryan),Pitbull,FullSail,F1,,,Hip Hop,dance,explosive,medium,64,0.9,spotify-user-world
+5ZBeML7Lf3FMEVviTyvi8l,Twist And Shout - Remastered 2009,The Beatles,FullSail,F1,,,rock,dance,explosive,low,75,0.9,spotify-user-world
+5uuJruktM9fMdN9Va0DUMl,Play That Funky Music,Wild Cherry,FullSail,F1,,,Funk,dance,moderate,medium,73,0.9,spotify-user-world
+3Tu7uWBecS6GsLsL8UONKn,Don't Stop the Party (feat. TJR),Pitbull,FullSail,F1,,,Hip-Hop,dance,explosive,medium,69,0.9,spotify-user-world
+5xTtaWoae3wi06K5WfVUUH,Shake It Off,Taylor Swift,FullSail,F1,,,pop,dance,explosive,medium,72,0.9,spotify-user-world
+5rb9QrpfcKFHM1EUbSIurX,Yeah! (feat. Lil Jon & Ludacris),USHER,FullSail,F1,,,hip hop,dance,explosive,medium,86,0.9,spotify-user-world
+2ZNTPtYmAhN9vCwnAgqKn1,"Shout, Pts. 1 & 2",The Isley Brothers,FullSail,F1,,,R&B,dance,explosive,medium,59,0.9,spotify-user-world
+3wpLkju0bJy89kjgdRys0j,September,"Earth, Wind & Fire",FullSail,F1,,,R&B,dance,moderate,medium,64,0.9,spotify-user-world
+0n4bITAu0Y0nigrz3MFJMb,Blurred Lines,Robin Thicke,FullSail,F1,,,pop,dance,moderate,medium,78,0.9,spotify-user-world
+0nFKHCf1Ibij8m370l2KlZ,Good Times Roll - 2016 Remaster,The Cars,FullSail,F1,,,rock,sway,moderate,medium,50,0.85,spotify-user-world
+1mfV2kv9RwFKVI8kEQlmOJ,All Day and All of the Night,The Kinks,FullSail,F1,,,rock,dance,moderate,medium,65,0.9,spotify-user-world
+5SAUIWdZ04OxYfJFDchC7S,Smoke on the Water,Deep Purple,FullSail,F1,,,rock,dance,moderate,medium,63,0.85,spotify-user-world
+0GONea6G2XdnHWjNZd6zt3,Summer Of '69,Bryan Adams,FullSail,F1,,,rock,sway,moderate,medium,83,0.9,spotify-user-world
+4TQeNHx85xcP9YRkvJC6K1,Walkin' On The Sun,Smash Mouth,FullSail,F1,,,rock,walk,moderate,medium,70,0.9,spotify-user-world
+6liaHE9iHh23PLVvw7lK8V,Closing Time,Semisonic,FullSail,F1,,,rock,sway,moderate,medium,70,0.85,spotify-user-world
+2m1hi0nfMR9vdGC8UcrnwU,All The Small Things,blink-182,FullSail,F1,,,pop punk,dance,moderate,medium,82,0.85,spotify-user-world
+1RC5Mb0VhnlhnMlFDnrvE0,I'm A Believer - Radio Edit,Smash Mouth,FullSail,F1,,,rock,dance,moderate,medium,62,0.9,spotify-user-world
+7N3PAbqfTjSEU1edb2tY8j,Jump - 2015 Remaster,Van Halen,FullSail,F1,,,rock,jump,explosive,medium,78,0.9,spotify-user-world
+05wIrZSwuaVWhcv5FfqeH0,Walking On Sunshine,Katrina & The Waves,FullSail,F1,,,pop,walk,moderate,low,77,0.9,spotify-user-world
+3cfOd4CMv2snFaKAnMdnvK,All Star,Smash Mouth,FullSail,F1,,,rock,dance,moderate,medium,79,0.9,spotify-user-world
+7b4yGtR0rujvLi5EBfKKJ2,Take Me Home Tonight,Eddie Money,FullSail,F1,,,rock,dance,moderate,medium,73,0.85,spotify-user-world
+1ChulFMnwxoD74Me8eX2TU,You Spin Me Round (Like a Record),Dead Or Alive,FullSail,F1,,,synth-pop,dance,explosive,medium,70,0.9,spotify-user-world
+3MrWxJaD2AT0W9DjWF64Vm,Come On Eileen,Dexys Midnight Runners,FullSail,F1,,,new wave,dance,moderate,medium,78,0.9,spotify-user-world
+36xVTZU8HMpcgEdlJ4I3Kv,In the Summertime,Mungo Jerry,FullSail,F1,,,rock,sway,moderate,low,66,0.9,spotify-user-world
+22HYEJveCvykVDHDiEEmjZ,Tubthumping,Chumbawamba,FullSail,F1,,,rock,dance,explosive,medium,73,0.9,spotify-user-world
+7rglLriMNBPAyuJOMGwi39,Cold Heart - PNAU Remix,Elton John,FullSail,F1,,,pop,dance,moderate,medium,70,0.85,spotify-user-world
+1nGtBUvKPePGDGAY56EfVF,Free (Greatest Hits Version),Zac Brown Band,FullSail,F1,,,country,sway,moderate,medium,0,0.85,spotify-user-world
+2DYSTRUPaaESUrdo2D11Lp,Chicken Fried (Greatest Hits Version),Zac Brown Band,FullSail,F1,,,Country,sway,moderate,medium,0,0.9,spotify-user-world
+1nnsiuuYlvPF9gxXIiyAr8,I Was On a Boat That Day,Old Dominion,FullSail,F1,,,country,sway,moderate,medium,53,0.85,spotify-user-world
+32OlwWuMpZ6b0aN2RZOeMS,Uptown Funk (feat. Bruno Mars),Mark Ronson,FullSail,F1,,,funk,dance,explosive,medium,86,0.9,spotify-user-world
+1VuBmEauSZywQVtqbxNqka,Beautiful Day,U2,FullSail,F1,,,rock,sway,moderate,medium,64,0.9,spotify-user-world
+3i1thoj6DlMHyheG3UPc0L,Labubu Song,Wael's Melody Kids,FullSail,F1,,,children's music,dance,moderate,low,0,0.8,spotify-user-world
+57gkpm9dZdFfp1xoBvcZTx,A Sky Full of Stars - Robin Schulz Edit,Coldplay,FullSail,F1,,,pop,dance,moderate,medium,52,0.9,spotify-user-world
+5YTtTbqxUzJHD3CpbNHerP,Brighter Than The Sun,Colbie Caillat,FullSail,F1,,,pop,sway,moderate,low,60,0.9,spotify-user-world
+6KuHjfXHkfnIjdmcIvt9r0,On Top Of The World,Imagine Dragons,FullSail,F1,,,pop rock,dance,moderate,medium,67,0.9,spotify-user-world
+1YLJVmuzeM2YSUkCCaTNUB,Dog Days Are Over,Florence + The Machine,FullSail,F1,,,indie pop,dance,explosive,medium,76,0.9,spotify-user-world
+213x4gsFDm04hSqIUkg88w,On Top Of The World,Imagine Dragons,FullSail,F1,,,pop rock,dance,moderate,medium,75,0.9,spotify-user-world
+2grjqo0Frpf2okIBiifQKs,September,"Earth, Wind & Fire",FullSail,F1,,,R&B,dance,moderate,medium,74,0.9,spotify-user-world
+12yHvSYFXI7PGzNecUvIDu,Saturday Night’s Alright (For Fighting) - Remastered 2014,Elton John,FullSail,F2,,,rock,dance,explosive,medium,66,0.9,spotify-user-world
+6eN1f9KNmiWEhpE2RhQqB5,Paradise City,Guns N' Roses,FullSail,F2,,,rock,dance,explosive,medium,82,0.9,spotify-user-world
+4Yqy0GpeDEXLibWJCZyQew,Kickstart My Heart,Mötley Crüe,FullSail,F2,,,rock,run,explosive,medium,81,0.9,spotify-user-world
+3ZpQiJ78LKINrW9SQTgbXd,All I Wanna Do,Sheryl Crow,HeartsInStereo,F1,StillWaters,F1,rock,sway,moderate,medium,70,0.85,spotify-user-world
+4uOKFydzAejjSFqYbv1XPt,Red Red Wine,UB40,HeartsInStereo,F1,EchoesOfBlue,F1,reggae,sway,stable,low,73,0.85,spotify-user-world
+6dOtVTDdiauQNBQEDOtlAB,BIRDS OF A FEATHER,Billie Eilish,HeartsInStereo,F1,StillWaters,F1,pop,sway,moderate,medium,94,0.85,spotify-user-world
+3YKptz29AsOlm7WAVnztBh,Kiss from a Rose,Seal,HeartsInStereo,F1,StillWaters,F1,pop,sway,moderate,medium,77,0.85,spotify-user-world
+5l9c6bJmzvftumhz4TMPgk,Harvest Moon,Neil Young,HeartsInStereo,F1,StillWaters,F1,folk rock,sway,stable,medium,75,0.85,spotify-user-world
+2kfGoV9a5dbSKCNmUWH2ZF,Turning Page,Sleeping At Last,HeartsInStereo,F1,StillWaters,F1,ambient,still,low,medium,70,0.9,spotify-user-world
+5YqpHuXpFjDVZ7tY1ClFll,Heartbeats,José González,HeartsInStereo,F1,StillWaters,F1,folk,sway,stable,medium,62,0.85,spotify-user-world
+0WoFs3EdGOx58yX5BtXvOa,Your Love,The Outfield,HeartsInStereo,F1,InspirationIsland,F1,rock,sway,moderate,medium,81,0.8,spotify-user-world
+5LxvwujISqiB8vpRYv887S,I Want You Back,The Jackson 5,HeartsInStereo,F1,StillWaters,F1,pop,dance,moderate,medium,78,0.9,spotify-user-world
+5vtOJrmovXGxGsnAck694H,Fields Of Gold (Songbird),Eva Cassidy,HeartsInStereo,F1,StillWaters,F1,folk,sway,stable,low,60,0.85,spotify-user-world
+7LVHVU3tWfcxj5aiPFEW4Q,Fix You,Coldplay,HeartsInStereo,F1,LowTide,F2,rock,sway,low,medium,85,0.85,spotify-user-world
+7jZ4UZAmg006Qx3rVuF7JI,The Heart Of The Matter,Don Henley,HeartsInStereo,F1,StillWaters,F1,rock,sway,low,medium,61,0.85,spotify-user-world
+5JEM7lT9uSyhUsKFXwGfSm,Time After Time,Iron & Wine,HeartsInStereo,F1,StillWaters,F1,folk,sway,low,low,63,0.85,spotify-user-world
+2s6wCS3vDZFPY9NOTlPXJZ,Take Me Home - 2016 Remaster,Phil Collins,HeartsInStereo,F1,StillWaters,F2,rock,sway,moderate,medium,64,0.85,spotify-user-world
+07q0QVgO56EorrSGHC48y3,I Was Made For Lovin' You,KISS,HeartsInStereo,F1,FullSail,F1,rock,dance,moderate,medium,85,0.9,spotify-user-world
+6mghCOaaSvrke0z1EUVUIf,"Hey, Soul Sister",Train,HeartsInStereo,F1,InspirationIsland,F1,pop,sway,moderate,medium,0,0.9,spotify-user-world
+3S0OXQeoh0w6AY8WQVckRW,I'm Yours,Jason Mraz,HeartsInStereo,F1,StillWaters,F1,pop,sway,moderate,low,81,0.9,spotify-user-world
+0cBPuDA3xUjR4Vh9o7CKy8,Home,Edward Sharpe & The Magnetic Zeros,HeartsInStereo,F1,InspirationIsland,F1,indie folk,sway,moderate,medium,3,0.85,spotify-user-world
+4d6eqRtpDX7tydHJGDZUBQ,She Drives Me Crazy,Fine Young Cannibals,HeartsInStereo,F1,InspirationIsland,F2,pop,dance,moderate,medium,77,0.85,spotify-user-world
+3gxEZXUjrNbl3TlSrTGbR5,Modern Love - 2018 Remaster,David Bowie,HeartsInStereo,F1,StillWaters,F1,rock,sway,moderate,medium,72,0.85,spotify-user-world
+5qII2n90lVdPDcgXEEVHNy,Sunday Morning,Maroon 5,HeartsInStereo,F1,StillWaters,F1,pop,sway,stable,low,82,0.85,spotify-user-world
+1EzrEOXmMH3G43AXT1y7pA,I'm Yours,Jason Mraz,HeartsInStereo,F1,StillWaters,F1,pop,sway,stable,low,77,0.9,spotify-user-world
+5IMtdHjJ1OtkxbGe4zfUxQ,Escape (The Pina Colada Song),Rupert Holmes,HeartsInStereo,F1,StillWaters,F1,pop,sway,moderate,medium,76,0.9,spotify-user-world
+0h3Xy4V4apMraB5NuM8U7Z,Stumblin' In,CYRIL,HeartsInStereo,F1,StillWaters,F1,country,sway,low,medium,81,0.85,spotify-user-world
+2WVz9Mtp3E8HCblGiu3nCv,Use Me,Bill Withers,HeartsInStereo,F1,EchoesOfBlue,F1,soul,sway,moderate,medium,48,0.85,spotify-user-world
+4WFgvKVfEhb3IUAFGrutTR,Love Me Not,Ravyn Lenae,HeartsInStereo,F1,EchoesOfBlue,F1,R&B,sway,moderate,medium,89,0.85,spotify-user-world
+19XpFsce28aByvCC4g89tJ,Too Sweet,Hozier,HeartsInStereo,F1,StillWaters,F1,indie,sway,moderate,medium,82,0.85,spotify-user-world
+7221xIgOnuakPdLqT0F3nP,I Had Some Help (Feat. Morgan Wallen),Post Malone,HeartsInStereo,F1,StillWaters,F2,country,sway,moderate,medium,79,0.85,spotify-user-world
+20I6sIOMTCkB6w7ryavxtO,Call Me Maybe,Carly Rae Jepsen,HeartsInStereo,F1,InspirationIsland,F1,pop,dance,moderate,low,83,0.9,spotify-user-world
+1PEqh7awkpuepLBSq8ZwqD,I Love You Always Forever,Donna Lewis,HeartsInStereo,F1,StillWaters,F1,pop,sway,stable,medium,73,0.9,spotify-user-world
+4BggEwLhGfrbrl7JBhC8EC,Butterfly,Crazy Town,HeartsInStereo,F1,InspirationIsland,F1,rap rock,dance,moderate,medium,79,0.85,spotify-user-world
+7aQjPecQdIuNd1sz3KCDhD,Lovefool,The Cardigans,HeartsInStereo,F1,LowTide,F1,pop,sway,moderate,medium,83,0.9,spotify-user-world
+754kgU5rWscRTfvlsuEwFp,Kiss Me,Sixpence None The Richer,HeartsInStereo,F1,StillWaters,F1,pop,sway,low,low,84,0.85,spotify-user-world
+22PMfvdz35fFKYnJyMn077,Marry You,Bruno Mars,HeartsInStereo,F1,FullSail,F1,pop,dance,moderate,low,79,0.9,spotify-user-world
+4oDZ5L8izBals6jKBJDBcX,Your Love,The Outfield,HeartsInStereo,F1,InspirationIsland,F1,rock,sway,moderate,medium,4,0.85,spotify-user-world
+6qn9YLKt13AGvpq9jfO8py,We Found Love,Rihanna,HeartsInStereo,F1,FullSail,F2,dance-pop,dance,explosive,medium,84,0.9,spotify-user-world
+4CbUtLtAcgLJ7mAIeooJS8,I Want You Back,The Jackson 5,HeartsInStereo,F1,StillWaters,F1,pop,dance,moderate,medium,42,0.9,spotify-user-world
+4YklrXnrA0Ry9Pn7mB0X7o,When We Dance - Single Edit,Sting,HeartsInStereo,F1,StillWaters,F1,Pop,dance,moderate,medium,43,0.85,spotify-user-world
+7w5AOd6HrDIHewHfpABEss,Wicked Game,Chris Isaak,HeartsInStereo,F1,EchoesOfBlue,F2,rock,sway,low,medium,85,0.85,spotify-user-world
+4pbG9SUmWIvsROVLF0zF9s,I Want To Hold Your Hand - Remastered 2015,The Beatles,HeartsInStereo,F1,InspirationIsland,F1,rock,dance,moderate,medium,65,0.9,spotify-user-world
+0S3gpZzlT9Hb7CCSV2owX7,"Mama, I'm Coming Home",Ozzy Osbourne,HeartsInStereo,F1,LowTide,F2,rock,sway,moderate,medium,74,0.85,spotify-user-world
+7mnGQesk1TzQLzQ9bYWZPR,She's so High,Tal Bachman,HeartsInStereo,F1,InspirationIsland,F1,rock,sway,moderate,medium,72,0.85,spotify-user-world
+07TnWCHrFkvF61GzJuLVt0,Hard to Say I'm Sorry / Get Away - 2006 Remaster,Chicago,HeartsInStereo,F1,EchoesOfBlue,F2,rock,sway,moderate,medium,74,0.85,spotify-user-world
+4M0m4FUdc4wD2guhUHogLF,Sharing The Night Together,Dr. Hook,HeartsInStereo,F1,StillWaters,F1,soft rock,sway,stable,medium,68,0.85,spotify-user-world
+2Xb6wJYGi0QXwURw5WWvI5,Right Down the Line,Gerry Rafferty,HeartsInStereo,F1,StillWaters,F1,soft rock,sway,stable,medium,77,0.85,spotify-user-world
+4Anh5Ti55P6SXG3H94QLqV,I Need You,America,HeartsInStereo,F1,StillWaters,F1,soft rock,sway,stable,medium,63,0.85,spotify-user-world
+5l7E3KLriUC0UlVE9fiGus,Take It Easy On Me - Remastered 2022,Little River Band,HeartsInStereo,F1,StillWaters,F2,rock,sway,moderate,medium,52,0.85,spotify-user-world
+4RCWB3V8V0dignt99LZ8vH,Hey There Delilah,Plain White T's,HeartsInStereo,F1,StillWaters,F1,pop,sway,low,low,80,0.9,spotify-user-world
+5RsUlxLto4NZbhJpqJbHfN,Jessie's Girl,Rick Springfield,HeartsInStereo,F1,EchoesOfBlue,F1,rock,dance,moderate,medium,73,0.85,spotify-user-world
+3EYOJ48Et32uATr9ZmLnAo,Roxanne,The Police,HeartsInStereo,F1,EchoesOfBlue,F2,rock,sway,moderate,medium,79,0.85,spotify-user-world
+53iuhJlwXhSER5J2IYYv1W,The Fate of Ophelia,Taylor Swift,HeartsInStereo,F1,EchoesOfBlue,F1,pop,sway,moderate,medium,97,0.85,spotify-user-world
+3dj4wgM3cPeuLwMNHDuBon,The Door,Teddy Swims,HeartsInStereo,F1,StillWaters,F2,R&B,sway,moderate,medium,86,0.85,spotify-user-world
+12bYYQaLqHliSXvRIYlq8G,I Just Might,Bruno Mars,HeartsInStereo,F1,InspirationIsland,F1,pop,sway,moderate,medium,94,0.85,spotify-user-world
+46HNZY1i7O6jwTA7Slo2PI,My Universe,Coldplay,HeartsInStereo,F1,StillWaters,F1,pop,sway,moderate,medium,76,0.85,spotify-user-world
+4HlFJV71xXKIGcU3kRyttv,"Hey, Soul Sister",Train,HeartsInStereo,F1,InspirationIsland,F1,pop,sway,moderate,medium,82,0.9,spotify-user-world
+4qN7nSAVTjPfOOz0wkRQpM,In Your Eyes - 2012 Remaster,Peter Gabriel,HeartsInStereo,F1,StillWaters,F1,rock,sway,moderate,medium,62,0.85,spotify-user-world
+1C9z0w8TPMkCIw4gYQNvjR,The Fox and The Wolf,Regan Hicks,HeartsInStereo,F1,StillWaters,F1,children's music,sway,low,low,13,0.85,spotify-user-world
+3HmpAFzLUkOB0j7zbhHYKX,"God Made The Rain, A Tribute to Moms",Artist Res,HeartsInStereo,F1,StillWaters,F1,Pop,sway,low,low,0,0.9,spotify-user-world
+1q43beS1bRFC1YXgCbeNtz,My pride and joy,Jiraichan,HeartsInStereo,F1,InspirationIsland,F1,pop,sway,stable,low,11,0.9,spotify-user-world
+5Kxjq44plMx5S9wVYbGgYy,To Exist With You (Reimagined),Elio Mei,HeartsInStereo,F1,StillWaters,F1,Pop,sway,moderate,medium,40,0.85,spotify-user-world
+4cSSD64fdJlHx50QEDZlkP,"Little Heart, Big Emotions",Wael's Melody Kids,HeartsInStereo,F1,StillWaters,F1,children's music,sway,low,low,0,0.85,spotify-user-world
+2XJi8jbLnDBZ60gTPpdbrg,Home,Edward Sharpe & The Magnetic Zeros,HeartsInStereo,F1,InspirationIsland,F1,indie folk,sway,moderate,medium,60,0.85,spotify-user-world
+6YsOshSb3F3b07X9lIw5Et,"Daddy, Brother, Lover, Little Boy (The Electric Drill Song) - 2021 Remastered",Mr. Big,HeartsInStereo,F1,InspirationIsland,F2,rock,dance,moderate,medium,45,0.85,spotify-user-world
+26fZwf1ImE4aUJ4XaqOkUg,No One Like You,Scorpions,HeartsInStereo,F1,StillWaters,F1,rock,dance,moderate,medium,71,0.85,spotify-user-world
+73TxYZd0lBCVRrHawrAglA,Sweet Emotion,Aerosmith,HeartsInStereo,F1,StillWaters,F1,rock,sway,moderate,medium,75,0.85,spotify-user-world
+6f68Ac5tt5BQOpwr0BV9oN,I Just Might,Bruno Mars,HeartsInStereo,F1,InspirationIsland,F1,pop,sway,moderate,medium,81,0.85,spotify-user-world
+5m1x4QRgaKmK8cTkZQjGRr,Home - 2019 Remaster,Edward Sharpe & The Magnetic Zeros,HeartsInStereo,F1,StillWaters,F1,indie folk,sway,moderate,medium,78,0.85,spotify-user-world
+3aCEa2nh36bnpVE574BGCO,In our hearts,DIANTIC,HeartsInStereo,F1,StillWaters,F1,pop,sway,stable,low,50,0.85,spotify-user-world
+1mVW4t1sh2wwPa5x85Avxv,Golden Heart,Mark Knopfler,HeartsInStereo,F1,StillWaters,F1,rock,sway,stable,medium,40,0.85,spotify-user-world
+1FAHzP5a3YOq2WSTDRVrFk,Starsong,Warmth of Muba,InspirationIsland,F1,,,ambient,sway,low,low,66,0.85,spotify-user-world
+5PnkmU4jieDZwUyES85V6X,Ascend,Cokobi,InspirationIsland,F1,,,electronic,sway,moderate,medium,54,0.85,spotify-user-world
+23AFcYpGzI0nj77rD3am2v,Nebulessa,Sheila's Disciples,InspirationIsland,F1,,,electronic,sway,moderate,medium,59,0.85,spotify-user-world
+1Cwsd5xI8CajJz795oy4XF,You Get What You Give,New Radicals,InspirationIsland,F1,,,alternative rock,dance,moderate,medium,82,0.85,spotify-user-world
+2ixsaeFioXJmMgkkbd4uj1,Budapest,George Ezra,InspirationIsland,F1,,,pop,sway,moderate,medium,79,0.85,spotify-user-world
+44alNkXsYnTyPnkMdohBcx,Bloom (Online Bonus Track),The Paper Kites,InspirationIsland,F1,,,indie folk,sway,low,low,61,0.85,spotify-user-world
+0BCPKOYdS2jbQ8iyB56Zns,Clocks,Coldplay,InspirationIsland,F1,,,alternative rock,sway,moderate,medium,85,0.85,spotify-user-world
+45AZEKp3gTLDDuUQzU0lGe,Ocean Eyes - Dance Version,Billie Eilish,InspirationIsland,F1,,,pop,dance,moderate,medium,48,0.85,spotify-user-world
+5r5cp9IpziiIsR6b93vcnQ,Walking On A Dream,Empire Of The Sun,InspirationIsland,F1,,,electronic,walk,moderate,medium,86,0.85,spotify-user-world
+6vZZtivPrtpggT5SSXsYTy,Solsbury Hill,Peter Gabriel,InspirationIsland,F1,,,rock,sway,moderate,medium,68,0.85,spotify-user-world
+6sXkEqvSpkLMxsA7Xuw0bk,Light in the Dark,Violin Sky,InspirationIsland,F1,,,ambient,sway,moderate,medium,59,0.85,spotify-user-world
+7exOrewyAiFxxHkGMXIvUn,Idea 25,Gibran Alcocer,InspirationIsland,F1,,,electronic,sway,moderate,medium,68,0.85,spotify-user-world
+0iMt8ZMe2BsNvsF9LFDOAn,Ends of the Earth,Lord Huron,InspirationIsland,F1,,,indie folk,sway,moderate,medium,74,0.85,spotify-user-world
+4h4QlmocP3IuwYEj2j14p8,Sunroof,Nicky Youre,InspirationIsland,F1,,,pop,sway,moderate,low,6,0.85,spotify-user-world
+3JvrhDOgAt6p7K8mDyZwRd,Riptide,Vance Joy,InspirationIsland,F1,,,indie pop,sway,moderate,medium,7,0.85,spotify-user-world
+5X0zqWSaSnulsbf74CrljV,Someday We'll Know,New Radicals,InspirationIsland,F1,StillWaters,F1,alternative rock,sway,moderate,medium,62,0.85,spotify-user-world
+7En6m2Yg3J1zAq895bxl78,Astral Wonder,Moon Oceans,InspirationIsland,F1,,,ambient,sway,low,medium,38,0.85,spotify-user-world
+7DSAEUvxU8FajXtRloy8M0,Flowers,Miley Cyrus,InspirationIsland,F1,StillWaters,F1,pop,sway,moderate,medium,86,0.85,spotify-user-world
+5DiXcVovI0FcY2s0icWWUu,Mr. Jones,Counting Crows,InspirationIsland,F1,,,alternative rock,sway,moderate,medium,79,0.85,spotify-user-world
+4JGKZS7h4Qa16gOU3oNETV,Dreams,The Cranberries,InspirationIsland,F1,,,rock,sway,moderate,medium,82,0.85,spotify-user-world
+05ajrG3EAcIe3j7NuqRV9B,Alright - 2015 Remaster,Supergrass,InspirationIsland,F1,,,Britpop,dance,moderate,medium,71,0.85,spotify-user-world
+0jWgAnTrNZmOGmqgvHhZEm,What's Up?,4 Non Blondes,InspirationIsland,F1,,,rock,sway,moderate,medium,85,0.85,spotify-user-world
+5g7rJvWYVrloJZwKiShqlS,Dirty Paws,Of Monsters and Men,InspirationIsland,F1,,,indie folk,sway,moderate,medium,72,0.85,spotify-user-world
+2hTXUPiLY6GyUxESfOSKpL,Looking for the Summer,Chris Rea,InspirationIsland,F1,,,rock,sway,moderate,medium,63,0.85,spotify-user-world
+1HMQmOWrkieKYWlFsjUP3D,Bloom - Bonus Track,The Paper Kites,InspirationIsland,F1,,,indie folk,sway,low,low,76,0.85,spotify-user-world
+77YKoNCjP5hWqiXMRG2839,Shine,Collective Soul,InspirationIsland,F1,,,rock,sway,moderate,medium,73,0.85,spotify-user-world
+6Qm9MaditCcx5V62rVHYqu,A Thousand Miles,Vanessa Carlton,InspirationIsland,F1,StillWaters,F1,pop,sway,moderate,medium,62,0.85,spotify-user-world
+6GG73Jik4jUlQCkKg9JuGO,The Middle,Jimmy Eat World,InspirationIsland,F1,,,rock,sway,moderate,medium,81,0.85,spotify-user-world
+2ouURa1AIXp3AvkS52Jry5,Every Morning,Sugar Ray,InspirationIsland,F1,,,rock,sway,moderate,low,71,0.85,spotify-user-world
+5lDriBxJd22IhOH9zTcFrV,Dirty Little Secret,The All-American Rejects,InspirationIsland,F1,,,rock,dance,moderate,medium,73,0.85,spotify-user-world
+4ePP9So5xRzspjLFVVbj90,Two Princes,Spin Doctors,InspirationIsland,F1,,,rock,dance,moderate,medium,72,0.85,spotify-user-world
+5OQsiBsky2k2kDKy2bX2eT,Learn to Fly,Foo Fighters,InspirationIsland,F1,,,rock,sway,moderate,medium,76,0.85,spotify-user-world
+6Qyc6fS4DsZjB2mRW9DsQs,Iris,The Goo Goo Dolls,InspirationIsland,F1,StillWaters,F2,rock,sway,moderate,medium,92,0.85,spotify-user-world
+6XUHsYE38CEbYunT983O9G,Give A Little Bit,Supertramp,InspirationIsland,F1,,,rock,sway,moderate,medium,75,0.85,spotify-user-world
+5dXED6MP1v1qghkaniirb1,You Can Do Magic,America,InspirationIsland,F1,,,soft rock,sway,stable,low,69,0.85,spotify-user-world
+4IU1RL4BKvFyXtbTwaHAvW,Ventura Highway,America,InspirationIsland,F1,,,rock,sway,moderate,medium,78,0.85,spotify-user-world
+3JQMYznbHf068xIaWI9GRy,Lucky Man - 2012 Remaster,"Emerson, Lake & Palmer",InspirationIsland,F1,,,Progressive Rock,sway,moderate,medium,61,0.85,spotify-user-world
+2WfaOiMkCvy7F5fcp2zZ8L,Take on Me,a-ha,InspirationIsland,F1,,,synth-pop,dance,moderate,medium,87,0.85,spotify-user-world
+6t1FIJlZWTQfIZhsGjaulM,Video Killed The Radio Star,The Buggles,InspirationIsland,F1,,,new wave,dance,moderate,medium,66,0.8,spotify-user-world
+2hKdd3qO7cWr2Jo0Bcs0MA,Drops of Jupiter (Tell Me),Train,InspirationIsland,F1,StillWaters,F1,rock,sway,moderate,medium,83,0.85,spotify-user-world
+215JYyyUnrJ98NK3KEwu6d,Soak Up The Sun,Sheryl Crow,InspirationIsland,F1,,,rock,sway,moderate,medium,64,0.85,spotify-user-world
+2O9O26335YYVckmRgPKY3s,Alive,Empire Of The Sun,InspirationIsland,F1,,,electronic,dance,moderate,medium,77,0.85,spotify-user-world
+0fIDUXVyJ1JISqB4HP4D5H,Sweet Disposition,The Temper Trap,InspirationIsland,F1,,,indie rock,sway,moderate,medium,72,0.85,spotify-user-world
+0qxYx4F3vm1AOnfux6dDxP,You Can Call Me Al,Paul Simon,InspirationIsland,F1,,,pop,dance,moderate,medium,76,0.8,spotify-user-world
+1CM1wOqD2AIjt2MWd31LV2,Solsbury Hill,Peter Gabriel,InspirationIsland,F1,,,rock,sway,moderate,medium,64,0.85,spotify-user-world
+7dFNFacN6xnC7uzlwLcjyZ,"Good Morning, Sunshine!",LISMABL,InspirationIsland,F1,,,children's music,sway,moderate,low,1,0.85,spotify-user-world
+2zgDyB4CQJa8z5oEQQZnMT,"Fill Me Up, Up, Up",Melody of Lilies,InspirationIsland,F1,,,children's music,dance,moderate,low,15,0.85,spotify-user-world
+46jNB88fEbE2BwfvxcIkmU,The Case of the Flying Clock,Amber Smith,InspirationIsland,F1,,,children's literature,sway,moderate,medium,22,0.85,spotify-user-world
+7l2dHlKH07RO0BK0Lh6obt,Only Can Get Better (feat. Daniel Merriweather),Silk City,InspirationIsland,F1,,,house,dance,moderate,medium,33,0.85,spotify-user-world
+4mq1W0OS7QnbZxQTkBq5XS,Clocks,Ian Storm,InspirationIsland,F1,,,ambient,sway,low,medium,58,0.85,spotify-user-world
+5EXfgxpWz0mGoq9hjwbCMm,Clocks,Ian Storm,InspirationIsland,F1,,,ambient,sway,stable,medium,1,0.85,spotify-user-world
+6hs3SDnbO3f6VQuPO4KBEb,Send Me on My Way,Rusted Root,InspirationIsland,F1,,,world,dance,moderate,medium,68,0.85,spotify-user-world
+4qc3NAd7MLMiQYMrqQECKc,Stars,DIANTIC,InspirationIsland,F1,,,electronic,sway,moderate,medium,48,0.85,spotify-user-world
+3zcwlsdPYrCdwV4y62XlqM,Lights,DIANTIC,InspirationIsland,F1,,,electronic,sway,moderate,medium,50,0.85,spotify-user-world
+0RDDGPBOc9hgqQiBHvCBVi,Wild Theme,Mark Knopfler,InspirationIsland,F1,,,rock,sway,moderate,medium,38,0.8,spotify-user-world
+0wJyFu6JHwUoKQN5X3uzVe,How Bizarre,OMC,InTheZone,F1,,,pop,sway,moderate,medium,62,0.85,spotify-user-world
+6cr6UDpkjEaMQ80OjWqEBQ,Sultans of Swing,Dire Straits,InTheZone,F1,,,rock,walk,moderate,medium,74,0.85,spotify-user-world
+6vECYJHxYmm3Ydt3fF01pE,Stolen Dance,Milky Chance,InTheZone,F1,,,folk,sway,moderate,medium,3,0.85,spotify-user-world
+4Dvkj6JhhA12EX05fT7y2e,As It Was,Harry Styles,InTheZone,F1,,,pop,walk,moderate,medium,90,0.85,spotify-user-world
+2ihCaVdNZmnHZWt0fvAM7B,Little Talks,Of Monsters and Men,InTheZone,F1,HeartsInStereo,F1,indie pop,sway,moderate,medium,81,0.85,spotify-user-world
+7oK9VyNzrYvRFo7nQEYkWN,Mr. Brightside,The Killers,InTheZone,F1,HeartsInStereo,F1,rock,dance,moderate,medium,9,0.85,spotify-user-world
+0fsz7tJ7UKXT9hliLfO7aE,The Distance,CAKE,InTheZone,F1,,,alternative rock,walk,moderate,medium,63,0.85,spotify-user-world
+500Tkm3vJmVtdUwdCVxCTb,Run-Around,Blues Traveler,InTheZone,F1,,,rock,run,moderate,medium,68,0.85,spotify-user-world
+0n2SEXB2qoRQg171q7XqeW,Smooth (feat. Rob Thomas),Santana,InTheZone,F1,HeartsInStereo,F1,rock,sway,moderate,medium,71,0.85,spotify-user-world
+64ywvJE5j3PmRHzuah2WKR,I Wanna Rock,Twisted Sister,InTheZone,F1,,,rock,jump,explosive,medium,69,0.9,spotify-user-world
+6tZdL3Zp8JgrfDbsSeSV1S,You Really Got Me,The Kinks,InTheZone,F1,,,rock,dance,explosive,medium,71,0.85,spotify-user-world
+0cuq829zRNq4AEdmDJA4aw,Two Princes,Spin Doctors,InTheZone,F1,,,rock,dance,moderate,medium,71,0.85,spotify-user-world
+42et6fnHCw1HIPSrdPprMl,Semi-Charmed Life,Third Eye Blind,InTheZone,F1,,,rock,dance,moderate,medium,80,0.85,spotify-user-world
+2374M0fQpWi3dLnB54qaLX,Africa,TOTO,InTheZone,F1,,,rock,sway,moderate,medium,88,0.85,spotify-user-world
+18AXbzPzBS8Y3AkgSxzJPb,In The Air Tonight - 2015 Remastered,Phil Collins,InTheZone,F1,,,rock,sway,moderate,medium,82,0.85,spotify-user-world
+003vvx7Niy0yvhvHt4a68B,Mr. Brightside,The Killers,InTheZone,F1,,,rock,dance,moderate,medium,91,0.85,spotify-user-world
+4alHo6RGd0D3OUbTPExTHN,Just What I Needed,The Cars,InTheZone,F1,,,rock,walk,moderate,medium,71,0.85,spotify-user-world
+1HOMkjp0nHMaTnfAkslCQj,My Sharona,The Knack,InTheZone,F1,,,rock,dance,moderate,medium,71,0.8,spotify-user-world
+39lSeqnyjZJejRuaREfyLL,Hungry Like the Wolf - 2009 Remaster,Duran Duran,InTheZone,F1,,,new wave,dance,moderate,medium,74,0.85,spotify-user-world
+2pX4FpOgwItRVPPUFdRcxA,Smooth (feat. Rob Thomas),Santana,InTheZone,F1,HeartsInStereo,F1,rock,sway,moderate,medium,73,0.85,spotify-user-world
+4pkb8SbRGeHAvdb87v9rpf,Miles On It,Marshmello,InTheZone,F1,,,Electronic,dance,moderate,medium,77,0.85,spotify-user-world
+52KvuGmgcgRdrLMXOtda0E,The Stroke - Remastered 2010,Billy Squier,InTheZone,F1,,,rock,dance,moderate,medium,68,0.85,spotify-user-world
+3fkPMWQ6cBNBLuFcPyMS8s,Burnin' for You,Blue Öyster Cult,InTheZone,F1,,,rock,sway,moderate,medium,64,0.85,spotify-user-world
+00qOE7OjRl0BpYiCiweZB2,Juke Box Hero,Foreigner,InTheZone,F1,,,rock,dance,moderate,medium,70,0.85,spotify-user-world
+4DMKwE2E2iYDKY01C335Uw,Carry on Wayward Son,Kansas,InTheZone,F1,,,rock,dance,moderate,medium,77,0.85,spotify-user-world
+0x2wtJbtJrox3SDmnMj97x,Gimme Three Steps,Lynyrd Skynyrd,InTheZone,F1,,,Southern Rock,walk,moderate,medium,67,0.85,spotify-user-world
+17phhZDn6oGtzMe56NuWvj,Lose Control,Teddy Swims,InTheZone,F1,,,R&B,dance,moderate,medium,88,0.85,spotify-user-world
+4HMfSzk0UsiRhulF0eb1M9,Cold Water - Lost Frequencies Remix,Major Lazer,InTheZone,F1,,,dance,sway,moderate,medium,40,0.85,spotify-user-world
+1t2Hq2WIBcZINOEnK6mdJG,Save Tonight,Eagle-Eye Cherry,LowTide,F1,HeartsInStereo,F1,rock,sway,moderate,medium,66,0.85,spotify-user-world
+6RM14B0m6iASgSCU39bPJQ,Outsider,Blanco White,LowTide,F1,,,indie,sway,low,medium,49,0.8,spotify-user-world
+3B3NRTWHq6y60VHGiDgFrR,Grain,Laurent Emmmerling,LowTide,F1,,,ambient,sway,stable,medium,65,0.8,spotify-user-world
+4m5ufYUNcEuKSOnzXgkiXs,Underwater Sun,Solar Sonar,LowTide,F1,,,ambient,sway,stable,low,59,0.8,spotify-user-world
+4b8nkGkEVaxytOYtdD6XpS,Winding Roads,Horizon Mind,LowTide,F1,,,ambient,sway,moderate,medium,70,0.8,spotify-user-world
+35KiiILklye1JRRctaLUb4,Holocene,Bon Iver,LowTide,F1,,,indie folk,sway,low,medium,70,0.85,spotify-user-world
+4ROdI7pMLhREchUg6xb4ix,Shortline,RY X,LowTide,F1,,,indie,sway,low,medium,46,0.8,spotify-user-world
+4mRLQVrkJqNjvBxMXSQ53X,Passing Afternoon,Iron & Wine,LowTide,F1,,,folk,sway,low,medium,45,0.85,spotify-user-world
+2oa53bhiNPCz2CGh26AYxi,Colourway,Novo Amor,LowTide,F1,,,indie,sway,low,medium,62,0.85,spotify-user-world
+38vsMOGABG97FQGRN2Yc4z,You Sigh,Charlie Cunningham,LowTide,F1,,,indie,sway,low,medium,62,0.8,spotify-user-world
+6SxnGpJwsNO78aJnAzOHXz,Faux,Novo Amor,LowTide,F1,,,indie,sway,low,medium,49,0.85,spotify-user-world
+1MxHIIzcTeFnaNsDGY3pfj,Call It Dreaming,Iron & Wine,LowTide,F1,,,indie folk,sway,low,medium,66,0.8,spotify-user-world
+1fEGtTZjrjJW8eUeewnNJR,"Flightless Bird, American Mouth",Iron & Wine,LowTide,F1,,,indie folk,sway,low,medium,70,0.85,spotify-user-world
+1G391cbiT3v3Cywg8T7DM1,Scar Tissue,Red Hot Chili Peppers,LowTide,F1,,,rock,sway,moderate,medium,87,0.8,spotify-user-world
+6hHUiDe461VUoTHnsplRYs,What I Am,Edie Brickell & New Bohemians,LowTide,F1,,,alternative,sway,stable,medium,60,0.85,spotify-user-world
+5hkdfA87RZvNaxl6XiveOA,Everybody's Changing,Keane,LowTide,F1,StillWaters,F1,alternative rock,sway,moderate,medium,70,0.8,spotify-user-world
+5vYA1mW9g2Coh1HUFUSmlb,3AM,Matchbox Twenty,LowTide,F1,,,rock,sway,moderate,medium,74,0.8,spotify-user-world
+0wokCRaKD0zPNhMRXAgVsr,Ordinary World,Duran Duran,LowTide,F1,,,pop,sway,moderate,medium,80,0.8,spotify-user-world
+4P5KoWXOxwuobLmHXLMobV,Come As You Are,Nirvana,LowTide,F1,,,grunge,sway,moderate,medium,80,0.8,spotify-user-world
+0mnWNvwXRNu82bpfi2rsuz,San Luis,Gregory Alan Isakov,LowTide,F1,,,Folk,sway,low,medium,72,0.8,spotify-user-world
+4sDbdBjuYQVdNNB4PiHUPo,Coastline,Hollow Coves,LowTide,F1,,,indie,sway,stable,low,77,0.8,spotify-user-world
+3qwfR7rsNDkrTFoJcSjFu5,Morning Gum,The Paper Kites,LowTide,F1,,,indie folk,sway,low,low,46,0.8,spotify-user-world
+1UKobFsdqNXQb8OthimCKe,Helplessly Hoping - 2005 Remaster,"Crosby, Stills & Nash",LowTide,F1,EchoesOfBlue,F1,Folk Rock,sway,low,medium,65,0.85,spotify-user-world
+3B0ms7Xlxl16tRztKHpcu9,Summer Breeze,Seals and Crofts,LowTide,F1,,,soft rock,sway,stable,low,71,0.8,spotify-user-world
+0z1b34WikhOH9ZxU8QDWcv,One Headlight,The Wallflowers,LowTide,F1,,,rock,sway,moderate,medium,75,0.8,spotify-user-world
+6DM3gcbTy5IfwZCdW7SmEu,Highway 20 Ride (Greatest Hits Version),Zac Brown Band,LowTide,F1,StillWaters,F1,country,sway,moderate,medium,0,0.85,spotify-user-world
+0Fyj9w0HVfjoxm9S8nGClt,Orinoco Flow,Enya,LowTide,F1,,,New Age,sway,stable,low,63,0.85,spotify-user-world
+4nMj38ZcaqLreoydTVdxIY,Lunar Eclipse,Alpha Wave Movement,LowTide,F1,,,ambient,sway,low,medium,8,0.8,spotify-user-world
+0bxm2gT6406WT9QY1mz4tu,The Long Road,Mark Knopfler,LowTide,F1,,,rock,walk,stable,medium,48,0.8,spotify-user-world
+31AOj9sFz2gM0O3hMARRBx,Losing My Religion,R.E.M.,LowTide,F2,EchoesOfBlue,F1,alternative rock,sway,moderate,medium,86,0.85,spotify-user-world
+3gdewACMIVMEWVbyb8O9sY,"Rocket Man (I Think It's Going To Be A Long, Long Time)",Elton John,LowTide,F2,,,pop,sway,moderate,medium,80,0.8,spotify-user-world
+57iDDD9N9tTWe75x6qhStw,Bitter Sweet Symphony - Remastered 2016,The Verve,LowTide,F2,EchoesOfBlue,F1,rock,sway,moderate,medium,85,0.85,spotify-user-world
+7flmMg5yw4CP0lAqLMtE69,Resolution,Calil,StillWaters,F1,,,electronic,sway,moderate,medium,63,0.85,spotify-user-world
+62WuuBMqEa2mZ9mdExedoL,Mirror,Mystisse,StillWaters,F1,,,pop,sway,moderate,medium,54,0.85,spotify-user-world
+7tFPCzqbbvQdwqAz521gPB,Aetheric,Dominum Nominum,StillWaters,F1,,,ambient,sway,moderate,medium,59,0.8,spotify-user-world
+3Jmgl8YRYVBIwBNFvEPnyh,Weightless,Gjenklang,StillWaters,F1,,,ambient,sway,low,low,64,0.85,spotify-user-world
+0OVprHBYn8CWiNwqlJDobw,Circles,Solar Collective,StillWaters,F1,,,ambient,sway,low,low,58,0.85,spotify-user-world
+2UZZtkoLOg7IHxeTAdPFvd,Weightless Part 1,Marconi Union,StillWaters,F1,,,ambient,still,stable,low,72,0.9,spotify-user-world
+5377z0OljWvRR7CdSQrJxP,The Woods,Hollow Coves,StillWaters,F1,,,indie folk,sway,stable,low,64,0.85,spotify-user-world
+1BTPfGi2qavOhBh46C4cmx,Heal,Thomas James White,StillWaters,F1,,,indie,sway,low,medium,54,0.85,spotify-user-world
+2UKkLqST2xWpK8n1b0Xr5Z,Return To Innocence,Enigma,StillWaters,F1,,,New Age,sway,moderate,medium,69,0.8,spotify-user-world
+4n5DRMfFBNJNec1JApfILt,Minimum,Charlie Cunningham,StillWaters,F1,,,indie,sway,low,low,67,0.8,spotify-user-world
+0p68QvK1ynLk4MCSVgjfqe,One Man's Dream,Yanni,StillWaters,F1,,,classical,still,low,medium,46,0.8,spotify-user-world
+3Yvi5NkUrSppVwrMHYkB6u,A Gift Of A Thistle,James Horner,StillWaters,F1,,,soundtrack,sway,low,medium,60,0.85,spotify-user-world
+783Oiskd1R67HbuKD0nimy,The Lily,Blanco White,StillWaters,F1,,,indie folk,sway,low,medium,53,0.85,spotify-user-world
+2c78oUybrylUrT96i65PuH,The Stable Song,Gregory Alan Isakov,StillWaters,F1,,,folk,sway,stable,medium,52,0.85,spotify-user-world
+7MIMNleq34UeRnlLRdPpGY,The Woods - Acoustic,Hollow Coves,StillWaters,F1,,,Acoustic,sway,stable,low,65,0.85,spotify-user-world
+5KZ4DC772dYcRBAizx0yYk,Caribbean Blue - 2009 Remaster,Enya,StillWaters,F1,,,New Age,sway,stable,low,77,0.85,spotify-user-world
+39KATe4Wrz7U8Moa4sVuqG,Notions,Hollow Coves,StillWaters,F1,,,indie folk,sway,stable,low,16,0.85,spotify-user-world
+4VFGpluBaU1WcquEMzhSz6,Wild Blue,John Mayer,StillWaters,F1,,,blues,sway,stable,medium,63,0.85,spotify-user-world
+6Rzit6BsuduWO2hUshV1Co,Butterflies - Piano Sonata,Tony Anderson,StillWaters,F1,,,classical,sway,low,low,60,0.85,spotify-user-world
+7CIKMtUUz31yX6MNX2nGbB,Towers,Bon Iver,StillWaters,F1,,,indie folk,sway,stable,medium,57,0.8,spotify-user-world
+6FLwmdmW77N1Pxb1aWsZmO,Only Time,Enya,StillWaters,F1,,,New Age,still,low,low,75,0.85,spotify-user-world
+05vL56xSoxthM0r7IfcQjo,If I Ever Lose My Faith In You,Sting,StillWaters,F1,InspirationIsland,F1,pop,sway,moderate,medium,65,0.85,spotify-user-world
+0ofHAoxe9vBkTCp2UQIavz,Dreams - 2004 Remaster,Fleetwood Mac,StillWaters,F1,,,rock,sway,stable,medium,90,0.85,spotify-user-world
+5JUL9mfxiKDuBx4H3ZZJAD,Myriads,12dust,StillWaters,F1,,,ambient,sway,moderate,medium,39,0.85,spotify-user-world
+2A7GGXmTlXuH9LOvBXgOX4,Champagne Supernova - Remastered,Oasis,StillWaters,F1,InspirationIsland,F1,rock,sway,moderate,medium,72,0.85,spotify-user-world
+3G9ETaH55bMQx8hwNhAgbU,The Stable Song,Gregory Alan Isakov,StillWaters,F1,,,folk,sway,stable,low,65,0.85,spotify-user-world
+4jLv3tDBu8ww2R07DvL12s,Man On The Moon,R.E.M.,StillWaters,F1,,,alternative rock,sway,moderate,medium,68,0.8,spotify-user-world
+2LXISHBkx8FyoxCBkckh19,Do It Again,Steely Dan,StillWaters,F1,,,rock,sway,moderate,medium,75,0.8,spotify-user-world
+7ygpwy2qP3NbrxVkHvUhXY,Wonderwall - Remastered,Oasis,StillWaters,F1,HeartsInStereo,F1,rock,sway,moderate,medium,79,0.85,spotify-user-world
+30qVCFYKBtAENjTIBA8FPZ,The River of Dreams,Billy Joel,StillWaters,F1,,,pop,sway,moderate,medium,72,0.85,spotify-user-world
+7yz8ndDu1r0EgaeLsKU5Ho,Night Breeze,Laurent Emmmerling,StillWaters,F1,,,Ambient,sway,stable,low,56,0.8,spotify-user-world
+5xTrhbSadqEQopIouRtY3F,Malié,Elijah Edwards,StillWaters,F1,,,ambient,sway,stable,low,59,0.85,spotify-user-world
+4624YUHIaOF1aE0kvL2OSj,Reverberations,Galaxarastra,StillWaters,F1,,,ambient,sway,moderate,medium,58,0.85,spotify-user-world
+6a2lx8QLDhzYYpUP2U0VBE,Arbor,Melatonement,StillWaters,F1,,,ambient,sway,low,low,65,0.85,spotify-user-world
+7kPe28sJ7pzevXLdVEBoXn,Lunafiore,Calma Interiore,StillWaters,F1,,,Ambient,sway,low,low,59,0.85,spotify-user-world
+5laiZzbC5Z5GNuORUYEP1O,Minimalism,May Vincent,StillWaters,F1,,,ambient,sway,low,low,57,0.85,spotify-user-world
+2gBTT0x8FYQ8nfxYGUqQoy,Effimero,Nebula Somni,StillWaters,F1,,,ambient,sway,moderate,medium,61,0.85,spotify-user-world
+0oGQyZgb5gBz8HENw3fpZB,Teide,DIANTIC,StillWaters,F1,,,ambient,sway,moderate,medium,48,0.85,spotify-user-world
+3AbUH4gohEbKQehKXNyGm0,Walking,DIANTIC,StillWaters,F1,,,pop,walk,stable,low,47,0.85,spotify-user-world
+2oBpQuLPiwyFUHqt14PR9h,Dawn,DIANTIC,StillWaters,F1,,,ambient,sway,low,low,48,0.85,spotify-user-world
+2QacISoyhhjHqJQbXuONC8,Serenity,DIANTIC,StillWaters,F1,,,ambient,still,low,low,51,0.85,spotify-user-world
+6kkwzB6hXLIONkEk9JciA6,Weightless,Marconi Union,StillWaters,F1,,,ambient,still,stable,low,70,0.85,spotify-user-world
+53Lfqp8F0KCInwcFjabMJB,One Man's Dream,Yanni,StillWaters,F1,,,Instrumental,still,low,medium,53,0.85,spotify-user-world
+12At9BgnYqKOPKD4esvhrW,Track 2,Alpha Wave Movement,StillWaters,F1,,,ambient,sway,low,low,0,0.85,spotify-user-world
+1SEZPfq6yr3eHXtvtZ0eND,Track 1,Alpha Wave Movement,StillWaters,F1,,,ambient,sway,stable,low,0,0.8,spotify-user-world
+1p8Co3ZVnAwtKm0hUc0yVN,Wherever I Go,Mark Knopfler,StillWaters,F1,,,rock,sway,stable,medium,54,0.8,spotify-user-world
+2zYzyRzz6pRmhPzyfMEC8s,Highway to Hell,AC/DC,StormSurge,F1,,,rock,dance,explosive,medium,86,0.9,spotify-user-world
+0G21yYKMZoHa30cYVi1iA8,Welcome To The Jungle,Guns N' Roses,StormSurge,F1,,,rock,dance,explosive,medium,84,0.9,spotify-user-world
+0gucTLf7trAf37Ua1uAyAu,Smells Like Teen Spirit - Remastered,Nirvana,StormSurge,F1,,,grunge,dance,explosive,medium,57,0.85,spotify-user-world
+5lWRaa0fBxDE5yU91npPq7,Just A Girl,No Doubt,StormSurge,F1,,,rock,sway,moderate,medium,75,0.85,spotify-user-world
+3IOQZRcEkplCXg6LofKqE9,Iron Man - 2012 - Remaster,Black Sabbath,StormSurge,F1,,,heavy metal,dance,explosive,medium,70,0.9,spotify-user-world
+3VqHuw0wFlIHcIPWkhIbdQ,Enter Sandman (Remastered),Metallica,StormSurge,F1,,,metal,dance,explosive,medium,79,0.85,spotify-user-world
+2d4e45fmUnguxh6yqC7gNT,Dirty Deeds Done Dirt Cheap,AC/DC,StormSurge,F1,,,rock,dance,explosive,medium,74,0.9,spotify-user-world
+4BP3uh0hFLFRb5cjsgLqDh,Fortunate Son,Creedence Clearwater Revival,StormSurge,F1,,,rock,walk,moderate,medium,83,0.85,spotify-user-world
+6kooDsorCpWVMGc994XjWN,Black Betty,Ram Jam,StormSurge,F1,,,rock,dance,explosive,medium,74,0.9,spotify-user-world
+5ghIJDpPoe3CfHMGu71E6T,Smells Like Teen Spirit,Nirvana,StormSurge,F1,,,grunge,dance,explosive,medium,80,0.85,spotify-user-world
+54bm2e3tk8cliUz3VSdCPZ,Master of Puppets (Remastered),Metallica,StormSurge,F2,,,heavy metal,dance,explosive,medium,74,0.9,spotify-user-world
+0Dw9z44gXhplDh5HCWZIxP,You Oughta Know,Alanis Morissette,StormSurge,F2,,,rock,dance,explosive,medium,59,0.9,spotify-user-world

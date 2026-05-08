@@ -1,0 +1,632 @@
+// ============================================================================
+// 🧭 DeepWavz — Journey Framing Layer (v0.3.1 — Channel Spine Authoritative)
+// ----------------------------------------------------------------------------
+// PURPOSE:
+//   Turn Journey inputs (moods + duration + discovery + activity/env) into a
+//   deterministic emotional "flight plan" that the Brain + Builder can execute.
+//
+// Huber-safe guarantees:
+//   • Inputs unchanged (do NOT rename incoming fields)
+//   • Existing outputs preserved (do NOT rename existing return keys)
+//   • New fields are additive only (safe to ignore downstream for now)
+//
+// Design intent (John Huber):
+//   • User supplies START emotion + END emotion (not transitions).
+//   • Framer selects a CHANNEL archetype and expands it into an ordered list of
+//     emotionKey + intensity + phase slots (this is ~80% of the playlist).
+//   • Builder later fills each slot with real tracks.
+//   • moodRank remains optional compatibility only (not surfaced in backboneSlots).
+//
+// v0.3.1 changes (Huber request):
+//   • Honor START/END emotions as hard constraints (never override).
+//   • Add Cooldown Guard: if arc rises above endKey, descend to land on endKey.
+//   • Add "Don't dwell in sad" rule for Echoes/LowTide ascents to FullSail.
+//   • Add Therapeutic activity detection (Sleep/Anxiety/etc) as pacing hints.
+// ============================================================================
+
+export type Journey = {
+  currentMood: string;
+  desiredMood: string;
+  duration?: number;   // minutes
+  discovery?: number;  // 0–100
+
+  // Optional context
+  environment?: string;
+  activity?: string;
+
+  // Optional intent
+  selectedGenres?: string[];
+  selectedArtists?: string[];
+
+  // Optional toggles (safe: ignored unless used downstream)
+  ambientEnabled?: boolean;
+
+  [k: string]: any;
+};
+
+// -----------------------------------------------------------------------------
+// Canonical Emotion Keys (ARC system)
+// -----------------------------------------------------------------------------
+export type EmotionKey =
+  | "EchoesOfBlue"
+  | "LowTide"
+  | "StillWaters"
+  | "InspirationIsland"
+  | "InTheZone"
+  | "FullSail"
+  | "StormSurge"
+  | "ChoppyWaters"
+  | "HeartsInStereo"
+  | "Unknown";
+
+// IMPORTANT: This order is kept aligned with the existing live resolver’s rank
+// semantics. StormSurge is last (highest rank) in the current ladder.
+// NOTE: This is NOT used to derive transitions anymore—only compatibility.
+const CANONICAL_ORDER: EmotionKey[] = [
+  "EchoesOfBlue",
+  "LowTide",
+  "ChoppyWaters",
+  "StillWaters",
+  "InspirationIsland",
+  "HeartsInStereo",
+  "InTheZone",
+  "FullSail",
+  "StormSurge",
+];
+
+const DISPLAY_TO_KEY: Record<string, EmotionKey> = {
+  "echoes of blue": "EchoesOfBlue",
+  "echoesofblue": "EchoesOfBlue",
+  "echoes": "EchoesOfBlue",
+
+  "low tide": "LowTide",
+  "lowtide": "LowTide",
+  "low": "LowTide",
+
+  "still waters": "StillWaters",
+  "stillwaters": "StillWaters",
+  "still": "StillWaters",
+
+  "inspiration island": "InspirationIsland",
+  "inspirationisland": "InspirationIsland",
+  "inspire island": "InspirationIsland",
+  "inspireisland": "InspirationIsland",
+  "imagine island": "InspirationIsland",
+  "imagineisland": "InspirationIsland",
+  "inspiration": "InspirationIsland",
+
+  "in the zone": "InTheZone",
+  "inthezone": "InTheZone",
+  "zone": "InTheZone",
+
+  "full sail": "FullSail",
+  "fullsail": "FullSail",
+  "full": "FullSail",
+
+  "storm surge": "StormSurge",
+  "stormsurge": "StormSurge",
+  "storm": "StormSurge",
+
+  "choppy waters": "ChoppyWaters",
+  "choppywaters": "ChoppyWaters",
+  "choppy": "ChoppyWaters",
+
+  "heart in stereo": "HeartsInStereo",
+  "hearts in stereo": "HeartsInStereo",
+  "heartinstereo": "HeartsInStereo",
+  "heartsinstereo": "HeartsInStereo",
+  "romantic": "HeartsInStereo",
+};
+
+function normalizeEmotion(input: string | undefined | null): EmotionKey {
+  if (!input) return "Unknown";
+  const raw = String(input).trim();
+  const key = raw.toLowerCase();
+  return DISPLAY_TO_KEY[key] || (DISPLAY_TO_KEY[key.replace(/\s+/g, "")] || "Unknown");
+}
+
+function moodRankFor(key: EmotionKey): number {
+  const idx = CANONICAL_ORDER.indexOf(key);
+  return idx >= 0 ? idx : 0;
+}
+
+// -----------------------------------------------------------------------------
+// Activity / Environment classification (minimal, stable)
+// -----------------------------------------------------------------------------
+type ActivityVariant = "still" | "active" | "intense";
+
+type TherapeuticIntent =
+  | "sleep"
+  | "anxiety"
+  | "emotional_processing"
+  | "depression"
+  | "pain"
+  | "trauma_ptsd"
+  | "autism"
+  | "dementia"
+  | "none";
+
+function classifyTherapeuticIntent(activity?: string): TherapeuticIntent {
+  const a = (activity || "").toLowerCase();
+
+  // Matches the new "Therapeutic" category detail labels you added.
+  if (a.includes("sleep")) return "sleep";
+  if (a.includes("anxiety")) return "anxiety";
+  if (a.includes("emotional processing") || a.includes("processing")) return "emotional_processing";
+  if (a.includes("depression")) return "depression";
+  if (a.includes("pain")) return "pain";
+  if (a.includes("ptsd") || a.includes("trauma")) return "trauma_ptsd";
+  if (a.includes("autism")) return "autism";
+  if (a.includes("dementia") || a.includes("memory recall")) return "dementia";
+
+  return "none";
+}
+
+function classifyActivityVariant(activity?: string, environment?: string): ActivityVariant {
+  const a = (activity || "").toLowerCase();
+  const e = (environment || "").toLowerCase();
+
+  // THERAPEUTIC: default to still (unless user explicitly chose an intense workout)
+  const t = classifyTherapeuticIntent(activity);
+  if (t !== "none") {
+    // Allow intense only if user literally chose intense movement.
+    if (a.includes("weight") || a.includes("lift") || a.includes("hiit") || a.includes("sprint")) return "intense";
+    return "still";
+  }
+
+  // still / calm buckets
+  if (
+    a.includes("meditat") ||
+    a.includes("breath") ||
+    a.includes("sleep") ||
+    a.includes("pre-bed") ||
+    a.includes("rest") ||
+    a.includes("bedtime")
+  ) return "still";
+
+  // intense buckets
+  if (
+    a.includes("weight") ||
+    a.includes("lift") ||
+    a.includes("sprint") ||
+    a.includes("spinning") ||
+    a.includes("cardio") ||
+    a.includes("aerobic") ||
+    a.includes("hiit")
+  ) return "intense";
+
+  // active default buckets
+  if (
+    a.includes("run") ||
+    a.includes("hiking") ||
+    a.includes("walk") ||
+    a.includes("bike") ||
+    a.includes("work out") ||
+    a.includes("workout") ||
+    a.includes("cycling")
+  ) return "active";
+
+  // environment hint
+  if (e.includes("gym")) return "active";
+
+  return "active";
+}
+
+// -----------------------------------------------------------------------------
+// Channel Archetypes (emotion-purpose structures)
+// -----------------------------------------------------------------------------
+export type JourneyChannelType =
+  // legacy labels (kept so nothing downstream breaks if referenced)
+  | "pure_arc"
+  | "workout"
+  | "flow"
+  | "calm"
+  // new channel archetypes
+  | "DirectAscent"
+  | "RegulatedAscent"
+  | "RegulationOnly"
+  | "Amplification"
+  | "CreativeRise"
+  | "ControlledDescent"
+  | "Stabilization"
+  | "LateralModulation"
+  | "RomanticRise"
+  | "RomanticDeepening"
+  | "RomanticRelease"
+  | "RomanticAscent";
+
+export type JourneyPhase = {
+  name:
+    | "warmup"
+    | "build"
+    | "peak"
+    | "cooldown"
+    | "stabilize"
+    | "integrate"
+    | "glide"
+    | "sustain"
+    | "release"
+    | "arrive"
+    | "early"
+    | "mid"
+    | "late"
+    | "entry";
+  weight: number; // 0–1 (sums to ~1)
+  intensityBias: "F1" | "balanced" | "F2";
+};
+
+export type BackboneSlot = {
+  emotionKey: EmotionKey;
+  intensity: "F1" | "F2";
+  phase?: JourneyPhase["name"];
+};
+
+export type BackboneSlotCompat = BackboneSlot & {
+  // compatibility only — NOT to be used as emotional authority
+  moodRank: number;
+};
+
+export type JourneyFrame = {
+  // -------------------------------------------------------------------------
+  // EXISTING / STABLE FIELDS (unchanged)
+  // -------------------------------------------------------------------------
+  slope: "up" | "down" | "flat";
+  energyArc: "crescendo" | "decrescendo" | "steady";
+  tempoPolicy: "tight" | "relaxed";
+  cognitiveLoad: "low" | "medium";
+  startMoodRank: number;
+  endMoodRank: number;
+  steps: number;
+  discoveryCap: number;
+
+  // Existing optional
+  intent?: {
+    preferredGenres: string[];
+    preferredArtists: string[];
+    intentStrength: number;
+  };
+
+  context?: {
+    environment?: string;
+    activity?: string;
+    strictness?: "soft" | "hard";
+    therapeuticIntent?: TherapeuticIntent; // 🆕 additive
+  };
+
+  antiDominance?: {
+    enable: boolean;
+    artistCap: number;
+  };
+
+  tempoStart: number;
+  tempoEnd: number;
+
+  // -------------------------------------------------------------------------
+  // 🆕 Framing additions (safe / optional)
+  // -------------------------------------------------------------------------
+  targetTrackCount?: number;
+  channel?: {
+    type: JourneyChannelType;
+    variant: ActivityVariant;
+    phases: JourneyPhase[];
+    spine: EmotionKey[];
+  };
+
+  // Authoritative slot plan (what you want to SEE)
+  backboneSlots?: BackboneSlot[];
+
+  // Compatibility adapter (hidden consumers only)
+  backboneSlotsCompat?: BackboneSlotCompat[];
+};
+
+// -----------------------------------------------------------------------------
+// Channel selector (emotion-purpose authority)
+// IMPORTANT: MUST NOT override user endpoints.
+// -----------------------------------------------------------------------------
+function selectChannel(start: EmotionKey, end: EmotionKey): JourneyChannelType {
+  if (start === "Unknown" || end === "Unknown") return "pure_arc";
+
+  // Same-state refinement
+  if (start === end) return "LateralModulation";
+
+  // Romance domain
+  if (start === "HeartsInStereo" && end === "HeartsInStereo") return "RomanticDeepening";
+  if (start === "HeartsInStereo" && (end === "StillWaters" || end === "LowTide")) return "RomanticRelease";
+  if (start === "HeartsInStereo" && end === "FullSail") return "RomanticAscent";
+  if (end === "HeartsInStereo") return "RomanticRise";
+
+  // Dysregulated starts
+  if ((start === "StormSurge" || start === "ChoppyWaters") && (end === "StillWaters" || end === "LowTide"))
+    return "RegulationOnly";
+  if (start === "StormSurge" || start === "ChoppyWaters") return "RegulatedAscent";
+
+  // Stabilization (heavy → calm)
+  if (start === "EchoesOfBlue" && end === "StillWaters") return "Stabilization";
+
+  // Amplification (activated → peak)
+  if ((start === "InTheZone" || start === "InspirationIsland") && end === "FullSail") return "Amplification";
+
+  // Controlled descent (high → grounded)
+  if (
+    (start === "FullSail" || start === "InTheZone" || start === "InspirationIsland") &&
+    (end === "StillWaters" || end === "LowTide" || end === "EchoesOfBlue")
+  ) return "ControlledDescent";
+
+  // Creative Rise (neutral/low → inspiration/zone, not necessarily peak)
+  if (
+    (start === "StillWaters" || start === "EchoesOfBlue" || start === "LowTide") &&
+    (end === "InspirationIsland" || end === "InTheZone")
+  ) return "CreativeRise";
+
+  // Default ascent
+  if (
+    (start === "EchoesOfBlue" || start === "LowTide" || start === "StillWaters") &&
+    (end === "InspirationIsland" || end === "InTheZone" || end === "FullSail")
+  ) return "DirectAscent";
+
+  // Fallback
+  return "pure_arc";
+}
+
+// -----------------------------------------------------------------------------
+// Channel spines (explicit narrative paths)
+// -----------------------------------------------------------------------------
+function buildSpine(channel: JourneyChannelType, start: EmotionKey, end: EmotionKey): EmotionKey[] {
+  const trimToEnd = (spine: EmotionKey[]) => {
+    const endIdx = spine.indexOf(end);
+    if (endIdx >= 0) return spine.slice(0, endIdx + 1);
+    return [...spine, end];
+  };
+
+  switch (channel) {
+    case "RegulationOnly":
+      if (start === "StormSurge") return trimToEnd(["StormSurge", "ChoppyWaters", "StillWaters"]);
+      if (start === "ChoppyWaters") return trimToEnd(["ChoppyWaters", "StillWaters"]);
+      return trimToEnd([start, "StillWaters"]);
+
+    case "RegulatedAscent":
+      if (start === "StormSurge") return trimToEnd(["StormSurge", "ChoppyWaters", "StillWaters", "InspirationIsland", "InTheZone", "FullSail"]);
+      if (start === "ChoppyWaters") return trimToEnd(["ChoppyWaters", "StillWaters", "InspirationIsland", "InTheZone", "FullSail"]);
+      return trimToEnd([start, "StillWaters", "InspirationIsland", "InTheZone", "FullSail"]);
+
+    case "Stabilization":
+      return trimToEnd(["EchoesOfBlue", "LowTide", "StillWaters"]);
+
+    case "DirectAscent":
+      if (start === "StillWaters") return trimToEnd(["StillWaters", "InspirationIsland", "InTheZone", "FullSail"]);
+      if (start === "LowTide") return trimToEnd(["LowTide", "StillWaters", "InspirationIsland", "InTheZone", "FullSail"]);
+      return trimToEnd(["EchoesOfBlue", "LowTide", "StillWaters", "InspirationIsland", "InTheZone", "FullSail"]);
+
+    case "CreativeRise":
+      if (start === "StillWaters") return trimToEnd(["StillWaters", "InspirationIsland", "InTheZone"]);
+      if (start === "LowTide") return trimToEnd(["LowTide", "StillWaters", "InspirationIsland", "InTheZone"]);
+      return trimToEnd(["EchoesOfBlue", "LowTide", "StillWaters", "InspirationIsland", "InTheZone"]);
+
+    case "Amplification":
+      if (start === "InspirationIsland") return trimToEnd(["InspirationIsland", "InTheZone", "FullSail"]);
+      return trimToEnd(["InTheZone", "FullSail"]);
+
+    case "ControlledDescent":
+      if (end === "EchoesOfBlue") return ["FullSail", "InTheZone", "InspirationIsland", "StillWaters", "LowTide", "EchoesOfBlue"];
+      if (end === "LowTide") return ["FullSail", "InTheZone", "InspirationIsland", "StillWaters", "LowTide"];
+      return ["FullSail", "InTheZone", "InspirationIsland", "StillWaters"];
+
+    case "RomanticDeepening":
+      return ["HeartsInStereo"];
+
+    case "RomanticRelease":
+      return trimToEnd(["HeartsInStereo", "StillWaters"]);
+
+    case "RomanticAscent":
+      return trimToEnd(["HeartsInStereo", "InspirationIsland", "InTheZone", "FullSail"]);
+
+    case "RomanticRise":
+      // If romance is the destination, we avoid FullSail unless end is FullSail.
+      // Build from regulation to relational.
+      if (start === "EchoesOfBlue") return ["EchoesOfBlue", "LowTide", "StillWaters", "HeartsInStereo"];
+      if (start === "LowTide") return ["LowTide", "StillWaters", "HeartsInStereo"];
+      if (start === "StillWaters") return ["StillWaters", "HeartsInStereo"];
+      if (start === "InspirationIsland") return ["InspirationIsland", "HeartsInStereo"];
+      if (start === "InTheZone") return ["InTheZone", "HeartsInStereo"];
+      return [start, "HeartsInStereo"];
+
+    case "LateralModulation":
+      return [start];
+
+    default:
+      return [start, end];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Phase templates (activity variant)
+// -----------------------------------------------------------------------------
+function phaseTemplate(variant: ActivityVariant, channel: JourneyChannelType): JourneyPhase[] {
+
+  if (variant === "still") {
+
+    if (channel === "RegulationOnly" || channel === "Stabilization" || channel === "RomanticRelease") {
+      return [
+        { name: "warmup", weight: 0.45, intensityBias: "F1" },
+        { name: "build", weight: 0.35, intensityBias: "F1" },
+        { name: "cooldown", weight: 0.20, intensityBias: "F1" },
+      ];
+    }
+
+    return [
+      { name: "warmup", weight: 0.35, intensityBias: "F1" },
+      { name: "build", weight: 0.40, intensityBias: "balanced" },
+      { name: "peak", weight: 0.10, intensityBias: "balanced" },
+      { name: "cooldown", weight: 0.15, intensityBias: "F1" },
+    ];
+  }
+
+  if (variant === "intense") {
+    return [
+      { name: "warmup", weight: 0.15, intensityBias: "F1" },
+      { name: "build", weight: 0.45, intensityBias: "balanced" },
+      { name: "peak", weight: 0.30, intensityBias: "F2" },
+      { name: "cooldown", weight: 0.10, intensityBias: "F1" },
+    ];
+  }
+
+  return [
+    { name: "warmup", weight: 0.22, intensityBias: "F1" },
+    { name: "build", weight: 0.48, intensityBias: "balanced" },
+    { name: "peak", weight: 0.20, intensityBias: "F2" },
+    { name: "cooldown", weight: 0.10, intensityBias: "F1" },
+  ];
+}
+
+// -----------------------------------------------------------------------------
+// Landing guard (Huber rule)
+// Ensures playlist ends on requested emotion and cools down if needed
+// -----------------------------------------------------------------------------
+function enforceLanding(
+  slots: BackboneSlot[],
+  endKey: EmotionKey
+): BackboneSlot[] {
+
+  const endRank = moodRankFor(endKey);
+
+  if (slots.length === 0) return slots;
+
+  // Force final slot to requested emotion
+  slots[slots.length - 1].emotionKey = endKey;
+
+  // If arc rose above end emotion, force descent
+  for (let i = slots.length - 2; i >= 0; i--) {
+    const r = moodRankFor(slots[i].emotionKey);
+
+    if (r > endRank) {
+      slots[i].emotionKey = endKey;
+    } else {
+      break;
+    }
+  }
+
+  return slots;
+}
+
+// -----------------------------------------------------------------------------
+// Resolve Journey Frame
+// -----------------------------------------------------------------------------
+export function resolveJourneyFrame(journey: Journey): JourneyFrame {
+
+  const {
+    currentMood,
+    desiredMood,
+    duration = 30,
+    discovery = 50,
+    environment,
+    activity,
+    selectedGenres = [],
+    selectedArtists = []
+  } = journey;
+
+  const startKey = normalizeEmotion(currentMood);
+  const endKey = normalizeEmotion(desiredMood);
+
+  const startMoodRank = moodRankFor(startKey);
+  const endMoodRank = moodRankFor(endKey);
+
+  const slope =
+    endMoodRank > startMoodRank
+      ? "up"
+      : endMoodRank < startMoodRank
+      ? "down"
+      : "flat";
+
+  const energyArc =
+    slope === "up"
+      ? "crescendo"
+      : slope === "down"
+      ? "decrescendo"
+      : "steady";
+
+  const tempoPolicy = duration <= 30 ? "tight" : "relaxed";
+
+  const cognitiveLoad =
+    discovery > 70 ? "medium" : "low";
+
+  const steps = Math.max(8, Math.min(24, Math.round(duration / 6)));
+
+  const discoveryCap = Math.min(0.6, Math.max(0.1, discovery / 100));
+
+  const intentStrength =
+    selectedGenres.length > 0 || selectedArtists.length > 0 ? 1 : 0;
+
+  const contextStrictness: "soft" | "hard" =
+    intentStrength ? "hard" : "soft";
+
+  const antiDominance = {
+    enable: true,
+    artistCap: selectedArtists.length > 0 ? 3 : 2
+  };
+
+  const tempoStart = tempoPolicy === "tight" ? 92 : 80;
+  const tempoEnd = tempoPolicy === "tight" ? 124 : 112;
+
+  const variant = classifyActivityVariant(activity, environment);
+
+  const channelType = selectChannel(startKey, endKey);
+
+  const phases = phaseTemplate(variant, channelType);
+
+  const spine = buildSpine(channelType, startKey, endKey);
+
+  const targetTrackCount = Math.max(8, Math.min(24, Math.round(duration / 4.25)));
+
+  const { slots: backboneSlots, compat: backboneSlotsCompat } =
+    expandSlots(spine, targetTrackCount, channelType, variant, phases);
+
+  enforceLanding(backboneSlots, endKey);
+
+return {
+
+  slope,
+  energyArc,
+  tempoPolicy,
+  cognitiveLoad,
+  startMoodRank,
+  endMoodRank,
+  steps,
+  discoveryCap,
+
+  // LEGACY PASS-THROUGH (critical)
+  selectedGenres,
+  selectedArtists,
+  environment,
+  activity,
+
+  intent: {
+    preferredGenres: selectedGenres,
+    preferredArtists: selectedArtists,
+    intentStrength,
+  },
+
+  context: {
+    environment,
+    activity,
+    strictness: contextStrictness,
+  },
+
+  antiDominance,
+
+  tempoStart,
+  tempoEnd,
+
+  targetTrackCount,
+
+  channel: {
+    type: channelType,
+    variant,
+    phases,
+    spine,
+  },
+
+  backboneSlots,
+
+  backboneSlotsCompat
+};
+}

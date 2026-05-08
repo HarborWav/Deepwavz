@@ -1,0 +1,1261 @@
+[
+  {
+    "title": "The Woods - Acoustic",
+    "artist": "Hollow Coves",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "medium"
+  },
+  {
+    "title": "Faux",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "You Should Be Dancing",
+    "artist": "Bee Gees",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Come On Eileen",
+    "artist": "Dexys Midnight Runners",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Celebration - Single Version",
+    "artist": "Kool & The Gang",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Wagon Wheel",
+    "artist": "Darius Rucker",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  },
+  {
+    "title": "Gonna Make You Sweat (Everybody Dance Now) (feat. Freedom Williams)",
+    "artist": "C & C Music Factory",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Marry You",
+    "artist": "Bruno Mars",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Fireball (feat. John Ryan)",
+    "artist": "Pitbull",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Twist And Shout - Remastered 2009",
+    "artist": "The Beatles",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Play That Funky Music",
+    "artist": "Wild Cherry",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Your Love",
+    "artist": "The Outfield",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "We Found Love",
+    "artist": "Rihanna",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Don't Stop the Party (feat. TJR)",
+    "artist": "Pitbull",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Shake It Off",
+    "artist": "Taylor Swift",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Yeah! (feat. Lil Jon & Ludacris)",
+    "artist": "USHER",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "I Want You Back",
+    "artist": "The Jackson 5",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Shout, Pts. 1 & 2",
+    "artist": "The Isley Brothers",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Blurred Lines",
+    "artist": "Robin Thicke",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "The Stable Song",
+    "artist": "Gregory Alan Isakov",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "The Woods",
+    "artist": "Hollow Coves",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Into Dust",
+    "artist": "Mazzy Star",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "9 Crimes",
+    "artist": "Damien Rice",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Passing Afternoon",
+    "artist": "Iron & Wine",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Repeat Until Death",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "San Luis",
+    "artist": "Gregory Alan Isakov",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Coastline",
+    "artist": "Hollow Coves",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "medium"
+  },
+  {
+    "title": "Dirty Paws",
+    "artist": "Of Monsters and Men",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Looking for the Summer",
+    "artist": "Chris Rea",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "medium"
+  },
+  {
+    "title": "When We Dance - Single Edit",
+    "artist": "Sting",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "high"
+  },
+  {
+    "title": "Wicked Game",
+    "artist": "Chris Isaak",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Summertime Sadness",
+    "artist": "Lana Del Rey",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "Bloom - Bonus Track",
+    "artist": "The Paper Kites",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Reminiscing - Remastered 2010",
+    "artist": "Little River Band",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Good Times Roll - 2016 Remaster",
+    "artist": "The Cars",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Saturday Night’s Alright (For Fighting) - Remastered 2014",
+    "artist": "Elton John",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "I Want To Hold Your Hand - Remastered 2015",
+    "artist": "The Beatles",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "I Wanna Rock",
+    "artist": "Twisted Sister",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "All Day and All of the Night",
+    "artist": "The Kinks",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Iron Man - 2012 - Remaster",
+    "artist": "Black Sabbath",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Master of Puppets (Remastered)",
+    "artist": "Metallica",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Mama, I'm Coming Home",
+    "artist": "Ozzy Osbourne",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Losing My Religion",
+    "artist": "R.E.M.",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Sultans of Swing",
+    "artist": "Dire Straits",
+    "primary": "InTheZone",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Sweet Child O' Mine",
+    "artist": "Guns N' Roses",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Paranoid - 2012 - Remaster",
+    "artist": "Black Sabbath",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Crazy Train",
+    "artist": "Ozzy Osbourne",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Paradise City",
+    "artist": "Guns N' Roses",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Smoke on the Water",
+    "artist": "Deep Purple",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "You Sigh",
+    "artist": "Charlie Cunningham",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "You Get What You Give",
+    "artist": "New Radicals",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  },
+  {
+    "title": "Beautiful Day",
+    "artist": "U2",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "I Remember Everything (feat. Kacey Musgraves)",
+    "artist": "Zach Bryan",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "Sweet Heat Lightning",
+    "artist": "Gregory Alan Isakov",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "These Memories",
+    "artist": "Hollow Coves",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Make A Liar",
+    "artist": "Jackson Dean",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Shortline",
+    "artist": "RY X",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "The Lily",
+    "artist": "Blanco White",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "niche"
+  },
+  {
+    "title": "Heartbeat",
+    "artist": "SAILR",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Call It Dreaming",
+    "artist": "Iron & Wine",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Notions",
+    "artist": "Hollow Coves",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Sleepless",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Outsider",
+    "artist": "Blanco White",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Long Blue Light",
+    "artist": "Leif Vollebekk",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Beauty in the Light - Acoustic",
+    "artist": "Hollow Coves",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "medium"
+  },
+  {
+    "title": "Birthplace",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Permanent Way",
+    "artist": "Charlie Cunningham",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Papillon",
+    "artist": "Blanco White",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Ran Away",
+    "artist": "Hollow Coves",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Colourway",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Bound",
+    "artist": "RY X",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Doppelgänger",
+    "artist": "Lissom",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "niche"
+  },
+  {
+    "title": "El Búho",
+    "artist": "Blanco White",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Fear of the Water",
+    "artist": "SYML",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "You Are a Memory",
+    "artist": "Message To Bears",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "niche"
+  },
+  {
+    "title": "Let You Go",
+    "artist": "RY X",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Alps",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Looking Too Closely",
+    "artist": "Fink",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Colder Heavens",
+    "artist": "Blanco White",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Meant to Stay Hid",
+    "artist": "SYML",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Howling",
+    "artist": "RY X",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Stay Alive - From \"The Secret Life of Walter Mitty\" Soundtrack",
+    "artist": "José González",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Terraform",
+    "artist": "Novo Amor",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Minimum",
+    "artist": "Charlie Cunningham",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Amsterdam",
+    "artist": "Gregory Alan Isakov",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "YaYaYa",
+    "artist": "RY X",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Caribbean Blue - 2009 Remaster",
+    "artist": "Enya",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "Holocene",
+    "artist": "Bon Iver",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Fix You",
+    "artist": "Coldplay",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Flightless Bird, American Mouth",
+    "artist": "Iron & Wine",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Time After Time",
+    "artist": "Iron & Wine",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Harvest Moon",
+    "artist": "Neil Young",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "high"
+  },
+  {
+    "title": "Light in the Dark",
+    "artist": "Violin Sky",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "medium"
+  },
+  {
+    "title": "River Flows In You",
+    "artist": "Yiruma",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "high"
+  },
+  {
+    "title": "Under the Heavens",
+    "artist": "Tony Anderson",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "medium"
+  },
+  {
+    "title": "Butterflies - Piano Sonata",
+    "artist": "Tony Anderson",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Idea 25",
+    "artist": "Gibran Alcocer",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "niche"
+  },
+  {
+    "title": "Wish You Were Here",
+    "artist": "Pink Floyd",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "One Man's Dream",
+    "artist": "Yanni",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "medium"
+  },
+  {
+    "title": "I'll Be Over You",
+    "artist": "TOTO",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "Rocky Mountain High",
+    "artist": "John Denver",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Sailing to Philadelphia",
+    "artist": "Mark Knopfler",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "Magical Fantasy",
+    "artist": "Dmitriy Sevostyanov",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Fields Of Gold (Songbird)",
+    "artist": "Eva Cassidy",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Clocks",
+    "artist": "Coldplay",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "I Was Made For Lovin' You",
+    "artist": "KISS",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Pour Some Sugar On Me - Remastered 2017",
+    "artist": "Def Leppard",
+    "primary": "FullSail",
+    "secondary": "InTheZone",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Hoppípolla",
+    "artist": "Sigur Rós",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Return To Innocence",
+    "artist": "Enigma",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Under the Bridge",
+    "artist": "Red Hot Chili Peppers",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Athair Ar Neamh - 2009 Remaster",
+    "artist": "Enya",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Song From A Secret Garden",
+    "artist": "Secret Garden",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Ends of the Earth",
+    "artist": "Lord Huron",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Towers",
+    "artist": "Bon Iver",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "The King",
+    "artist": "Tony Anderson",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "medium"
+  },
+  {
+    "title": "Una Mattina",
+    "artist": "Ludovico Einaudi",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Livin' On A Prayer",
+    "artist": "Bon Jovi",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "The Promise",
+    "artist": "Secret Garden",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "To Take ...To Hold",
+    "artist": "Yanni",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Heal",
+    "artist": "Thomas James White",
+    "primary": "EchoesOfBlue",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Brand New Day",
+    "artist": "Sting",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "A Gift Of A Thistle",
+    "artist": "James Horner",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "niche"
+  },
+  {
+    "title": "Wild Child",
+    "artist": "Enya",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  },
+  {
+    "title": "Fragile",
+    "artist": "Sting",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Honor Him",
+    "artist": "Hans Zimmer",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "Adventure of a Lifetime",
+    "artist": "Coldplay",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Elysium - From \"Gladiator\" Soundtrack",
+    "artist": "Klaus Badelt",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  },
+  {
+    "title": "Breathe (In the Air)",
+    "artist": "Pink Floyd",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Midnight",
+    "artist": "Coldplay",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Bohemian Rhapsody - Remastered 2011",
+    "artist": "Queen",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Only Time",
+    "artist": "Enya",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "high"
+  },
+  {
+    "title": "Don't Stop Believin' (2022 Remaster)",
+    "artist": "Journey",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Charlie Brown",
+    "artist": "Coldplay",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Big Black Car",
+    "artist": "Gregory Alan Isakov",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "In The Morning Light",
+    "artist": "Yanni",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "medium"
+  },
+  {
+    "title": "Highway to Hell",
+    "artist": "AC/DC",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Weightless Part 1",
+    "artist": "Marconi Union",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Dog Days Are Over",
+    "artist": "Florence + The Machine",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Budapest",
+    "artist": "George Ezra",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Send Me On My Way",
+    "artist": "Rusted Root",
+    "primary": "InspirationIsland",
+    "secondary": "FullSail",
+    "popularity": "high"
+  },
+  {
+    "title": "Good Life",
+    "artist": "OneRepublic",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Sailing",
+    "artist": "Christopher Cross",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Welcome To The Jungle",
+    "artist": "Guns N' Roses",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Viva La Vida",
+    "artist": "Coldplay",
+    "primary": "EchoesOfBlue",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Don't Know Why",
+    "artist": "Norah Jones",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Landslide",
+    "artist": "Fleetwood Mac",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Shut Up and Dance",
+    "artist": "WALK THE MOON",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Smells Like Teen Spirit - Remastered",
+    "artist": "Nirvana",
+    "primary": "StormSurge",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Tears in Heaven",
+    "artist": "Eric Clapton",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Solsbury Hill",
+    "artist": "Peter Gabriel",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Beautiful Day",
+    "artist": "U2",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "The Heart Of The Matter",
+    "artist": "Don Henley",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Orinoco Flow",
+    "artist": "Enya",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "high"
+  },
+  {
+    "title": "More Than a Feeling",
+    "artist": "Boston",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Bridge Over Troubled Water",
+    "artist": "Simon & Garfunkel",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Rikki Don't Lose That Number",
+    "artist": "Steely Dan",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  },
+  {
+    "title": "Take Me Home - 2016 Remaster",
+    "artist": "Phil Collins",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Weightless",
+    "artist": "Marconi Union",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Dog Days Are Over",
+    "artist": "Florence + The Machine",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Send Me on My Way",
+    "artist": "Rusted Root",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  },
+  {
+    "title": "Wild Theme",
+    "artist": "Mark Knopfler",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Track 2",
+    "artist": "Alpha Wave Movement",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "niche"
+  },
+  {
+    "title": "Track 1",
+    "artist": "Alpha Wave Movement",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "niche"
+  },
+  {
+    "title": "Wherever I Go",
+    "artist": "Mark Knopfler",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Golden Heart",
+    "artist": "Mark Knopfler",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "primary": "FullSail",
+    "secondary": "InspirationIsland",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "primary": "StormSurge",
+    "secondary": "ChoppyWaters",
+    "popularity": "iconic"
+  },
+  {
+    "title": "Lunar Eclipse",
+    "artist": "Alpha Wave Movement",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "niche"
+  },
+  {
+    "title": "Solsbury Hill",
+    "artist": "Peter Gabriel",
+    "primary": "InspirationIsland",
+    "secondary": "StillWaters",
+    "popularity": "high"
+  },
+  {
+    "title": "Forest Whisper",
+    "artist": "Peder B. Helland",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "niche"
+  },
+  {
+    "title": "The Long Road",
+    "artist": "Mark Knopfler",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "The Road",
+    "artist": "Mark Knopfler",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Thoughtful (Radio Edit)",
+    "artist": "Peder B. Helland",
+    "primary": "EchoesOfBlue",
+    "secondary": "StillWaters",
+    "popularity": "medium"
+  },
+  {
+    "title": "Waterfall",
+    "artist": "Peder B. Helland",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "medium"
+  },
+  {
+    "title": "Track 3",
+    "artist": "Alpha Wave Movement",
+    "primary": "StillWaters",
+    "secondary": "LowTide",
+    "popularity": "niche"
+  },
+  {
+    "title": "One Man's Dream",
+    "artist": "Yanni",
+    "primary": "StillWaters",
+    "secondary": "EchoesOfBlue",
+    "popularity": "medium"
+  },
+  {
+    "title": "Frozen in Time (Radio Edit)",
+    "artist": "Peder B. Helland",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "medium"
+  },
+  {
+    "title": "Sailing",
+    "artist": "Christopher Cross",
+    "primary": "StillWaters",
+    "secondary": "InspirationIsland",
+    "popularity": "high"
+  }
+]

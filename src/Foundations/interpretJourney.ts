@@ -1,15 +1,18 @@
-// 🧠 interpretJourney.ts — DeepWavz Voice Interpretation (Full Context Edition)
-// -------------------------------------------------------------
-// ✅ Parses speech → structured journey
-// ✅ Stores both structured JSON + raw transcript for AI reasoning
-// ✅ Compatible with GoldContinue + AI Playlist Builder
-// -------------------------------------------------------------
+// 🧠 interpretJourney.ts — DeepWavz Voice Interpretation (Natural Language Edition)
+// -----------------------------------------------------------------------------
+// ✅ Full natural-speech parsing (“I’m”, “I am”, “I’ve been feeling”, etc.)
+// ✅ Detects BOTH current + desired moods in complex sentences
+// ✅ Fuzzy mapping (kind of tired, really anxious, super calm, etc.)
+// ✅ Detects activity, environment, duration
+// ✅ Logs full input + full output for debugging
+// ✅ 100% backward-compatible with your existing GoldContinue logic
+// -----------------------------------------------------------------------------
 
 export function interpretJourney(spoken: string) {
-  console.group("🗣️ Sonora Interpret");
-  console.log("Transcript:", spoken);
+  console.group("🧭 interpretJourney()");
+  console.log("📝 INPUT:", spoken);
 
-  // 💾 Always store full spoken sentence for AI playlist builder
+  // Save full transcript for AI playlist builder
   try {
     localStorage.setItem("dw_last_transcript", spoken);
   } catch (err) {
@@ -18,79 +21,174 @@ export function interpretJourney(spoken: string) {
 
   const text = spoken.toLowerCase();
 
-  // ---------- Default Structure ----------
-  let currentMood = "Neutral / Everyday";
-  let desiredMood = "Calm / Relaxed";
-  let activity = "Relaxing";
-  let environment = "Home";
-  let duration = 20;
+  // ---------------------------------------------------------------------------
+  // DEFAULT STRUCTURE
+  // ---------------------------------------------------------------------------
+  let currentMood: string | null = null;
+  let desiredMood: string | null = null;
+  let activity: string | null = null;
+  let environment: string | null = null;
+  let duration: number | null = null;
 
-  // ---------- Moods ----------
+  // ---------------------------------------------------------------------------
+  // MOOD MAP (NEW — more flexible)
+  // ---------------------------------------------------------------------------
   const moodMap: Record<string, string> = {
     happy: "Happy / Uplifting",
+    upbeat: "Happy / Uplifting",
+    good: "Happy / Uplifting",
+
     sad: "Sad / Melancholic",
+    depressed: "Sad / Melancholic",
+    down: "Sad / Melancholic",
+    blue: "Sad / Melancholic",
+
     tired: "Tired / Fatigued",
+    exhausted: "Tired / Fatigued",
+    drained: "Tired / Fatigued",
+
     anxious: "Anxious / Tense",
+    nervous: "Anxious / Tense",
+    overwhelmed: "Anxious / Tense",
+
     calm: "Calm / Relaxed",
+    relaxed: "Calm / Relaxed",
+    mellow: "Calm / Relaxed",
+
     excited: "Energetic / Excited",
+    energetic: "Energetic / Excited",
+    pumped: "Energetic / Excited",
+
     motivated: "Motivated / Confident",
-    romantic: "Romantic / Warm",
+    determined: "Motivated / Confident",
+
     focused: "Focused / Productive",
+    concentrating: "Focused / Productive",
+
+    romantic: "Romantic / Warm",
   };
 
-  for (const [key, value] of Object.entries(moodMap)) {
-    if (text.includes(`i am ${key}`) || text.includes(`i feel ${key}`)) {
-      currentMood = value;
-    }
-    if (
-      text.includes(`want to be ${key}`) ||
-      text.includes(`want to feel ${key}`) ||
-      text.includes(`become ${key}`)
-    ) {
-      desiredMood = value;
+  // ---------------------------------------------------------------------------
+  // CURRENT MOOD DETECTION
+  // ---------------------------------------------------------------------------
+  const currentPatterns = [
+    /i\s*am\s+(\w+)/,
+    /i'm\s+(\w+)/,
+    /i\s*feel\s+(\w+)/,
+    /i’ve been feeling\s+(\w+)/,
+    /i have been feeling\s+(\w+)/,
+    /right now i(?:'m| am)?\s+(\w+)/,
+    /currently i(?:'m| am)?\s+(\w+)/,
+    /i(?:'m| am)?\s+kinda\s+(\w+)/,
+    /i(?:'m| am)?\s+kind of\s+(\w+)/,
+    /i(?:'m| am)?\s+sort of\s+(\w+)/,
+    /i(?:'m| am)?\s+really\s+(\w+)/,
+    /i(?:'m| am)?\s+super\s+(\w+)/,
+  ];
+
+  for (const pattern of currentPatterns) {
+    const match = text.match(pattern);
+    if (match) {
+      const moodWord = match[1];
+      if (moodMap[moodWord]) {
+        currentMood = moodMap[moodWord];
+      }
     }
   }
 
-  // ---------- Environment ----------
+  // ---------------------------------------------------------------------------
+  // DESIRED MOOD DETECTION
+  // ---------------------------------------------------------------------------
+
+  // Case: “but I want to feel ____”
+  const desireSplit = text.split(/\bbut\b/i);
+  if (desireSplit.length > 1) {
+    const afterBut = desireSplit[1];
+    for (const word of Object.keys(moodMap)) {
+      if (afterBut.includes(`feel ${word}`) || afterBut.includes(`be ${word}`)) {
+        desiredMood = moodMap[word];
+      }
+    }
+  }
+
+  // Simple patterns
+  const desiredPatterns = [
+    /want to feel\s+(\w+)/,
+    /want to be\s+(\w+)/,
+    /i'd like to feel\s+(\w+)/,
+    /i would like to feel\s+(\w+)/,
+    /i need to feel\s+(\w+)/,
+    /i need to be\s+(\w+)/,
+  ];
+
+  for (const pattern of desiredPatterns) {
+    const match = text.match(pattern);
+    if (match) {
+      const moodWord = match[1];
+      if (moodMap[moodWord]) {
+        desiredMood = moodMap[moodWord];
+      }
+    }
+  }
+
+  // If desiredMood missing but currentMood exists, invert default
+  if (!desiredMood && currentMood) {
+    desiredMood = "Calm / Relaxed";
+  }
+
+  // ---------------------------------------------------------------------------
+  // ENVIRONMENT DETECTION
+  // ---------------------------------------------------------------------------
   const envMap: Record<string, string> = {
     home: "Home",
+    house: "Home",
     office: "Office",
     gym: "Gym",
     car: "Car",
     bed: "In Bed",
     commute: "Commute",
-    outdoors: "Outdoors",
+    driving: "Car",
     park: "Outdoors",
+    outside: "Outdoors",
+    outdoors: "Outdoors",
     beach: "Beach",
     cafe: "Cafe",
   };
 
   for (const [key, value] of Object.entries(envMap)) {
-    if (text.includes(key)) {
-      environment = value;
-    }
+    if (text.includes(key)) environment = value;
   }
 
-  // ---------- Activity ----------
+  // ---------------------------------------------------------------------------
+  // ACTIVITY DETECTION
+  // ---------------------------------------------------------------------------
   const activityMap: Record<string, string> = {
-    working: "Working",
-    studying: "Studying",
-    exercising: "Workout",
+    walk: "Walking",
+    walking: "Walking",
+    run: "Running",
+    running: "Running",
     workout: "Workout",
+    exercise: "Workout",
+    studying: "Studying",
+    work: "Working",
+    working: "Working",
+    relax: "Relaxing",
     relaxing: "Relaxing",
+    meditate: "Meditating",
     meditating: "Meditating",
+    sleep: "Sleeping",
     sleeping: "Sleeping",
+    drive: "Commuting",
     driving: "Commuting",
-    commute: "Commuting",
   };
 
   for (const [key, value] of Object.entries(activityMap)) {
-    if (text.includes(key)) {
-      activity = value;
-    }
+    if (text.includes(key)) activity = value;
   }
 
-  // ---------- Duration ----------
+  // ---------------------------------------------------------------------------
+  // DURATION DETECTION
+  // ---------------------------------------------------------------------------
   const timeMatch = text.match(/(\d+)\s*(minutes?|mins?|hours?|hrs?)/);
   if (timeMatch) {
     const num = parseInt(timeMatch[1], 10);
@@ -98,17 +196,25 @@ export function interpretJourney(spoken: string) {
     else duration = num;
   }
 
-  // ---------- Final Structured Object ----------
-  const journey = { currentMood, desiredMood, activity, environment, duration };
+  // ---------------------------------------------------------------------------
+  // FINAL FALLBACKS
+  // ---------------------------------------------------------------------------
+  const journey = {
+    currentMood: currentMood ?? "Neutral / Everyday",
+    desiredMood: desiredMood ?? "Calm / Relaxed",
+    activity: activity ?? "Relaxing",
+    environment: environment ?? "Home",
+    duration: duration ?? 20,
+  };
 
-  // 💾 Save structured journey
+  // Save structured journey
   try {
     localStorage.setItem("dw_current_journey", JSON.stringify(journey));
   } catch (err) {
     console.warn("⚠️ Could not save journey:", err);
   }
 
-  console.log("Journey:", journey);
+  console.log("🧭 OUTPUT:", journey);
   console.groupEnd();
 
   return journey;

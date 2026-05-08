@@ -1,304 +1,797 @@
-// 🎶 playlistBuilder_active_v4H_DiscoveryCurve_BridgeBuild_Nov06_2025.ts
-// -----------------------------------------------------------------------------
-// Enhancements:
-// - Adds AI mood-curve bridging (Discovery Injection Block)
-// - Refined 50/50 genre balancing (dynamic equalization if one runs out)
-// - Reduced artist dominance (40% artist / 60% genre diversity)
-// - Improved seasonal filter: scans title, album, and artist for holiday terms
-// - Adds console.table summary of genre ratios for easy debugging
-// -----------------------------------------------------------------------------
-// 🔐 Huber Protocol — LFEO Integration (Harbor Harmony Build III)
-// -----------------------------------------------------------------------------
+// ============================================================================
+// 🌊 DeepWavz — Playlist Builder (20% Fine-Tuning Active)
+// ----------------------------------------------------------------------------
+// PURPOSE:
+//   • Take slot-based pools from Mood Brain
+//   • Select ONE winner per slot using soft 20% rules
+//   • NEVER filter — Mood Brain already filtered
+//   • Returns playlist + slotPools (for Remix later)
+// ============================================================================
 
-export async function buildPlaylist(
-  journey: Record<string, any>,
-  opts: { rejectedTracks?: string[]; remixMode?: boolean } = {}
-) {
-  console.group("DeepWavz Playlist Builder — v4H (DiscoveryCurve · Nov06_2025)");
+export type SlotPool = {
+  slotIndex: number;
+  emotion: string;
+  intensity: "F1" | "F2";
+  candidates: NormalizedTrack[];
+};
 
-  const {
-    currentMood = "Neutral",
-    desiredMood = "Calm",
-    duration = 30,
-    discovery = 50,
-    selectedGenres = [],
-    selectedArtists = [],
-    selectedTracks = [],
-  } = journey;
+export type NormalizedTrack = {
+  id: string;
+  title: string;
+  artist: string;
+  durationMs: number;
 
-  let { rejectedTracks = [], remixMode = false } = opts;
-  if (rejectedTracks.length > 0 && !remixMode) remixMode = true;
+  popularity?: number;
+  rhythmicContinuity?: boolean;
+  energyVolatility?: string;
+  cognitiveLoad?: string;
 
-  // Load local library
-  const res = await fetch("/localMusicLibrary.json", { cache: "no-cache" });
-  const library: any[] = await res.json();
-  console.log("Library loaded:", library.length, "tracks");
+  spotifyUri?: string;
+  source?: "spotify" | "local";
 
-  // 🧮 Normalize energy/valence if stored as 0–100 instead of 0–1
-  let normalizedCount = 0;
-  library.forEach(t => {
-    if (t.energy > 1) {
-      t.energy = t.energy / 100;
-      normalizedCount++;
+  // --- enrichment fields coming from server store ---
+  primaryGenre?: string;
+  arcPhase?: string;
+  movementPulse?: string;
+
+  culturalEnvironment?: string;
+  culturalEnvironmentSecondary?: string;
+
+  artistRing?: number;
+  textureClass?: string;
+};
+
+export type Journey = {
+  discovery: number;
+};
+
+export type PlaylistBuilderResult = {
+  playlist: NormalizedTrack[];
+  slotPools: SlotPool[];
+  meta: { status: "ok"; source: "spotify" };
+};
+
+// ============================================================================
+// 🎯 Winner Selection — 20% Fine-Tuning Rules (REVISION)
+// ============================================================================
+const ENABLE_ARTIST_ROTATION = true;
+
+function chooseWinner(
+  pool: NormalizedTrack[],
+  journey: Journey,
+  isLateStage: boolean,
+  previousTrack: NormalizedTrack | null
+): NormalizedTrack {
+
+  if (pool.length === 1) return pool[0];
+
+  const disc = journey.discovery ?? 50;
+
+// 🔵 NEW — canonical track key (LOCKED)
+const getTrackKey = (t: any): string | null => {
+  if (t.id && typeof t.id === "string") return t.id;
+
+  if (t.spotifyUri && typeof t.spotifyUri === "string") {
+    const parts = t.spotifyUri.split(":");
+    if (parts.length === 3) return parts[2];
+  }
+
+  if (t.trackId && typeof t.trackId === "string") return t.trackId;
+
+  if (t.artist && t.title) return `${t.artist}::${t.title}`;
+
+  return null;
+};
+
+  return pool
+    .map(t => {
+
+      let score = 0;
+
+      // ------------------------------------------------
+      // SESSION FATIGUE (soft penalty, non-blocking)
+      // ------------------------------------------------
+      try {
+        const sessionUsage = JSON.parse(
+          sessionStorage.getItem("dw_session_track_usage") || "{}"
+        );
+
+const trackKey = getTrackKey(t);
+
+        if (trackKey && sessionUsage[trackKey]) {
+          const usageCount = sessionUsage[trackKey];
+          score -= usageCount * 0.15;
+        }
+      } catch (err) {
+        // silent fail
+      }
+
+      // ------------------------------------------------
+      // CROSS-SESSION FATIGUE (light recency penalty)
+      // ------------------------------------------------
+      try {
+        const recentRaw = localStorage.getItem("dw_recent_track_usage") || "{}";
+        const recent = JSON.parse(recentRaw);
+
+        const trackKey =
+          t.id ||
+          t.trackId ||
+          (t.artist && t.title ? `${t.artist}::${t.title}` : null);
+
+        if (trackKey && recent[trackKey]) {
+          const lastUsed = recent[trackKey].lastUsed;
+          const now = Date.now();
+          const deltaMs = now - lastUsed;
+
+          // decay windows (tunable later)
+          if (deltaMs < 30 * 60 * 1000) {
+            score -= 0.25; // very recent
+          } else if (deltaMs < 2 * 60 * 60 * 1000) {
+            score -= 0.15;
+          } else if (deltaMs < 24 * 60 * 60 * 1000) {
+            score -= 0.05;
+          }
+        }
+      } catch (err) {
+        // silent fail
+      }
+
+     // ------------------------------------------------
+// SAVED PLAYLIST COOLDOWN (hard gate via penalty)
+// ------------------------------------------------
+try {
+  const history = JSON.parse(
+    localStorage.getItem("dw_track_history") || "{}"
+  );
+
+  // 🔴 FIX — normalize to Spotify ID when possible
+  const extractSpotifyId = (t: any): string | null => {
+    if (t.id && typeof t.id === "string") return t.id;
+
+    if (t.spotifyUri && typeof t.spotifyUri === "string") {
+      const parts = t.spotifyUri.split(":");
+      return parts.length === 3 ? parts[2] : null;
     }
-    if (t.valence > 1) {
-      t.valence = t.valence / 100;
-      normalizedCount++;
+
+    if (t.trackId && typeof t.trackId === "string") return t.trackId;
+
+    if (t.artist && t.title) return `${t.artist}::${t.title}`;
+
+    return null;
+  };
+
+  const trackKey = extractSpotifyId(t);
+
+  if (trackKey && history[trackKey]) {
+    const lastIndex = history[trackKey].lastUsedPlaylistIndex;
+    const currentIndex = Number(
+      localStorage.getItem("dw_playlist_counter") || 0
+    );
+
+    if (currentIndex - lastIndex < 3) {
+      score -= 100; // hard block for 3 playlists
     }
-  });
-  if (normalizedCount > 0) {
-    console.log(`⚙️ Normalized ${normalizedCount} energy/valence entries (0–100 → 0–1 scale)`);
   }
+} catch (err) {
+  // silent fail
+}
+      // ------------------------------------------------
+      // 0) Artist Ring Preference (NEW)
+      // ------------------------------------------------
+      const ring = t.artistRing ?? 5;
 
-  // Seasonal & dry-dock filtering
-  const dryDock = ["spoken word", "audiobook", "podcast"];
-  const seasonalKeywords = [
-    "christmas",
-    "holiday",
-    "xmas",
-    "sleigh",
-    "noel",
-    "santa",
-    "yuletide",
-    "holly",
-  ];
+      // Discovery → allowed ring
+      let maxRing = 4;
 
-  const isSeasonalAllowed = selectedGenres.some((g) =>
-    ["seasonal", "holiday", "christmas"].includes(g.toLowerCase())
-  );
+      if (disc <= 20) maxRing = 0;
+      else if (disc <= 40) maxRing = 1;
+      else if (disc <= 60) maxRing = 2;
+      else if (disc <= 80) maxRing = 3;
+      else maxRing = 4;
 
-  let pool = library.filter((t) => {
-    const fields = [
-      t.genre || "",
-      t.title || "",
-      t.artist || "",
-      t.album || "",
-    ].join(" ").toLowerCase();
+      const fallbackRing = Math.min(maxRing + 1, 4);
 
-    if (dryDock.some((bad) => fields.includes(bad))) return false;
-    if (!isSeasonalAllowed && seasonalKeywords.some((kw) => fields.includes(kw)))
-      return false;
-    return true;
-  });
+      // Ring eligibility
+      if (ring <= maxRing) {
+        score += 1; // preferred rings
+      }
+      else if (ring === fallbackRing) {
+        score -= 1; // fallback ring (allowed if needed)
+      }
+      else if (ring !== 5) {
+        score -= 100; // outside discovery range
+      }
 
-  if (!isSeasonalAllowed) {
-    const filtered = library.length - pool.length;
-    console.log("Seasonal exclusion active:", filtered, "holiday tracks removed");
-  }
 
-  // UNION FILTER — artist priority, genre balance, and track adds
-  const normalize = (s: string) => s.toLowerCase().trim();
-  let unionMatches: any[] = [];
+      // ------------------------------------------------
+      // 1) Discovery vs popularity
+      // ------------------------------------------------
+      const pop = t.popularity ?? 50;
 
-  if (selectedArtists.length > 0) {
-    const matches = pool.filter((t) =>
-      selectedArtists.some((a) => normalize(t.artist).includes(normalize(a)))
-    );
-    unionMatches = unionMatches.concat(matches);
-  }
+      if (disc <= 30) score += pop * 0.02;
+      else if (disc >= 70) score += (100 - pop) * 0.02;
 
-  if (selectedGenres.length > 0) {
-    const matches = pool.filter((t) =>
-      selectedGenres.some((g) =>
-        normalize(t.genre || "").includes(normalize(g))
-      )
-    );
-    unionMatches = unionMatches.concat(matches);
-  }
 
-  if (selectedTracks.length > 0) {
-    const matches = pool.filter((t) =>
-      selectedTracks.some((st) =>
-        normalize(t.title).includes(normalize(st))
-      )
-    );
-    unionMatches = unionMatches.concat(matches);
-  }
+      // ------------------------------------------------
+      // 2) Rhythmic continuity
+      // ------------------------------------------------
+      if (t.rhythmicContinuity) score += 1;
 
-  if (
-    selectedTracks.length === 0 &&
-    selectedArtists.length === 0 &&
-    selectedGenres.length === 0
-  ) {
-    unionMatches = [...pool];
-    console.log("No selections, using full pool:", unionMatches.length);
-  }
+      if (previousTrack?.rhythmicContinuity && t.rhythmicContinuity)
+        score += 0.5;
 
-  // Deduplicate
-  const deduped = Array.from(
-    new Map(
-      unionMatches.map((t) => [
-        normalize(t.title) + "-" + normalize(t.artist),
-        t,
-      ])
-    ).values()
-  );
-  console.log("Union pool:", deduped.length, "unique tracks");
 
-  // Exclude rejected
-  let usable = deduped;
-  if (rejectedTracks.length > 0) {
-    usable = deduped.filter((t) => {
-      const id = normalize(t.title + "-" + t.artist);
-      return !rejectedTracks.some(
-        (r) => id.includes(normalize(r)) || normalize(r).includes(id)
-      );
-    });
-    console.log("Excluded rejected:", deduped.length - usable.length);
-  }
+      // ------------------------------------------------
+      // 3) Energy volatility shaping
+      // ------------------------------------------------
+      const vol = t.energyVolatility ?? "stable";
 
-  // Mood scoring
-  function valenceForMood(mood: string) {
-    const map: Record<string, number> = {
-      Neutral: 0.5,
-      Calm: 0.35,
-      Relaxed: 0.4,
-      Sad: 0.2,
-      Excited: 0.8,
-      Inspired: 0.75,
-      Angry: 0.15,
-      Focused: 0.6,
-      Motivated: 0.7,
-      Peaceful: 0.45,
-      Tired: 0.3,
-      Grateful: 0.55,
-      Romantic: 0.65,
-      Nostalgic: 0.45,
-      Creative: 0.7,
-      Confident: 0.8,
-    };
-    return map[mood] ?? 0.5;
-  }
+      if (!isLateStage) {
+        if (vol === "explosive") score -= 3;
+        if (vol === "moderate") score -= 1;
+      } else {
+        if (vol === "explosive") score += 1;
+      }
 
-  const endValence = valenceForMood(desiredMood);
-  const scored = usable.map((t) => {
-    const v = typeof t.valence === "number" ? t.valence : 0.5;
-    const e = typeof t.energy === "number" ? t.energy : 0.5;
-    const valenceScore = 1 - Math.abs(v - endValence);
-    const energyScore = 1 - Math.abs(e - endValence);
-    return { ...t, score: (valenceScore * 0.6 + energyScore * 0.4) * 100 };
-  });
 
-  // ---------------------------------------------------------------------------
-  // 🌊 Discovery Injection Block — Mood Curve Bridging
-  // ---------------------------------------------------------------------------
+      // ------------------------------------------------
+      // 4) Cognitive load shaping
+      // ------------------------------------------------
+      if (t.cognitiveLoad === "low") score += 0.5;
 
-  const startValence = valenceForMood(currentMood);
-  const endValenceTarget = valenceForMood(desiredMood);
 
-  const discoveryRatio = Math.min(Math.max(discovery, 0), 100) / 100;
-  const moodCurve = [];
-  const steps = Math.max(5, Math.min(15, Math.floor(duration / 5)));
-  for (let i = 0; i < steps; i++) {
-    const t = i / (steps - 1);
-    const valencePoint = startValence + (endValenceTarget - startValence) * t;
-    const fuzz = (Math.random() - 0.5) * 0.1 * discoveryRatio;
-    moodCurve.push(Math.min(1, Math.max(0, valencePoint + fuzz)));
-  }
+      // ------------------------------------------------
+      // 5) Cultural Environment Matching
+      // ------------------------------------------------
 
-  let discoveryPool: any[] = [];
-  if (discoveryRatio > 0.05) {
-    console.log(`🪄 Discovery active (${Math.round(discoveryRatio * 100)}%)`);
-    for (const valenceTarget of moodCurve) {
-      const nearMatch = usable
-        .map((t) => {
-          const v = typeof t.valence === "number" ? t.valence : 0.5;
-          const e = typeof t.energy === "number" ? t.energy : 0.5;
-          const score = 1 - Math.abs(v - valenceTarget);
-          return { ...t, curveScore: score };
-        })
-        .sort((a, b) => b.curveScore - a.curveScore)
-        .slice(0, Math.ceil(5 * discoveryRatio));
-      discoveryPool.push(...nearMatch);
-    }
-    const seen = new Set();
-    discoveryPool = discoveryPool.filter((t) => {
-      const key = `${t.title}-${t.artist}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-    console.log("🌀 Discovery pool injected:", discoveryPool.length, "tracks");
-  } else {
-    console.log("🚫 Discovery disabled (ratio too low)");
-  }
+      const env = journey.environment?.toLowerCase() ?? "";
 
-  const mergeRatio = 0.3 + 0.4 * discoveryRatio;
-  const replaceCount = Math.floor(scored.length * mergeRatio);
-  const injection = discoveryPool.slice(0, replaceCount);
-  const remaining = scored.filter(
-    (t) => !injection.some((i) => i.title === t.title && i.artist === t.artist)
-  );
-  const mergedScored = [...injection, ...remaining].slice(0, scored.length);
-  console.log(
-    `🧩 Discovery merged: ${injection.length}/${scored.length} (${Math.round(
-      mergeRatio * 100
-    )}% replacement)`
-  );
+      if (t.culturalEnvironment && env.includes(t.culturalEnvironment))
+        score += 1.0;
 
-  const effectivePool = remixMode
-    ? mergedScored
-    : mergedScored.sort((a, b) => b.score - a.score);
+      if (t.culturalEnvironmentSecondary && env.includes(t.culturalEnvironmentSecondary))
+        score += 0.5;
 
-  const targetCount = Math.min(9 + Math.floor((duration / 30) * 3), 30);
-  const perGenre = selectedGenres.length
-    ? Math.floor(targetCount / selectedGenres.length)
-    : targetCount;
+// ------------------------------------------------
+// 🔵 5.5) Transition Guard (NEW)
+// ------------------------------------------------
+if (previousTrack) {
+  const prevEnergy = previousTrack.energy ?? 0.5;
+  const currEnergy = t.energy ?? 0.5;
 
-  let finalPlaylist: any[] = [];
+  const energyDiff = Math.abs(currEnergy - prevEnergy);
 
-  for (const g of selectedGenres) {
-    const gPool = effectivePool.filter((t) =>
-      normalize(t.genre).includes(normalize(g))
-    );
-    const aPool = selectedArtists.length
-      ? gPool.filter((t) =>
-          selectedArtists.some((a) => normalize(t.artist) === normalize(a))
-        )
-      : [];
+  if (energyDiff > 0.25) score -= 2;
+  if (energyDiff > 0.4) score -= 4;
 
-    const artistCap = Math.ceil(perGenre * 0.4);
-    const artistSlice = aPool.slice(0, artistCap);
-    const fillerSlice = gPool
-      .filter((t) => !artistSlice.includes(t))
-      .slice(0, perGenre - artistSlice.length);
-
-    finalPlaylist.push(...artistSlice, ...fillerSlice);
-  }
-
-  if (finalPlaylist.length < targetCount) {
-    const remaining = effectivePool.filter((t) => !finalPlaylist.includes(t));
-    finalPlaylist = finalPlaylist.concat(
-      remaining.slice(0, targetCount - finalPlaylist.length)
-    );
-  }
-
-    const genreSummary: Record<string, number> = {};
-  for (const t of finalPlaylist) {
-    const g = t.genre || "Unknown";
-    genreSummary[g] = (genreSummary[g] || 0) + 1;
-  }
-
-  console.table(
-    Object.entries(genreSummary).map(([g, n]) => ({
-      Genre: g,
-      Tracks: n,
-      Percent: ((n / finalPlaylist.length) * 100).toFixed(1) + "%",
-    }))
-  );
-
-  console.log(
-    "✅ Built playlist:",
-    finalPlaylist.length,
-    "tracks (target ~" + targetCount + ")"
-  );
-  console.groupEnd();
-  return finalPlaylist;
+  if (energyDiff < 0.15) score += 0.5;
 }
 
-// -----------------------------------------------------------------------------
-// 🔏 Huber Protocol Footer Verification
-// File Integrity: ArtistPriority + TargetBalance + DiscoveryCurve integrated
-// Compatibility: PlaylistReview_v3_9K · MusicLibrary_v12C
-// Tag: v4H_DiscoveryCurve_BridgeBuild_Nov06_2025 (Harbor Harmony Build III)
-// -----------------------------------------------------------------------------
+
+      // ------------------------------------------------
+      // 6) Movement Pulse Smoothing
+      // ------------------------------------------------
+
+      if (previousTrack?.movementPulse && t.movementPulse) {
+
+        if (previousTrack.movementPulse === t.movementPulse)
+          score += 0.6;
+
+        else
+          score -= 0.2;
+      }
+
+
+        // ------------------------------------------------
+      // 7) Arc Phase Transition Smoothing
+      // ------------------------------------------------
+
+      const arcOrder = ["early","rise","lift","peak","late","landing","universal"];
+
+      if (previousTrack?.arcPhase && t.arcPhase) {
+
+        const prevIndex = arcOrder.indexOf(previousTrack.arcPhase);
+        const curIndex = arcOrder.indexOf(t.arcPhase);
+
+        const diff = Math.abs(prevIndex - curIndex);
+
+        if (diff === 0) score += 0.5;
+        else if (diff === 1) score += 0.3;
+        else if (diff >= 3) score -= 0.5;
+      }
+
+
+      // ------------------------------------------------
+      // 8) Genre adjacency smoothing
+      // ------------------------------------------------
+
+      if (previousTrack?.primaryGenre && t.primaryGenre) {
+
+        if (previousTrack.primaryGenre === t.primaryGenre)
+          score += 0.5;
+
+        else
+          score -= 0.2;
+      }
+
+
+      // ------------------------------------------------
+      // 9) Texture smoothing (NEW)
+      // ------------------------------------------------
+
+      if (previousTrack?.textureClass && t.textureClass) {
+
+        if (previousTrack.textureClass === t.textureClass)
+          score += 0.4;
+
+        else
+          score -= 0.15;
+      }
+
+
+      // ------------------------------------------------
+      // 10) Artist rotation
+      // ------------------------------------------------
+
+      if (ENABLE_ARTIST_ROTATION && previousTrack?.artist === t.artist)
+        score -= 2;
+
+// ------------------------------------------------
+// 11) Cross-playlist artist rotation (NEW)
+// ------------------------------------------------
+
+try {
+  const artistHistory = JSON.parse(
+    localStorage.getItem("dw_artist_history") || "{}"
+  );
+
+  const artistKey = t.dw_artistKey || t.artist?.toLowerCase();
+  const lastUsed = artistHistory[artistKey]?.lastUsed;
+
+  if (lastUsed) {
+    const elapsed = Date.now() - lastUsed;
+
+    // ~ recent playlists window (tune later)
+    const RECENT_WINDOW_MS = 1000 * 60 * 60 * 2;
+
+    if (elapsed < RECENT_WINDOW_MS) {
+      score -= 100; // hard block (skip 2 playlists)
+    }
+  }
+} catch (err) {
+  // silent fail (non-breaking)
+}
+
+      return { track: t, score };
+
+    })
+    // ------------------------------------------------
+    // 🎯 CONFIDENCE GATE (NEW)
+    // ------------------------------------------------
+    .filter(x => x.score > -50)
+    .sort((a,b)=>b.score-a.score)
+    .slice(0, 5) // 🎯 top-N candidates
+    .reduce((acc, cur) => {
+      const safeScore = Math.max(cur.score, 0.001); // avoid zero weight
+      acc.total += safeScore;
+      acc.items.push({ ...cur, score: safeScore });
+      return acc;
+    }, { total: 0, items: [] as { track: NormalizedTrack; score: number }[] })
+    .items
+    .reduce((selected, cur, i, arr) => {
+      if (selected) return selected;
+
+      const total = arr.reduce((sum, x) => sum + x.score, 0);
+      const r = Math.random() * total;
+
+      let cumulative = 0;
+      for (let item of arr) {
+        cumulative += item.score;
+        if (r <= cumulative) {
+          return item;
+        }
+      }
+
+      return arr[0]; // fallback safety
+    }, null as { track: NormalizedTrack; score: number } | null)
+    ?.track;
+}
+// ============================================================================
+// 🧭 NEW — ORCHESTRATOR (Feb 21 store-shopping wiring)
+// ============================================================================
+import { resolveJourneyFrame } from "@/Foundations/journeyFrameResolver";
+import { buildMoodJourneyBuckets } from "@/Foundations/brainMoodPlaylist";
+import frontEndStore from "@/data/bayside_frontend_store.json";
+import { getSpotifyCandidates } from "@/Foundations/playlistBuilder_spotify_HarborEngine";
+
+export async function buildPlaylist(journey) {
+  try {
+    console.log("🟨 [ORCHESTRATOR] ENTRY — journey:", journey);
+
+    // ------------------------------------------------------------
+    // 0) HYBRID ENGINE TRIGGER (critical step)
+    // ------------------------------------------------------------
+    // This does NOT return tracks in hybrid mode.
+    // It simply triggers backend → Spotify → enrichment → JSON update.
+    // We ALWAYS run this before loading the store.
+    try {
+      console.log("🟧 [ORCHESTRATOR] Triggering Engine (hybrid mode)...");
+      await getSpotifyCandidates(
+        { limit: 150, market: journey.market || "US" }, // lightweight trigger
+        journey
+      );
+      console.log("🟧 [ORCHESTRATOR] Engine trigger complete.");
+    } catch (engineErr) {
+      console.error("❌ [ORCHESTRATOR] Engine trigger failed:", engineErr);
+    }
+
+    // ------------------------------------------------------------
+    // 1) Resolve JourneyFrame
+    // ------------------------------------------------------------
+    const frame = resolveJourneyFrame(journey);
+    console.log("🟨 [ORCHESTRATOR] journeyFrame:", frame);
+
+    // ------------------------------------------------------------
+    // 2) Load full front-end JSON store (ALL tracks)
+    // ------------------------------------------------------------
+    let allTracks = [];
+    if (Array.isArray(frontEndStore)) allTracks = frontEndStore;
+    else if (Array.isArray(frontEndStore.tracks)) allTracks = frontEndStore.tracks;
+
+    console.log("🟨 [ORCHESTRATOR] Loaded front-end store size:", allTracks.length);
+
+    // ------------------------------------------------------------
+    // 3) Mood Brain buckets (80% logic)
+    // ------------------------------------------------------------
+    console.log("🟨 [ORCHESTRATOR] Calling Mood Brain...");
+    const slotPools = buildMoodJourneyBuckets(allTracks, frame, journey);
+    console.log("🟨 [ORCHESTRATOR] slotPools returned:", slotPools?.length);
+
+    // ------------------------------------------------------------
+    // 4) Playlist Builder (20% logic)
+    // ------------------------------------------------------------
+    console.log("🟨 [ORCHESTRATOR] Calling 20% Builder...");
+    const result = buildPlaylistFromMoodBrain(slotPools, journey);
+
+    console.log("🟨 [ORCHESTRATOR] Playlist size:", result.playlist.length);
+
+    return {
+      playlist: result.playlist,
+      slotPools: result.slotPools,
+      meta: result.meta,
+    };
+
+  } catch (err) {
+    console.error("❌ [ORCHESTRATOR] FAILED", err);
+    return {
+      playlist: [],
+      slotPools: [],
+      meta: { status: "error", source: "frontend" },
+    };
+  }
+}
+
+
+// ============================================================================
+// 🌊 Public API — Build Playlist From Mood Brain Output
+// ============================================================================
+
+export function buildPlaylistFromMoodBrain(
+  slotPools: SlotPool[],
+  journey: Journey
+): PlaylistBuilderResult {
+
+  console.log("🟦 [BUILDER] ENTRY — journey:", journey);
+
+  console.log(
+    "🟦 [BUILDER] slotPools summary:",
+    Array.isArray(slotPools)
+      ? slotPools.map(s => ({
+          slotIndex: s.slotIndex,
+          emotion: s.emotion,
+          intensity: s.intensity,
+          candidateCount: s.candidates?.length ?? 0
+        }))
+      : "❌ NOT AN ARRAY"
+  );
+
+  // Load front-end library size
+  let lib = [];
+  if (Array.isArray(frontEndStore)) lib = frontEndStore;
+  else if (Array.isArray(frontEndStore.tracks)) lib = frontEndStore.tracks;
+
+  console.log("🟦 [BUILDER] front-end library size:", lib.length);
+
+  // If slotPools missing → playlist will be empty
+  if (!Array.isArray(slotPools) || slotPools.length === 0) {
+    console.log("🟥 [BUILDER] slotPools EMPTY → returning empty playlist");
+    return { playlist: [], slotPools: [], meta: { status: "ok", source: "spotify" } };
+  }
+
+  const playlist: NormalizedTrack[] = [];
+  const usedIds = new Set<string>();
+  const usedArtists = new Set<string>();   // ✅ NEW: prevent duplicate artists across playlist
+  const lastThree = Math.max(0, slotPools.length - 3);
+
+  let previousTrack: NormalizedTrack | null = null;
+
+  for (const slot of slotPools) {
+    const pool = Array.isArray(slot.candidates) ? slot.candidates : [];
+    console.log(`🟪 [BUILDER] Slot ${slot.slotIndex} pool size:`, pool.length);
+
+    if (pool.length === 0) {
+      console.log(`🟥 [BUILDER] Slot ${slot.slotIndex} has NO candidates.`);
+      continue;
+    }
+
+    const isLateStage = slot.slotIndex >= lastThree;
+
+    const filteredPool = pool.filter(t => {
+      const rid =
+        t.id ||
+        t.trackId ||
+        (t.artist && t.title ? `${t.artist}::${t.title}` : null);
+
+      const pop = t.popularity ?? 50;
+
+      return (
+        rid &&
+        !usedIds.has(rid) &&
+        !usedArtists.has(t.artist) &&
+        pop >= 30
+      );
+    });
+
+    if (!filteredPool.length) {
+      console.log(
+        `⚠️ [BUILDER] Slot ${slot.slotIndex}: NO UNUSED TRACKS AVAILABLE — applying fallback`
+      );
+
+      // 🟡 Fallback 1 — allow previously used tracks (keep artist uniqueness)
+      const fallbackPool = pool.filter(t => {
+        const rid =
+          t.id ||
+          t.trackId ||
+          (t.artist && t.title ? `${t.artist}::${t.title}` : null);
+
+        const pop = t.popularity ?? 50;
+
+        return (
+          rid &&
+          !usedArtists.has(t.artist) &&
+          pop >= 30
+        );
+      });
+
+      if (!fallbackPool.length) {
+        console.log(
+          `🔴 [BUILDER] Slot ${slot.slotIndex}: FALLBACK FAILED — using full pool`
+        );
+      } else {
+        console.log(
+          `🟡 [BUILDER] Slot ${slot.slotIndex}: USING FALLBACK POOL`
+        );
+      }
+
+      // 🔴 override filteredPool safely
+      filteredPool.splice(0, filteredPool.length, ...(fallbackPool.length ? fallbackPool : pool));
+    }
+
+    // 🔵 NEW — Environment-aware pool selection (SAFE)
+    let poolToUse = filteredPool;
+
+    const env = journey.environment?.toLowerCase() ?? "";
+
+    const envMatches = filteredPool.filter(t => {
+      const primary = t.culturalEnvironment?.toLowerCase() ?? "";
+      const secondary = t.culturalEnvironmentSecondary?.toLowerCase() ?? "";
+      return (
+        (primary && env.includes(primary)) ||
+        (secondary && env.includes(secondary))
+      );
+    });
+
+    const MIN_ENV_POOL_SIZE = 3;
+
+    if (envMatches.length >= MIN_ENV_POOL_SIZE) {
+      poolToUse = envMatches;
+    }
+
+    const winner = chooseWinner(poolToUse, journey, isLateStage, previousTrack);
+
+    if (!winner) {
+      console.log(`🟥 [BUILDER] Slot ${slot.slotIndex} winner=null (unexpected).`);
+      continue;
+    }
+
+    const identifier =
+      winner.id ||
+      winner.trackId ||
+      (winner.artist && winner.title ? `${winner.artist}::${winner.title}` : null);
+
+    if (identifier) usedIds.add(identifier);
+    usedArtists.add(winner.artist);
+
+    try {
+      const key = identifier;
+
+      if (key) {
+        const usage = JSON.parse(
+          sessionStorage.getItem("dw_session_track_usage") || "{}"
+        );
+
+        usage[key] = (usage[key] || 0) + 1;
+
+        sessionStorage.setItem(
+          "dw_session_track_usage",
+          JSON.stringify(usage)
+        );
+      }
+    } catch (err) {}
+
+    console.log(
+      `✅ [BUILDER] Slot ${slot.slotIndex} WINNER:`,
+      winner.title,
+      " (id:", identifier, ")"
+    );
+
+    playlist.push(winner);
+    previousTrack = winner;
+  }
+
+  console.log("🟦 [BUILDER] Final playlist length:", playlist.length);
+
+  // 🔴 INSERT — TRACK HISTORY WRITE
+  try {
+    const history = JSON.parse(
+      localStorage.getItem("dw_track_history") || "{}"
+    );
+
+    let currentIndex = Number(
+      localStorage.getItem("dw_playlist_counter") || 0
+    );
+
+    currentIndex += 1;
+    localStorage.setItem("dw_playlist_counter", String(currentIndex));
+
+    for (const track of playlist) {
+      const trackKey =
+        track.id ||
+        track.trackId ||
+        (track.artist && track.title
+          ? `${track.artist}::${track.title}`
+          : null);
+
+      if (!trackKey) continue;
+
+      history[trackKey] = {
+        lastUsedPlaylistIndex: currentIndex
+      };
+    }
+
+    localStorage.setItem("dw_track_history", JSON.stringify(history));
+
+  } catch (err) {
+    console.warn("⚠️ Track history write failed", err);
+  }
+
+  console.log("TRACK HISTORY", localStorage.getItem("dw_track_history"));
+  console.log("ARTIST HISTORY", localStorage.getItem("dw_artist_history"));
+  console.log("PLAYLIST COUNTER", localStorage.getItem("dw_playlist_counter"));
+  console.log("🟦 [BUILDER] Used IDs:", Array.from(usedIds));
+
+// ------------------------------------------------
+// 🌊 FINAL MICRO-SEQUENCING PASS (SAFE)
+// ------------------------------------------------
+
+function transitionScore(
+  a: NormalizedTrack,
+  b: NormalizedTrack
+): number {
+  let score = 0;
+
+  // ------------------------------------------------
+  // Texture continuity
+  // ------------------------------------------------
+  if (a.textureClass && b.textureClass) {
+    if (a.textureClass === b.textureClass) score += 1;
+    else score -= 0.5;
+  }
+
+  // ------------------------------------------------
+  // Movement pulse continuity
+  // ------------------------------------------------
+  if (a.movementPulse && b.movementPulse) {
+    if (a.movementPulse === b.movementPulse) score += 0.8;
+    else score -= 0.3;
+  }
+
+  // ------------------------------------------------
+  // Arc phase continuity
+  // ------------------------------------------------
+  const arcOrder = [
+    "early",
+    "rise",
+    "lift",
+    "peak",
+    "late",
+    "landing",
+    "universal"
+  ];
+
+  if (a.arcPhase && b.arcPhase) {
+    const ai = arcOrder.indexOf(a.arcPhase);
+    const bi = arcOrder.indexOf(b.arcPhase);
+
+    const diff = Math.abs(ai - bi);
+
+    if (diff === 0) score += 0.7;
+    else if (diff === 1) score += 0.4;
+    else if (diff >= 3) score -= 1.2;
+  }
+
+  // ------------------------------------------------
+  // Genre continuity
+  // ------------------------------------------------
+  if (a.primaryGenre && b.primaryGenre) {
+    if (a.primaryGenre === b.primaryGenre) score += 0.5;
+    else score -= 0.2;
+  }
+
+  // ------------------------------------------------
+  // Energy smoothing
+  // ------------------------------------------------
+  const ea = a.energy ?? 0.5;
+  const eb = b.energy ?? 0.5;
+
+  const energyDiff = Math.abs(ea - eb);
+
+  if (energyDiff < 0.12) score += 1;
+  else if (energyDiff > 0.30) score -= 1.5;
+
+  return score;
+}
+
+// ------------------------------------------------
+// LOCAL SWAP OPTIMIZER
+// ------------------------------------------------
+
+for (let i = 0; i < playlist.length - 2; i++) {
+
+  const a = playlist[i];
+  const b = playlist[i + 1];
+  const c = playlist[i + 2];
+
+  const currentScore =
+    transitionScore(a, b) +
+    transitionScore(b, c);
+
+  const swappedScore =
+    transitionScore(a, c) +
+    transitionScore(c, b);
+
+  // 🔵 only swap if clearly better
+  if (swappedScore > currentScore + 1.0) {
+
+    console.log(
+      "🌊 MICRO-SEQUENCER SWAP:",
+      b.title,
+      "<->",
+      c.title
+    );
+
+    playlist[i + 1] = c;
+    playlist[i + 2] = b;
+  }
+}
+
+
+
+
+  return {
+    playlist,
+    slotPools,
+    meta: { status: "ok", source: "spotify" }
+  };
+}
+

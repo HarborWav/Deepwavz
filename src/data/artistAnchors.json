@@ -1,0 +1,23 @@
+{
+  "spotify:artist:4gzpq5DPGxSnKTe4SA8HAU": {
+    "name": "Coldplay",
+    "primaryState": "Imagine Island",
+    "intensityBias": 0,
+    "volatility": 0.6,
+    "confidence": 0.6
+  },
+  "spotify:artist:4LEiUm1SRbFMgfqnQTwUbQ": {
+    "name": "Bon Iver",
+    "primaryState": "Echoes of Blue",
+    "intensityBias": -1,
+    "volatility": 0.6,
+    "confidence": 0.85
+  },
+  "spotify:artist:0LyfQWJT6nXafLPZqxe9Of": {
+    "name": "Various Ambient / Enya-like (placeholder example)",
+    "primaryState": "Still Waters",
+    "intensityBias": -1,
+    "volatility": 0.15,
+    "confidence": 0.9
+  }
+}
