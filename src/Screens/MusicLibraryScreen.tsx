@@ -39,10 +39,18 @@ import { buildPlaylist_local_HarborEngine }
    textureClass?: string;
    popularity?: number;
    durationMs?: number;
-   spotifyUri?: string;
+     spotifyUri?: string;
+   originalArtistRing?: number;
  };
 
-type SortMode = "genre" | "decade" | "mostPlayed" | "topRated" | "ring" | "dryDocked";
+type SortMode =
+  | "genre"
+  | "decade"
+  | "mostPlayed"
+  | "topRated"
+  | "ring"
+  | "emotion"
+  | "dryDocked";
 
  const STORAGE_KEY = "dw_library_userSelections";
  const HANDOFF_KEY = "dw_current_selection";
@@ -150,6 +158,13 @@ export default function MusicLibraryScreen() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [loading, setLoading] = useState(true);
   const [includeSeasonal, setIncludeSeasonal] = useState(false);
+
+  // 🔒 Hard Overrides — UI state only for now
+  const [childrenOnly, setChildrenOnly] = useState(false);
+  const [cleanOnly, setCleanOnly] = useState(false);
+  const [instrumentalMode, setInstrumentalMode] = useState<
+    "allowed" | "only" | "exclude"
+  >("allowed");
 
  const [sel, setSel] = useState<{
   genres: string[];
@@ -310,11 +325,14 @@ useEffect(() => {
   })();
 }, []);
 const seasonalFiltered = useMemo(() => {
+  let filtered = tracks;
+
+  // ✅ Seasonal Only
   if (includeSeasonal) {
-    // ✅ Show all explicitly holiday / seasonal content
-    return tracks.filter((t) => {
+    filtered = filtered.filter((t) => {
       const g = resolveGenre(t);
       const text = `${g || ""} ${t.title || ""} ${t.album || ""}`.toLowerCase();
+
       return (
         SEASONAL_HIDDEN.some((kw) => text.includes(kw)) ||
         g.toLowerCase().includes("seasonal") ||
@@ -322,16 +340,55 @@ const seasonalFiltered = useMemo(() => {
         g.toLowerCase().includes("christmas")
       );
     });
+  } else {
+    // Default → hide seasonal/spoken content
+    filtered = filtered.filter((t) => {
+      const g = resolveGenre(t);
+      const text = `${g || ""} ${t.title || ""} ${t.album || ""}`.toLowerCase();
+
+      return !SEASONAL_HIDDEN.some((kw) => text.includes(kw));
+    });
   }
 
-  // Default → hide seasonal/spoken content
-  return tracks.filter((t) => {
-    const g = resolveGenre(t);
-    const text = `${g || ""} ${t.title || ""} ${t.album || ""}`.toLowerCase();
-    return !SEASONAL_HIDDEN.some((kw) => text.includes(kw));
-  });
-}, [tracks, includeSeasonal]);
+    // 👶 Children's Only
+  if (childrenOnly) {
+    filtered = filtered.filter(
+      (t) => (t as any).childrenContent === true
+    );
+  }
 
+  // 🧼 Clean Only
+  if (cleanOnly) {
+filtered = filtered.filter(
+  (t) => (t as any).kidsSafe === true
+);
+  }
+
+  // 🎼 Instrumental filters
+  if (instrumentalMode === "only") {
+    filtered = filtered.filter(
+      (t) =>
+        String((t as any).textureClass || "").toLowerCase() === "ambient" ||
+        String((t as any).textureClass || "").toLowerCase() === "instrumental"
+    );
+  }
+
+  if (instrumentalMode === "exclude") {
+    filtered = filtered.filter(
+      (t) =>
+        String((t as any).textureClass || "").toLowerCase() !== "ambient" &&
+        String((t as any).textureClass || "").toLowerCase() !== "instrumental"
+    );
+  }
+
+  return filtered;
+}, [
+  tracks,
+  includeSeasonal,
+  childrenOnly,
+  cleanOnly,
+  instrumentalMode,
+]);
 const allGenres = useMemo(() => {
   const s = new Set<string>();
   seasonalFiltered.forEach((t) => s.add(resolveGenre(t) || "Other"));
@@ -562,11 +619,10 @@ function toggleSel(type: keyof typeof sel, val: string) {
 }
 
 function clearAll() {
-  const cleared = { genres: [], artists: [], decades: [], tracks: [] };
+  const cleared = { genres: [], artists: [], decades: [], tracks: [], emotions: [] };
   setSel(cleared);
   persistSelections(cleared);
 }
-
 function selectAllGenres() {
   const next = { ...sel, genres: allGenres };
   setSel(next);
@@ -822,7 +878,7 @@ function handleArtistClick(
      }, 1000);
    }
 
-  // ─────────────────────────────────────────────────────────────────────────────
+ // ─────────────────────────────────────────────────────────────────────────────
 // Navigation actions
 // ─────────────────────────────────────────────────────────────────────────────
 const handleReturn = async () => {
@@ -838,9 +894,17 @@ const handleReturn = async () => {
       selectedTracks: sel.tracks,
       dryDockArtists: Array.from(artistDryDocked),
       dryDockTracks: Array.from(dryDocked),
+
+      // 🔒 Hard Overrides — carried on journey, enforced later by Mood Brain
+      contentOverrides: {
+        seasonalOnly: includeSeasonal,
+        childrenOnly,
+        cleanOnly,
+        instrumentalMode,
+      },
+
       tracks, // 🔵 pass live tracks (with artistRing overrides)
     };
-
     // 🌊 Build playlist using HarborEngine
     const p = await buildPlaylist_local_HarborEngine(journey);
 
@@ -890,11 +954,21 @@ const handleBuildToPlaylist = async () => {
     selectedTracks: sel.tracks,
     dryDockArtists: dockedArtists,
     dryDockTracks: dockedTracks,
-    tracks, // 🔵 pass live tracks (with artistRing overrides)
+
+    // 🔒 Hard Overrides — carried on journey, enforced later by Mood Brain
+    contentOverrides: {
+      seasonalOnly: includeSeasonal,
+      childrenOnly,
+      cleanOnly,
+      instrumentalMode,
+    },
+
+       tracks, // 🔵 pass live tracks (with artistRing overrides)
   };
 
-  let playlist: Track[] = [];
+  console.log("🔒 CONTENT OVERRIDES", journey.contentOverrides);
 
+  let playlist: Track[] = [];
   // Manual track selection mode (chips)
   if (sel.tracks.length > 0) {
     const selected = visibleTracks.filter((t) =>
@@ -903,8 +977,13 @@ const handleBuildToPlaylist = async () => {
     playlist = selected;
   } else {
     // 🆕 Build playlist with dry-dock-aware journey
-    const p = await buildPlaylist(journey);
-    playlist = p || [];
+ const p: any = await buildPlaylist_local_HarborEngine(journey);
+
+playlist = Array.isArray(p)
+  ? p
+  : Array.isArray(p?.playlist)
+  ? p.playlist
+  : [];
   }
 
   // 🆕 Final safety filter (same logic used on Journey → PlaylistReview)
@@ -957,83 +1036,127 @@ return (
         </div>
       </div>
 
-      {/* Sort bar & utilities */}
-      <div className="flex flex-wrap items-center justify-between mb-4 gap-2">
-        <p className="text-[11px] sm:text-xs text-cyan-300">
-          🎧 Showing {visibleTracks.length} of {tracks.length} tracks{" "}
-          {!includeSeasonal && "• seasonal/holiday content hidden"}
-        </p>
+    {/* Sort bar & utilities */}
+<div className="flex flex-wrap items-center justify-between mb-4 gap-2">
+  <p className="text-[11px] sm:text-xs text-cyan-300">
+    🎧 Showing {visibleTracks.length} of {tracks.length} tracks{" "}
+    {!includeSeasonal && "• seasonal/holiday content hidden"}
+  </p>
 
-        <div className="w-full overflow-x-auto scrollbar-thin scrollbar-thumb-white/20">
-          <div className="flex gap-2 min-w-max items-center">
-            {(
-              [
-                ["ring", "Artist Rings"],
-                ["genre", "Genre"],
-                ["emotion", "Emotion"],
-                ["decade", "Decade"],
-                ["dryDocked", "⚓ Dry Docked"],
-              ] as [SortMode, string][]
-            ).map(([val, label]) => (
-              <button
-                key={val}
-                onClick={() => {
-                  setMode(val);
+  <div className="w-full overflow-x-auto scrollbar-thin scrollbar-thumb-white/20">
+    <div className="flex gap-2 min-w-max items-center">
+      {(
+        [
+          ["ring", "Artist Rings"],
+          ["genre", "Genre"],
+          ["emotion", "State"],
+          ["dryDocked", "⚓ Dry Docked"],
+        ] as [SortMode, string][]
+      ).map(([val, label]) => (
+        <button
+          key={val}
+          onClick={() => {
+            setMode(val);
 
-                  if (val === "emotion") {
-                    setActiveContextSelector((prev) =>
-                      prev === "emotion" ? null : "emotion"
-                    );
-                  }
+            if (val === "emotion") {
+              setActiveContextSelector((prev) =>
+                prev === "emotion" ? null : "emotion"
+              );
+            }
 
-                  if (val === "genre") {
-                    setActiveContextSelector((prev) =>
-                      prev === "genre" ? null : "genre"
-                    );
-                  }
+            if (val === "genre") {
+              setActiveContextSelector((prev) =>
+                prev === "genre" ? null : "genre"
+              );
+            }
 
-                  if (val === "decade") {
-                    setActiveContextSelector((prev) =>
-                      prev === "decade" ? null : "decade"
-                    );
-                  }
-                }}
-                className={`px-3 py-1.5 text-[11px] sm:text-xs rounded-full border transition ${
-                  mode === val
-                    ? "bg-cyan-700/40 border-cyan-400 text-cyan-200"
-                    : "bg-white/5 border-white/10 hover:bg-white/10"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            if (val === "decade") {
+              setActiveContextSelector((prev) =>
+                prev === "decade" ? null : "decade"
+              );
+            }
+          }}
+          className={`px-3 py-1.5 text-[11px] sm:text-xs rounded-full border transition ${
+            mode === val
+              ? "bg-cyan-700/40 border-cyan-400 text-cyan-200"
+              : "bg-white/5 border-white/10 hover:bg-white/10"
+          }`}
+        >
+          {label}
+        </button>
+      ))}
 
-            <button
-              onClick={selectAllGenres}
-              className="px-3 py-1.5 text-[11px] sm:text-xs rounded-full bg-white/10 hover:bg-white/15 border border-white/10"
-            >
-              Select All Genres
-            </button>
+      <button
+        onClick={selectAllGenres}
+        className="px-3 py-1.5 text-[11px] sm:text-xs rounded-full bg-white/10 hover:bg-white/15 border border-white/10"
+      >
+        Select All Genres
+      </button>
 
-            <button
-              onClick={clearAll}
-              className="px-3 py-1.5 text-[11px] sm:text-xs rounded-full bg-white/10 hover:bg-white/15 border border-white/10"
-            >
-              Clear
-            </button>
+      <button
+        onClick={clearAll}
+        className="px-3 py-1.5 text-[11px] sm:text-xs rounded-full bg-white/10 hover:bg-white/15 border border-white/10"
+      >
+        Clear
+      </button>
+    </div>
 
-            <label className="flex items-center gap-1 text-[11px] sm:text-xs text-neutral-300 ml-2 px-1">
-              <input
-                type="checkbox"
-                className="accent-cyan-400"
-                checked={includeSeasonal}
-                onChange={() => setIncludeSeasonal((p) => !p)}
-              />
-              Seasonal
-            </label>
-          </div>
-        </div>
-      </div>
+    <div className="flex flex-wrap items-center gap-4 mt-3 pt-2 border-t border-white/10">
+      <span className="text-[11px] sm:text-xs text-amber-300 font-semibold">
+        Playlist Overrides:
+      </span>
+
+      <label className="flex items-center gap-1 text-[11px] sm:text-xs text-neutral-300">
+        <input
+          type="checkbox"
+          className="accent-cyan-400"
+          checked={includeSeasonal}
+          onChange={() => setIncludeSeasonal((p) => !p)}
+        />
+        Seasonal Only
+      </label>
+
+      <label className="flex items-center gap-1 text-[11px] sm:text-xs text-neutral-300">
+        <input
+          type="checkbox"
+          className="accent-cyan-400"
+          checked={childrenOnly}
+          onChange={() => setChildrenOnly((p) => !p)}
+        />
+        Children&apos;s Only
+      </label>
+
+      <label className="flex items-center gap-1 text-[11px] sm:text-xs text-neutral-300">
+        <input
+          type="checkbox"
+          className="accent-cyan-400"
+          checked={cleanOnly}
+          onChange={() => setCleanOnly((p) => !p)}
+        />
+        Clean Only
+      </label>
+
+      <span className="text-[11px] sm:text-xs text-violet-300">
+        Instrumentals:
+      </span>
+
+      {(["allowed", "only", "exclude"] as const).map((val) => (
+        <button
+          key={val}
+          type="button"
+          onClick={() => setInstrumentalMode(val)}
+          className={`px-2 py-1 rounded-full border text-[11px] sm:text-xs ${
+            instrumentalMode === val
+              ? "bg-violet-700/40 border-violet-300 text-violet-100"
+              : "bg-white/5 border-white/10 text-neutral-300"
+          }`}
+        >
+          {val === "allowed" ? "Allowed" : val === "only" ? "Only" : "Exclude"}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
 
 {/* Genres */}
 {mode !== "dryDocked" && activeContextSelector === "genre" && (
@@ -1063,18 +1186,18 @@ return (
 {/* Emotions */}
 {mode !== "dryDocked" && activeContextSelector === "emotion" && (
   <>
-    <h2 className="text-pink-300 text-sm mb-2">Emotion</h2>
+    <h2 className="text-pink-300 text-sm mb-2">State</h2>
     <div className="flex overflow-x-auto gap-2 pb-2 mb-6">
       {[
-        ["ChoppyWaters", "Under Pressure"],
-        ["EchoesOfBlue", "Reflective"],
-        ["LowTide", "Mellow"],
+        ["ChoppyWaters", "Release"],
+        ["EchoesOfBlue", "Float"],
+        ["LowTide", "Breathe"],
         ["StillWaters", "Calm"],
-        ["HeartsInStereo", "Connected"],
-        ["InspirationIsland", "Inspired"],
-        ["InTheZone", "Locked In"],
-        ["FullSail", "Energized"],
-        ["StormSurge", "Intense"],
+        ["HeartsInStereo", "Connect"],
+        ["InspirationIsland", "Lift"],
+        ["InTheZone", "Groove"],
+        ["FullSail", "Soar"],
+        ["StormSurge", "Rage"],
       ].map(([key, label]) => {
         const on = sel.emotions?.includes(key);
         return (
@@ -1096,7 +1219,7 @@ return (
 )}
 
 {/* Decades */}
-{mode !== "dryDocked" && activeContextSelector === "decade" && (
+{mode !== "dryDocked" && (mode === "decade" || activeContextSelector === "decade") && (
   <>
     <h2 className="text-amber-300 text-sm mb-2">Decades</h2>
     <div className="flex overflow-x-auto gap-2 pb-2 mb-6">
@@ -1289,37 +1412,46 @@ return (
   )}
 </h2>
 
-{mode === "emotion" ? (
+{mode === "emotion" || mode === "decade" ? (
   (() => {
-    const ringGroups: Record<number, Record<string, Track[]>> = {};
+    const groupedTracks: Record<string, Record<string, Track[]>> = {};
 
     visibleTracks.forEach((t) => {
       const artist = t.artist || "Unknown Artist";
-      const ring = t.artistRing ?? 5;
+      const group =
+        mode === "decade"
+          ? decadeLabel(t.year)
+          : String(t.artistRing ?? 5);
 
-      if (!ringGroups[ring]) ringGroups[ring] = {};
-      if (!ringGroups[ring][artist]) ringGroups[ring][artist] = [];
+      if (!groupedTracks[group]) groupedTracks[group] = {};
+      if (!groupedTracks[group][artist]) groupedTracks[group][artist] = [];
 
-      ringGroups[ring][artist].push(t);
+      groupedTracks[group][artist].push(t);
     });
 
-    const sortedRings = Object.keys(ringGroups)
-      .map(Number)
-      .sort((a, b) => a - b);
+    const sortedGroups =
+      mode === "decade"
+        ? Object.keys(groupedTracks).sort((a, b) => b.localeCompare(a))
+        : Object.keys(groupedTracks).sort((a, b) => Number(a) - Number(b));
 
-    const ringLabel = (r: number) => (r === 0 ? "Core" : `Ring ${r}`);
+    const groupLabel = (g: string) =>
+      mode === "decade"
+        ? g
+        : Number(g) === 0
+        ? "Core"
+        : `Ring ${g}`;
 
     return (
       <div className="space-y-6 sm:space-y-8 mb-8">
-        {sortedRings.map((ring) => {
-          const artists = Object.keys(ringGroups[ring]).sort((a, b) =>
+        {sortedGroups.map((group) => {
+          const artists = Object.keys(groupedTracks[group]).sort((a, b) =>
             a.localeCompare(b)
           );
 
           return (
-            <div key={ring}>
+            <div key={group}>
               <h3 className="text-[13px] sm:text-sm text-cyan-300 mb-3">
-                {ringLabel(ring)}
+                {groupLabel(group)}
               </h3>
 
               <div className="space-y-4 sm:space-y-5">
@@ -1330,7 +1462,7 @@ return (
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-                      {ringGroups[ring][artist].map((t) => {
+                      {groupedTracks[group][artist].map((t) => {
                         const key = trackKey(t);
                         const artistDocked = artistDryDocked.has(
                           (t.artist || "").toLowerCase()

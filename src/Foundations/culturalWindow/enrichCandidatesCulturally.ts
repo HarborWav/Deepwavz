@@ -19,25 +19,22 @@
 import {
   enrichTrackCulturally,
   type CulturalProfile,
-} from "./enrichTrackCulturally.ts";
+} from "./enrichTrackCulturally";
 
 import {
   annotateTrackWithArtistBoatHouse,
 } from "@/Foundations/artist/artistBoatHouse";
 
-// 🆕 REQUIRED FIX — bring EmotionArcOrder into scope for cultural fallback safety
-import { EmotionArcOrder } from "@/Foundations/emotion/emotionCanon";
-
 // 🆕 REQUIRED FIX — safe fallback generator (minimal, stable, non-interfering)
 function getFallbackCulturalProfile(): CulturalProfile {
   return {
     moodTags: ["Still Waters - F1"],
-    emotionalRole: "neutral",
-    progressionDirection: "steady",
+    emotionalRole: "grounding",
+    progressionDirection: "flat",
     energyVolatility: "smooth",
     journeyStageAffinity: "mid",
-    cognitiveLoad: "medium",
-    primaryGenre: null,
+    cognitiveLoad: "light",
+    primaryGenre: undefined,
     entrainmentSafe: true,
     rhythmicContinuity: true,
     abruptEnergyChanges: false,

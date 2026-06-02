@@ -312,7 +312,7 @@ export type JourneyFrame = {
 // Editable Channel Frames (AUTHORITATIVE)
 // Edit these directly to tune channel choreography.
 // -----------------------------------------------------------------------------
-const CHANNEL_FRAMES: Record<JourneyChannelType, BackboneSlot[]> = {
+const CHANNEL_FRAMES: Partial<Record<JourneyChannelType, BackboneSlot[]>> = {
   // legacy aliases
   pure_arc: [
     { emotionKey: "StillWaters", intensity: "F1" },

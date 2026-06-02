@@ -136,9 +136,8 @@ async function getValidSpotifyAccessToken(): Promise<string | null> {
       return tokens.accessToken || null;
     }
 
-    // 🔧 Refresh if expired
-    const refreshed = await refreshSpotifyToken();
-    return refreshed || null;
+        // 🔧 Refresh unavailable in Vercel-safe build; require caller to re-auth
+    return null;
   } catch {
     return null;
   }
@@ -546,7 +545,7 @@ tracks.forEach((t: any) => {
 
 return tracks.map((t: any) => ({
   ...t,
-  __dwGenreIntent: pool.__uiGenreIntent ?? [],
+    __dwGenreIntent: (pool as any).__uiGenreIntent ?? [],
 }));
 } catch (err) {
   console.error(`❌ [POOL ${pool.__poolTag}] failed`, err);

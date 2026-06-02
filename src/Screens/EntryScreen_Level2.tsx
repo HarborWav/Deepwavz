@@ -51,7 +51,7 @@ const [showNextStep, setShowNextStep] = useState(false);
 const [voiceStart, setVoiceStart] = useState<string | null>(null);
 const [voiceEnd, setVoiceEnd] = useState<string | null>(null);
 
-  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const recognitionRef = useRef<any>(null);
   const lastResultRef = useRef<string>("");
 
 // ─────────────────────────────────────────────
@@ -128,27 +128,28 @@ const initSpeech = async () => {
     resetSilenceTimer();
   };
 
-  recorder.ondataavailable = (e: BlobEvent) => {
-    if (e.data && e.data.size > 0) {
-      chunks.push(e.data);
-      resetSilenceTimer();
-    }
-  };
+ recorder.ondataavailable = (e: BlobEvent) => {
+  
+  if (e.data && e.data.size > 0) {
+    chunks.push(e.data);
+    resetSilenceTimer();
+  }
+};
 
-  recorder.onstop = async () => {
-    console.log("🏁 Recording STOPPED");
+ recorder.onstop = async () => {
+  console.log("🏁 Recording STOPPED");
 
-    const audioBlob = new Blob(chunks, { type: "audio/wav" });
+  const audioBlob = new Blob(chunks, { type: "audio/wav" });
+  console.log("🎙 final blob:", audioBlob.size, audioBlob.type, "chunks:", chunks.length);
 
-    try {
-      const form = new FormData();
-      form.append("file", audioBlob, "speech.webm");
+  try {
+    const form = new FormData();
+    form.append("file", audioBlob, "speech.webm");
 
-      const res = await fetch("/api/transcribe", {
-        method: "POST",
-        body: form,
-      });
-
+    const res = await fetch("/api/transcribe", {
+      method: "POST",
+      body: form,
+    });
       if (!res.ok) throw new Error("Transcribe failed");
 
       const data = await res.json();
@@ -166,7 +167,10 @@ const initSpeech = async () => {
       localStorage.setItem("dw_force_reset", "1");
       localStorage.removeItem("dw_current_journey");
 
-      let parsed = interpretJourney(clean);
+    let parsed = interpretJourney(clean) as ReturnType<typeof interpretJourney> & {
+  discovery?: number;
+  isVoice?: boolean;
+};
       console.log("🧠 PARSED RESULT:", parsed);
 
       parsed.environment = "Neutral";
@@ -458,7 +462,7 @@ return (
       </div>
 
       <div className="text-[10px] md:text-sm text-blue-200">
-        First mood
+        First State
       </div>
     </div>
 
@@ -470,7 +474,7 @@ return (
       </div>
 
       <div className="text-[10px] md:text-sm text-amber-200">
-        Final mood
+        Final State
       </div>
     </div>
 

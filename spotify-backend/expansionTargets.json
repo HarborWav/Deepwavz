@@ -1,11 +1,5 @@
 [
   {
-    "artist": "Iron & Wine",
-    "ring": 0,
-    "currentCount": 8,
-    "needed": 1
-  },
-  {
     "artist": "Little River Band",
     "ring": 0,
     "currentCount": 5,
@@ -68,8 +62,8 @@
   {
     "artist": "Marconi Union",
     "ring": 1,
-    "currentCount": 2,
-    "needed": 5
+    "currentCount": 3,
+    "needed": 4
   },
   {
     "artist": "The Paper Kites",
@@ -110,8 +104,8 @@
   {
     "artist": "Hans Zimmer",
     "ring": 1,
-    "currentCount": 1,
-    "needed": 6
+    "currentCount": 2,
+    "needed": 5
   },
   {
     "artist": "Teddy Swims",
@@ -122,8 +116,8 @@
   {
     "artist": "Kings of Leon",
     "ring": 1,
-    "currentCount": 1,
-    "needed": 6
+    "currentCount": 5,
+    "needed": 2
   },
   {
     "artist": "MGMT",
@@ -134,8 +128,14 @@
   {
     "artist": "Men At Work",
     "ring": 1,
-    "currentCount": 1,
-    "needed": 6
+    "currentCount": 2,
+    "needed": 5
+  },
+  {
+    "artist": "Audioslave",
+    "ring": 1,
+    "currentCount": 2,
+    "needed": 5
   },
   {
     "artist": "New Radicals",
@@ -194,8 +194,8 @@
   {
     "artist": "TOTO",
     "ring": 2,
-    "currentCount": 2,
-    "needed": 3
+    "currentCount": 3,
+    "needed": 2
   },
   {
     "artist": "4 Non Blondes",
@@ -214,12 +214,6 @@
     "ring": 2,
     "currentCount": 1,
     "needed": 4
-  },
-  {
-    "artist": "Harry Styles",
-    "ring": 2,
-    "currentCount": 4,
-    "needed": 1
   },
   {
     "artist": "Luke Combs",
@@ -244,12 +238,6 @@
     "ring": 2,
     "currentCount": 4,
     "needed": 1
-  },
-  {
-    "artist": "The Cranberries",
-    "ring": 2,
-    "currentCount": 3,
-    "needed": 2
   },
   {
     "artist": "The Verve",
@@ -354,7 +342,19 @@
     "needed": 4
   },
   {
-    "artist": "The Smashing Pumpkins",
+    "artist": "Shinedown",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "Cameron Whitcomb",
+    "ring": 2,
+    "currentCount": 3,
+    "needed": 2
+  },
+  {
+    "artist": "Late Night Thoughts",
     "ring": 2,
     "currentCount": 1,
     "needed": 4

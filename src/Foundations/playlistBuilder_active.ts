@@ -21,13 +21,22 @@ export type NormalizedTrack = {
   artist: string;
   durationMs: number;
 
+  // Optional identity fields from local / Spotify / enriched pipelines
+  trackId?: string;
+
   popularity?: number;
   rhythmicContinuity?: boolean;
   energyVolatility?: string;
   cognitiveLoad?: string;
 
+  // Optional musical/enrichment fields used by builder scoring
+  energy?: number;
+
   spotifyUri?: string;
   source?: "spotify" | "local";
+
+  // Optional artist enrichment used by builder scoring
+  dw_artistKey?: string;
 
   // --- enrichment fields coming from server store ---
   primaryGenre?: string;
@@ -43,6 +52,8 @@ export type NormalizedTrack = {
 
 export type Journey = {
   discovery: number;
+  environment?: string;
+  market?: string;
 };
 
 export type PlaylistBuilderResult = {
@@ -408,7 +419,7 @@ export async function buildPlaylist(journey) {
   try {
     console.log("🟨 [ORCHESTRATOR] ENTRY — journey:", journey);
 
-    // ------------------------------------------------------------
+        // ------------------------------------------------------------
     // 0) HYBRID ENGINE TRIGGER (critical step)
     // ------------------------------------------------------------
     // This does NOT return tracks in hybrid mode.
@@ -417,7 +428,7 @@ export async function buildPlaylist(journey) {
     try {
       console.log("🟧 [ORCHESTRATOR] Triggering Engine (hybrid mode)...");
       await getSpotifyCandidates(
-        { limit: 150, market: journey.market || "US" }, // lightweight trigger
+        { limit: 150, market: journey.market || "US" } as any, // lightweight trigger
         journey
       );
       console.log("🟧 [ORCHESTRATOR] Engine trigger complete.");
@@ -431,27 +442,29 @@ export async function buildPlaylist(journey) {
     const frame = resolveJourneyFrame(journey);
     console.log("🟨 [ORCHESTRATOR] journeyFrame:", frame);
 
-    // ------------------------------------------------------------
+       // ------------------------------------------------------------
     // 2) Load full front-end JSON store (ALL tracks)
     // ------------------------------------------------------------
     let allTracks = [];
-    if (Array.isArray(frontEndStore)) allTracks = frontEndStore;
-    else if (Array.isArray(frontEndStore.tracks)) allTracks = frontEndStore.tracks;
+    const store: any = frontEndStore;
+
+    if (Array.isArray(store)) allTracks = store;
+    else if (Array.isArray(store.tracks)) allTracks = store.tracks;
 
     console.log("🟨 [ORCHESTRATOR] Loaded front-end store size:", allTracks.length);
 
-    // ------------------------------------------------------------
+       // ------------------------------------------------------------
     // 3) Mood Brain buckets (80% logic)
     // ------------------------------------------------------------
     console.log("🟨 [ORCHESTRATOR] Calling Mood Brain...");
-    const slotPools = buildMoodJourneyBuckets(allTracks, frame, journey);
+    const slotPools = buildMoodJourneyBuckets(allTracks, frame as any, journey);
     console.log("🟨 [ORCHESTRATOR] slotPools returned:", slotPools?.length);
 
     // ------------------------------------------------------------
     // 4) Playlist Builder (20% logic)
     // ------------------------------------------------------------
     console.log("🟨 [ORCHESTRATOR] Calling 20% Builder...");
-    const result = buildPlaylistFromMoodBrain(slotPools, journey);
+    const result = buildPlaylistFromMoodBrain(slotPools as any, journey);
 
     console.log("🟨 [ORCHESTRATOR] Playlist size:", result.playlist.length);
 
@@ -495,10 +508,12 @@ export function buildPlaylistFromMoodBrain(
       : "❌ NOT AN ARRAY"
   );
 
-  // Load front-end library size
+   // Load front-end library size
   let lib = [];
-  if (Array.isArray(frontEndStore)) lib = frontEndStore;
-  else if (Array.isArray(frontEndStore.tracks)) lib = frontEndStore.tracks;
+  const store: any = frontEndStore;
+
+  if (Array.isArray(store)) lib = store;
+  else if (Array.isArray(store.tracks)) lib = store.tracks;
 
   console.log("🟦 [BUILDER] front-end library size:", lib.length);
 

@@ -2,6 +2,15 @@
 // 🎯 BLOCK: FIVE-SEED UNIVERSAL SUPERCLUSTER (EDIT INSIDE THIS BLOCK ONLY)
 // ============================================================================
 
+type Journey = any;
+
+type SeedRow = {
+  __poolTag: string;
+  seedTracks: string[];
+  seedArtists: string[];
+  seedGenres: string[];
+  limit: number;
+};
 export function buildJourneySeedPools(journey: Journey): SeedRow[] {
   console.log("🧭 [SEED] buildJourneySeedPools — USER-WORLD MODE (NO SPOTIFY SEEDS)");
 

@@ -247,12 +247,12 @@ useEffect(() => {
         selectedTracks,
       };
 
-      const result: any = await buildPlaylist(j, {
-        remixMode: false,
-        source: "spotify",
-        spotifyAccessToken,
-      });
-
+     const result: any = await buildPlaylist({
+  ...j,
+  remixMode: false,
+  source: "spotify",
+  spotifyAccessToken,
+});
       // 🆕 STORE SLOT POOLS FOR FUTURE REMIX (safe)
       if (result && typeof result === "object" && Array.isArray(result.slotPools)) {
         setSlotPools(result.slotPools);
@@ -416,11 +416,11 @@ if (Array.isArray(slotPools) && slotPools.length > 0 && rejectedIndexes.length >
       existingPlaylist: playlist,
     };
 
-    const rebuiltResult: any = await buildPlaylist(j, {
-      rejectedTracks: rejected,
-      remixMode: true,
-    });
-
+    const rebuiltResult: any = await buildPlaylist({
+  ...j,
+  rejectedTracks: rejected,
+  remixMode: true,
+});
     let rebuiltPlaylist: Track[] = [];
 
     if (Array.isArray(rebuiltResult)) {

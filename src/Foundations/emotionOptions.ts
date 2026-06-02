@@ -34,10 +34,12 @@ export type EmotionAnchor = {
 };
 
 export type EmotionOption = {
-  id: string;                       // canonical name
-  label: string;                    // UI label
-  icon: string;                     // icon path
-  anchors: { F1: EmotionAnchor; F2: EmotionAnchor }; // intensity anchors
+  id: string;
+  label: string;
+  icon: string;
+  descriptor?: string;
+  aliases?: string[];
+  anchors: { F1: EmotionAnchor; F2: EmotionAnchor };
 };
 
 // -----------------------------------------------------------------------------

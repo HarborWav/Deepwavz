@@ -36,7 +36,8 @@ type SavedFeedback = {
     comment?: string;
     timestamp?: string;
   };
-  timestamp?: number | string;
+    timestamp?: number | string;
+  title?: string;
 
   // Legacy fallback fields
   currentMood?: string;

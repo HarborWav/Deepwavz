@@ -73,6 +73,8 @@ export type JourneyStageAffinity =
   | "late"
   | "flex";
 
+type EmotionTag = string;
+
 export type CulturalProfile = {
   // Existing
   moodTags: EmotionTag[];
@@ -81,6 +83,12 @@ export type CulturalProfile = {
   rhythmicContinuity: boolean;
   abruptEnergyChanges: boolean;
   discovery: boolean;
+
+  // Genre context
+  primaryGenre?: string;
+  canonicalEmotion?: string;
+  intensity?: "F1" | "F2";
+  arcRank?: number | null;
 
   // New — Journey-Actionable Signals (track-intrinsic)
   emotionalRole: EmotionalRole;
@@ -450,13 +458,13 @@ else {
   rhythmicContinuity: energyVolatility !== "explosive",
   abruptEnergyChanges: energyVolatility === "explosive",
   discovery: journeyStageAffinity === "late",
-  contextCompatibility: {
+    contextCompatibility: {
     walkingSafe: energyVolatility !== "explosive",
     meditationSafe: emotionalRole === "grounding",
     kidsSafe: energyVolatility === "smooth",
     eventSafe: emotionalRole !== "grounding",
   },
-  };
+  } as Omit<CulturalProfile, "moodTags"> & { moodTags: string[] };
 }
 
 

@@ -193,7 +193,7 @@ if (forceReset && incoming) {
 
 // ⭐ NEW FIX — ALWAYS restore correct mode from Entry Screen
 const restoredMode = localStorage.getItem("dw_source_mode");
-if (restoredMode) {
+if (restoredMode === "spotify" || restoredMode === "local") {
   console.log("🌊 JourneySetup: Restoring sourceMode =", restoredMode);
   setSourceMode(restoredMode);
 }

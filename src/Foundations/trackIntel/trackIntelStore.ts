@@ -22,7 +22,7 @@
 //   • Loud debug logging
 // ============================================================================
 
-import { EmotionTag } from "@/Foundations/emotions/emotionTags";
+type EmotionTag = string;
 
 // -----------------------------------------------------------------------------
 // 🎵 Core Types

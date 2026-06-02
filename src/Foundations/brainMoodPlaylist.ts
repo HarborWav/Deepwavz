@@ -38,12 +38,16 @@ export type DWTrack = {
 
   isSeasonal?: boolean;
   isChildrenContent?: boolean;
+  childrenContent?: boolean;
   isDryDocked?: boolean;
 
   popularity?: number;
   discoverabilityTier?: "core" | "adjacent" | "novel";
   lastPlayedAt?: number | null;
   isFromUserLibrary?: boolean;
+
+  culturalEnvironment?: string | null;
+  culturalEnvironmentSecondary?: string | null;
 
   activityTags?: string[];
   environmentTags?: string[];
@@ -52,7 +56,6 @@ export type DWTrack = {
 // ---------------------------------------------------------------------------
 // JOURNEY TYPE
 // ---------------------------------------------------------------------------
-
 export type DWJourney = {
   currentMood?: EmotionKey;
   desiredMood?: EmotionKey;
@@ -67,6 +70,14 @@ export type DWJourney = {
   toggles?: {
     seasonalOn?: boolean;
     childrenOn?: boolean;
+  };
+
+  // 🔒 Playlist Overrides
+  contentOverrides?: {
+    seasonalOnly?: boolean;
+    childrenOnly?: boolean;
+    cleanOnly?: boolean;
+    instrumentalMode?: "allowed" | "only" | "exclude";
   };
 
   [key: string]: any;
@@ -298,8 +309,8 @@ export function buildMoodJourneyBuckets(
 const globallyEligible: DWTrack[] = [];
 
 // 🔴 FIX — build Dry Dock context (aligned with Library)
-const dryDocked = new Set((journey as any).dryDockTracks || []);
-const artistDryDocked = new Set(
+const dryDocked = new Set<string>((journey as any).dryDockTracks || []);
+const artistDryDocked = new Set<string>(
   ((journey as any).dryDockArtists || []).map((a: string) =>
     a.toLowerCase().trim()
   )
@@ -331,10 +342,77 @@ console.log("🧪 Builder Check", {
     failReasons.push("dryDocked");
 
   const toggles = getToggles(journey);
+  const overrides = journey.contentOverrides || {};
 
   if (!toggles.seasonalOn && isSeasonalTrack(t)) failReasons.push("seasonalBlocked");
-  if (!toggles.childrenOn && isChildrenTrack(t) && !isChildrenJourney(journey))
-    failReasons.push("childrenBlocked");
+  if (
+  !overrides.childrenOnly &&
+  !toggles.childrenOn &&
+  isChildrenTrack(t) &&
+  !isChildrenJourney(journey)
+)
+  failReasons.push("childrenBlocked");
+  // 🔒 HARD OVERRIDES — enforced before slot ponds
+  if (overrides.seasonalOnly) {
+    const g = String(t.primaryGenre || t.dw_primaryGenre || "").toLowerCase();
+    const text = `${t.title || ""} ${(t as any).album || ""} ${g}`.toLowerCase();
+
+    const isSeasonal =
+      t.isSeasonal === true ||
+      g.includes("seasonal") ||
+      g.includes("holiday") ||
+      g.includes("christmas") ||
+      text.includes("christmas") ||
+      text.includes("holiday") ||
+      text.includes("halloween") ||
+      text.includes("easter") ||
+      text.includes("valentine") ||
+      text.includes("xmas") ||
+      text.includes("winter") ||
+      text.includes("snow") ||
+      text.includes("noel") ||
+      text.includes("yuletide");
+
+    if (!isSeasonal) failReasons.push("seasonalOnlyBlocked");
+  }
+
+  if (overrides.childrenOnly) {
+    if (t.childrenContent !== true && (t as any).isChildrenContent !== true) {
+      failReasons.push("childrenOnlyBlocked");
+    }
+  }
+
+  if (overrides.cleanOnly) {
+    if ((t as any).kidsSafe !== true) {
+      failReasons.push("cleanOnlyBlocked");
+    }
+  }
+
+  if (overrides.instrumentalMode === "only") {
+    const texture = String((t as any).textureClass || "").toLowerCase();
+    const vocalMode = String((t as any).vocalMode || "").toLowerCase();
+
+    const isInstrumental =
+      vocalMode === "instrumental" ||
+      vocalMode === "mostly_instrumental" ||
+      texture === "ambient" ||
+      texture === "instrumental";
+
+    if (!isInstrumental) failReasons.push("instrumentalOnlyBlocked");
+  }
+
+  if (overrides.instrumentalMode === "exclude") {
+    const texture = String((t as any).textureClass || "").toLowerCase();
+    const vocalMode = String((t as any).vocalMode || "").toLowerCase();
+
+    const isInstrumental =
+      vocalMode === "instrumental" ||
+      vocalMode === "mostly_instrumental" ||
+      texture === "ambient" ||
+      texture === "instrumental";
+
+    if (isInstrumental) failReasons.push("instrumentalExcluded");
+  }
 
   // ------------------------------------------------
   // GENRE GATE (NEW)
@@ -353,10 +431,10 @@ console.log("🧪 Builder Check", {
     }
   }
 
-  if (!passesActivityPurposeFilter(t, journey)) failReasons.push("activityFilter");
-  if (!passesEnvironmentFilter(t, journey)) failReasons.push("environmentFilter");
-  if (!passesLastPlayedFilter(t, journey)) failReasons.push("recentlyPlayed");
-  if (!passesPopularityFloor(t, journey)) failReasons.push("popularityFloor");
+  if (!passesActivityPurposeFilter(t)) failReasons.push("activityFilter");
+  if (!passesEnvironmentFilter(t)) failReasons.push("environmentFilter");
+  if (!passesLastPlayedFilter(t)) failReasons.push("recentlyPlayed");
+  if (!passesPopularityFloor(t)) failReasons.push("popularityFloor");
 
   if (failReasons.length === 0) {
     globallyEligible.push(t);

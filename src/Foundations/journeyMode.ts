@@ -14,7 +14,7 @@
 //   • No dependencies
 // ---------------------------------------------------------
 
-export type JourneyMode = "local" | "streaming";
+export type JourneyMode = "local" | "streaming" | "spotify";
 
 /** Write the mode to localStorage */
 export function setJourneyMode(mode: JourneyMode) {

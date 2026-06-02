@@ -270,6 +270,7 @@ You MUST return ONLY:
   "confidence": number between 0 and 1
 }
 
+
 Return STRICT JSON with no extra text.
 `;
 
@@ -956,10 +957,11 @@ console.log(
           console.warn("⚠️ ARC enrichment failed:", err.message);
         }
 
-        // --- ATTRIBUTE ENRICHMENT ---
+               // --- ATTRIBUTE ENRICHMENT ---
         let kidsSafe = null;
         let childrenContent = false;
         let seasonalSafe = null;
+        let seasonalContent = false;
         let rhythmicContinuity = null;
         let energyVolatility = null;
         let cognitiveLoad = null;
@@ -968,7 +970,8 @@ console.log(
         let culturalEnvironmentSecondary = null;
         let arcPhase = "universal";
         let movementPulse = null;
-	let textureClass = null;
+        let textureClass = null;
+        let vocalMode = "vocal";
 
         try {
           const attrib = await openai.chat.completions.create({
@@ -986,11 +989,48 @@ IMPORTANT RULES:
 - If the track does not clearly match a genre, return "Other".
 - Return STRICT JSON only. No explanation text.
 
+CRITICAL CONTENT RULES:
+- kidsSafe means the track is reasonably safe for children/family listening.
+- childrenContent means the track is intentionally made for children or strongly associated with children's/family media.
+- childrenContent MUST be false for normal adult music even when kidsSafe is true.
+- childrenContent can be true for Disney, Pixar, Sesame Street, Bluey, Cocomelon, The Wiggles, Kids Bop, nursery rhymes, children's educational music, and clearly children's film/TV soundtrack songs.
+- seasonalContent means the track is explicitly holiday/seasonal content such as Christmas, Halloween, Easter, Valentine's, winter holiday, patriotic holiday, or similar.
+- seasonalSafe is a legacy compatibility field and should match seasonalContent for now.
+- vocalMode classifies vocals, not mood and not genre.
+- instrumental means no meaningful sung or spoken lead vocal.
+- mostly_instrumental means sparse vocals, wordless vocals, chants, or very minor vocal presence.
+- mixed means both vocals and instrumental passages are important.
+- vocal means clear sung/spoken lead vocal is central to the track.
+
+
+VOCAL MODE ASSIGNMENT:
+- instrumental: no meaningful lead vocal; includes ambient, classical, film score, piano, orchestral, electronic instrumental, meditation, spa, soundscape.
+- mostly_instrumental: sparse vocals, chants, wordless vocals, background vocal texture, brief sampled voice, or vocals that are not central.
+- mixed: substantial instrumental sections and substantial vocal sections both matter.
+- vocal: sung or spoken lead vocal is central to the track.
+
+CHILDREN CONTENT ASSIGNMENT:
+- true only if made for children or strongly tied to family/children media.
+- false for ordinary clean adult pop/rock/country/R&B.
+- true for Disney, Pixar, Sesame Street, Bluey, Cocomelon, The Wiggles, Kids Bop, nursery rhymes, children's educational music, and clearly children's film/TV soundtrack songs.
+- children's movie songs may be true even if adults enjoy them.
+
+SEASONAL CONTENT ASSIGNMENT:
+- true only if clearly tied to a holiday or season.
+- true for Christmas, Easter, Halloween, Valentine's, patriotic holidays, winter-holiday music, and similar seasonal traditions.
+- false for merely wintery, nostalgic, romantic, peaceful, or reflective songs unless clearly seasonal.
+
+KIDS SAFE ASSIGNMENT:
+- true if generally appropriate for family listening.
+- false if profanity, explicit sexual content, graphic violence, or strongly adult themes are central.
+- kidsSafe and childrenContent are NOT the same thing.
+
 Return STRICT JSON:
 {
   "kidsSafe": boolean,
   "childrenContent": boolean,
   "seasonalSafe": boolean,
+  "seasonalContent": boolean,
   "rhythmicContinuity": boolean,
   "energyVolatility": "stable" | "moderate" | "explosive",
   "cognitiveLoad": "low" | "medium" | "high",
@@ -1005,7 +1045,7 @@ Return STRICT JSON:
     "dance" |
     "headbang",
 
-"primaryGenre":
+  "primaryGenre":
     "Ambient" |
     "Broadway" |
     "Children" |
@@ -1025,12 +1065,12 @@ Return STRICT JSON:
     "World" |
     "Other",
 
-"culturalEnvironment": 
+  "culturalEnvironment": 
     "beach" | "ocean" | "boat" | "city" | "forest" | "mountain" |
     "club" | "lounge" | "festival" | "roadtrip" | "coffeehouse" |
     "studio" | "indoor" | "outdoor" | "lake" | "campfire" | "null",
 
-"culturalEnvironmentSecondary": 
+  "culturalEnvironmentSecondary": 
     "beach" | "ocean" | "boat" | "city" | "forest" | "mountain" |
     "club" | "lounge" | "festival" | "roadtrip" | "coffeehouse" |
     "studio" | "indoor" | "outdoor" | "lake" | "campfire" | "null",
@@ -1050,7 +1090,13 @@ Return STRICT JSON:
       "organic" |
       "produced" |
       "electronic" |
-      "heavy"
+      "heavy",
+
+  "vocalMode":
+      "instrumental" |
+      "mostly_instrumental" |
+      "mixed" |
+      "vocal"
 }
 `
               },
@@ -1066,7 +1112,11 @@ Return STRICT JSON:
 
           kidsSafe = parsed.kidsSafe;
           childrenContent = parsed.childrenContent;
-          seasonalSafe = parsed.seasonalSafe;
+          seasonalContent = parsed.seasonalContent;
+          seasonalSafe =
+            parsed.seasonalSafe !== undefined
+              ? parsed.seasonalSafe
+              : parsed.seasonalContent;
           rhythmicContinuity = parsed.rhythmicContinuity;
           energyVolatility = parsed.energyVolatility;
           cognitiveLoad = parsed.cognitiveLoad;
@@ -1076,6 +1126,7 @@ Return STRICT JSON:
           arcPhase = parsed.arcPhase;
           movementPulse = parsed.movementPulse;
           textureClass = parsed.textureClass;
+          vocalMode = parsed.vocalMode || "vocal";
 
         } catch (err) {
           console.warn("⚠️ ATTRIBUTE enrichment failed:", err.message);
@@ -1103,6 +1154,7 @@ const record = {
   kidsSafe,
   childrenContent,
   seasonalSafe,
+  seasonalContent,
   rhythmicContinuity,
   energyVolatility,
   cognitiveLoad,
@@ -1114,6 +1166,16 @@ const record = {
   popularity: c.popularity ?? null,
 
   textureClass,
+  vocalMode,
+
+  releaseDate:
+    c._spotifyRaw?.album?.release_date ?? null,
+
+  releaseYear:
+    c._spotifyRaw?.album?.release_date
+      ? parseInt(c._spotifyRaw.album.release_date.slice(0, 4))
+      : null,
+
   artistRing,
 
   lastPlayed: null,
@@ -1129,25 +1191,38 @@ const record = {
 store.push(record);
 
 if (!backendStore.find(t => t.id === c.id)) {
+  const releaseDate = c._spotifyRaw?.album?.release_date ?? null;
+  const releaseYear = releaseDate
+    ? parseInt(releaseDate.slice(0, 4))
+    : null;
+
   backendStore.push({
     id: record.id,
     title: record.title,
     artist: record.artist,
-    album: c.album?.name ?? null,
-    year: c.album?.release_date
-      ? parseInt(c.album.release_date.slice(0, 4))
-      : null,
+    album: c.album ?? c._spotifyRaw?.album?.name ?? null,
+
+    year: releaseYear,
+    releaseDate,
+    releaseYear,
+
     primaryGenre: record.primaryGenre,
     emotionKey: record.emotionKey,
     emotionIntensity: record.emotionIntensity,
     textureClass: record.textureClass,
+    vocalMode: record.vocalMode,
+
+    childrenContent: record.childrenContent,
+    kidsSafe: record.kidsSafe,
+    seasonalContent: record.seasonalContent,
+    seasonalSafe: record.seasonalSafe,
+
     artistRing: record.artistRing,
     popularity: record.popularity,
     durationMs: record.durationMs,
     spotifyUri: record.spotifyUri,
   });
 }
-
 insertedCount++;
 }
 

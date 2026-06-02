@@ -15,7 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { queueTracks_SAFE } from "@/utils/spotifyQueueHelper";
 
 // 🟢 Spotify Integration — Step 1 (Safe Import Check Only)
-import type { SpotifyPUTRequest } from "@/Integrations/spotifyWebAPI";
+
 
 import fullSail from "../assets/emotions/full_sail.png";
 
@@ -42,8 +42,13 @@ type Track = {
   // 🟢 Spotify fields (support both shapes)
   spotifyUri?: string | null; // legacy / optional
   uri?: string | null; // Spotify builder typically provides this
-};
 
+  // 🟢 Optional enrichment fields
+  energy?: number;
+  valence?: number;
+  tempo?: number;
+  ev_source?: string;
+};
 function normalizeWebPath(p?: string): string | null {
   if (!p) return null;
   try {
@@ -201,12 +206,9 @@ async function spotifySafePUT(
       const text = await res.text();
       console.warn("⚠️ Spotify PUT failed:", res.status, text);
 
-      // 🔴 FIX — clear stale deviceId when Spotify no longer recognizes it
+            // 🔴 Device no longer recognized by Spotify
       if (res.status === 404 && text.includes("Device not found")) {
-        console.warn("🧹 Clearing stale Spotify deviceId");
-        if (spotifyDeviceIdRef?.current) {
-          spotifyDeviceIdRef.current = null;
-        }
+        console.warn("🧹 Spotify reported stale deviceId");
       }
 
       return false;
@@ -480,11 +482,13 @@ function dispatchSpotifyEvent(_eventName: string, _payload: any) {
 export default function NowPlaying_LidoDeck_v4D_HarborShines_FeedbackAligned() {
   const navigate = useNavigate();
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playlistRef = useRef<Track[]>([]);
 
   // Spotify refs
   const spotifyPlayerRef = useRef<any>(null);
   const spotifyDeviceIdRef = useRef<string | null>(null);
   const spotifySyncLockRef = useRef(0);
+  const transferDoneRef = useRef(false);
 
   // 🔴 keep latest handler (prevents stale closure from SDK)
   const handleSpotifyPlayerStateRef = useRef<any>(null);
@@ -492,7 +496,6 @@ export default function NowPlaying_LidoDeck_v4D_HarborShines_FeedbackAligned() {
   useEffect(() => {
     handleSpotifyPlayerStateRef.current = handleSpotifyPlayerState;
   });
-
   // 🔴 FIX: wrap transferPlaybackToDevice so it has access to transferDoneRef
   const transferPlaybackToDevice_SAFE = async (deviceId: string) => {
     try {
